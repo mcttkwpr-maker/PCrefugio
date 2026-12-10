@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Colectiva El Refugio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <!-- Ruta a la imagen en la carpeta img -->
+            <img src="img/logo.png" alt="Práctica Colectiva El Refugio" class="logo-img">
+            
+            <nav>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="colectivo.html">El Colectivo</a></li>
+                    <li><a href="#">Noticias</a></li>
+                    <li><a href="#">Blog de Historia</a></li>
+                </ul>
+            </nav>
+            <a href="#formulario" class="btn-header">Únete al Refugio</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Nos reunimos alrededor del barril.</h1>
+            <p>Tocar, cantar y bailar. Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena puertorriqueña.</p>
+            <a href="#formulario" class="btn-primary">Avísame del Próximo Toque</a>
+            <a href="#" class="btn-secondary">Conoce los Talleres</a>
+        </div>
+    </section>
+
+    <!-- FORMULARIO / PRÓXIMO ENCUENTRO -->
+    <section class="section-form" id="formulario">
+        <div class="form-container">
+            <div class="form-image"></div>
+            <div class="form-content">
+                <h2>El próximo toque se está cocinando...</h2>
+                <p>Estamos afinando los tambores y preparando el próximo encuentro. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.</p>
+                
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="nombre">Tu Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Tu Correo Electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interes">¿Qué te interesa más?</label>
+                        <select id="interes" name="interes">
+                            <option value="tocar">Aprender a tocar</option>
+                            <option value="cantar">Cantar / Escribir canciones</option>
+                            <option value="bailar">Bailar</option>
+                            <option value="historia">Aprender de historia</option>
+                            <option value="todo">Todo lo anterior</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary btn-form">Quiero que me avisen</button>
+                    <p class="micro-copy">No hacemos spam. Solo te escribiremos cuando el barril esté listo.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG / SABERES DEL REFUGIO -->
+    <section class="section-blog">
+        <div class="container">
+            <h2 class="section-title">Saberes del Refugio</h2>
+            <div class="grid-blog">
+                
+                <div class="card">
+                    <div class="card-img" style="background-image: url('img/tambor-info.jpg');">
+                        <span class="card-tag">Historia</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Partes del Tambor Moderno de Bomba</h3>
+                        <p>Conoce de cerca las piezas que le dan forma y sonido a nuestro instrumento principal.</p>
+                        <br>
+                        <a href="#" class="card-link">Leer Artículo &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img" style="background-image: url('img/escritores.png');">
+                        <span class="card-tag">Noticias</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Celebrando a nuestros escritores</h3>
+                        <p>Un homenaje a los escritores puertorriqueños y a los talentos que forman parte de El Semillero.</p>
+                        <br>
+                        <a href="#" class="card-link">Leer Artículo &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img" style="background-image: url('img/versos.png');">
+                        <span class="card-tag">Comunidad</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Cuarta Edición de Versos del Refugio</h3>
+                        <p>Un espacio de micrófono abierto para compartir escritos, poemas y pensamientos.</p>
+                        <br>
+                        <a href="#" class="card-link">Ver Galería &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN LA FAMILIA -->
+    <section class="section-family">
+        <div class="container">
+            <h2>No somos solo un taller, somos un refugio.</h2>
+            <p>Un espacio para mantener viva la fórmula original de nuestros ritmos afropuertorriqueños, uniendo el conocimiento histórico con nuestro folclore.</p>
+            <a href="#" class="btn-secondary" style="border-color: white; color: white;">Conoce al Colectivo</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <div style="font-family: 'Bitter', serif; font-weight: bold; font-size: 1.1rem;">
+                Práctica Colectiva El Refugio
+            </div>
+            <div class="footer-links">
+                <a href="#">Facebook</a>
+                <a href="#">WhatsApp</a>
+                <a href="#">Contacto</a>
+            </div>
+            <p style="font-size: 0.8rem; color: #888;">&copy; 2024 Práctica Colectiva El Refugio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
