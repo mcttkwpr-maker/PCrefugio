@@ -245,6 +245,11 @@ ol {
   text-underline-offset: 6px;
 }
 
+.nav-links .btn-header,
+.nav-links .btn-header:hover {
+  color: var(--blanco);
+}
+
 .btn-header,
 .btn-primary,
 .btn-secondary,
@@ -1303,7 +1308,9 @@ ol {
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
-    padding: 22px 24px;
+    max-height: calc(100vh - 74px);
+    padding: 22px 24px 28px;
+    overflow-y: auto;
     border-top: 1px solid var(--borde);
     background: var(--blanco);
     box-shadow: 0 16px 30px rgba(18, 43, 37, 0.12);
@@ -1324,8 +1331,13 @@ ol {
     padding: 6px 0;
   }
 
-  .btn-header {
-    align-self: flex-start;
+  .nav-links .btn-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    padding: 12px 18px;
   }
 
   .hero {
