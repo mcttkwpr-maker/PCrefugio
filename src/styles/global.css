@@ -990,7 +990,7 @@ ol {
 
 .form-shell {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1fr;
   max-width: 1040px;
   margin: 0 auto;
   overflow: hidden;
@@ -1000,37 +1000,33 @@ ol {
 }
 
 .form-image {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 560px;
-  padding: 20px;
+  height: 520px;
+  padding: 0;
   overflow: hidden;
   background: var(--verde-selva);
 }
 
-.form-image::before {
-  position: absolute;
-  inset: -20px;
-  background: url('/img/form-img.jpg') center / cover no-repeat;
-  filter: blur(18px) brightness(0.5);
-  content: '';
-}
-
 .form-image img {
-  position: relative;
-  z-index: 1;
   display: block;
   width: 100%;
-  height: auto;
-  border: 6px solid rgba(249, 246, 240, 0.9);
-  border-radius: 10px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
 }
 
 .form-content {
-  padding: 48px;
+  padding: 40px 48px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
 }
 
 .form-intro {
@@ -1358,7 +1354,13 @@ ol {
   }
 
   .form-image {
-    min-height: 260px;
+    height: auto;
+  }
+
+  .form-image img {
+    height: auto;
+    object-fit: contain;
+    object-position: center;
   }
 }
 
@@ -1421,6 +1423,24 @@ ol {
 
   .form-content {
     padding: 30px 22px;
+  }
+
+  .form-image {
+    height: auto;
+  }
+
+  .form-image img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-row .form-group {
+    margin-bottom: 18px;
   }
 
   .detail-list {

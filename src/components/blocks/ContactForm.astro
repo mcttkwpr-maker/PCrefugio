@@ -33,49 +33,53 @@ const interests = block.interestOptions.length > 0 ? block.interestOptions : ['I
         data-contact-form
         data-email={settings?.email ?? ''}
       >
-        <div class="form-group">
-          <label for="contacto-nombre">Tu nombre</label>
-          <input
-            id="contacto-nombre"
-            name="nombre"
-            type="text"
-            autocomplete="name"
-            placeholder="Ej. Juan Pérez"
-            maxlength="120"
-            required
-          />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contacto-nombre">Tu nombre</label>
+            <input
+              id="contacto-nombre"
+              name="nombre"
+              type="text"
+              autocomplete="name"
+              placeholder="Ej. Juan Pérez"
+              maxlength="120"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="contacto-email">Tu correo electrónico</label>
+            <input
+              id="contacto-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="correo@ejemplo.com"
+              maxlength="200"
+              required
+            />
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="contacto-email">Tu correo electrónico</label>
-          <input
-            id="contacto-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            placeholder="correo@ejemplo.com"
-            maxlength="200"
-            required
-          />
-        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contacto-telefono">Teléfono <span class="optional">(opcional)</span></label>
+            <input
+              id="contacto-telefono"
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+              placeholder="787-000-0000"
+              maxlength="40"
+            />
+          </div>
 
-        <div class="form-group">
-          <label for="contacto-telefono">Teléfono <span class="optional">(opcional)</span></label>
-          <input
-            id="contacto-telefono"
-            name="telefono"
-            type="tel"
-            autocomplete="tel"
-            placeholder="787-000-0000"
-            maxlength="40"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="contacto-interes">¿Qué te interesa más?</label>
-          <select id="contacto-interes" name="interes">
-            {interests.map((interest) => <option value={interest}>{interest}</option>)}
-          </select>
+          <div class="form-group">
+            <label for="contacto-interes">¿Qué te interesa más?</label>
+            <select id="contacto-interes" name="interes">
+              {interests.map((interest) => <option value={interest}>{interest}</option>)}
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
