@@ -28,7 +28,7 @@ address: Vega Alta, Puerto Rico
 social:
   facebook: https://www.facebook.com/profile.php?id=61585825949562
   instagram: ''
-  tiktok: https://l.facebook.com/l.php?u=https%3A%2F%2Ftiktok.com%2F%40pcelrefugio%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETF1WjBYdXRmNDlrU0Q0aWdmc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHx4QGRWU1eOcmQyHIcJBP51MjcKPYEx8S3zfirVan_VrniFzlgenWzOdGl8j_aem_UFU2lGD-jvX4Pf6fyGI7kg&h=AUB9icdmsu3b_1Hy62frXuJIWdrbv1qO0E21jSKsn_CvEXWnfVZfhp21Za6ODsBmw9ph8ldtNRmw6NLRu6bo-j3KXyEZr4fkSK6GkNt3pCUN554rmeesm50GORWJpy-oL21N7aTYyv7YtW8-qPqd
+  tiktok: https://www.tiktok.com/@pcelrefugio
   youtube: ''
   whatsapp: ''
 nav:
@@ -36,6 +36,8 @@ nav:
     url: /
   - label: El Colectivo
     url: /colectivo
+  - label: El Semillero
+    url: /semillero
   - label: Eventos
     url: /eventos
   - label: Talleres

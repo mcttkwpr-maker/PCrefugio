@@ -1,0 +1,76 @@
+title: "Privacidad"
+seo:
+  title: "Política de privacidad"
+  description: "Cómo Práctica Colectiva El Refugio recoge, usa y protege los datos de las personas que usan este sitio."
+sections:
+  - type: hero
+    title: "Política de privacidad"
+    text: "Última actualización: diciembre de 2026."
+    variant: light
+  - type: richText
+    body: |
+      ## Quiénes somos
+
+      Práctica Colectiva El Refugio es un colectivo cultural con base en Vega Alta, Puerto Rico. Para asuntos de privacidad puedes escribir a **elrefugiopracticacolectiva@gmail.com**.
+
+      ## Qué datos recogemos
+
+      Cuando usas el formulario de contacto o te inscribes a una actividad, podemos recibir:
+
+      - Nombre.
+      - Correo electrónico.
+      - Teléfono, si lo proporcionas.
+      - Interés, mensaje o notas que decidas compartir.
+      - Actividad o página desde la que escribes.
+      - Tu autorización para que te contactemos.
+
+      También podemos guardar datos técnicos necesarios para evitar abuso, como un **hash de la dirección IP** y el navegador utilizado. No guardamos la dirección IP en texto plano.
+
+      El formulario utiliza **Cloudflare Turnstile** para distinguir personas de bots.
+
+      ## Para qué usamos los datos
+
+      Usamos tus datos para:
+
+      - Responder a tus mensajes.
+      - Gestionar inscripciones, cupos y comunicaciones sobre una actividad.
+      - Prevenir spam y uso indebido de los formularios.
+      - Cumplir obligaciones legales que correspondan.
+
+      No vendemos, alquilamos ni compartimos tus datos personales con fines publicitarios.
+
+      ## Dónde se guardan
+
+      Los mensajes e inscripciones se guardan en **Cloudflare D1**, una base de datos administrada por Cloudflare. No se guardan en el repositorio público del sitio ni en GitHub.
+
+      El sitio también usa servicios técnicos de Cloudflare para alojamiento y protección, y Google Fonts para las tipografías. Estos servicios pueden procesar datos técnicos necesarios para funcionar.
+
+      ## Cuánto tiempo los guardamos
+
+      - Mensajes de contacto: hasta **24 meses** desde su recepción.
+      - Inscripciones: hasta **12 meses después** de la actividad correspondiente.
+
+      Si la ley exige conservarlos por más tiempo, se mantendrán solo durante el plazo necesario. Puedes pedir su eliminación antes de ese plazo.
+
+      ## Tus derechos
+
+      Puedes solicitar acceso, corrección, eliminación u oposición al uso de tus datos escribiendo a **elrefugiopracticacolectiva@gmail.com**. Responderemos en un plazo razonable y te pediremos la información necesaria para verificar tu identidad.
+
+      ## Menores de edad
+
+      Las personas de 15 a 17 años deben contar con la autorización de su madre, padre o persona encargada para inscribirse en actividades o compartir datos personales a través del sitio.
+
+      ## Cookies y servicios de terceros
+
+      No usamos cookies de publicidad ni de analítica. Cloudflare Turnstile puede usar cookies o almacenamiento técnico necesario para verificar que no eres un bot. Google Fonts puede recibir datos técnicos de tu navegador al cargar las tipografías.
+
+      ## Cambios a esta política
+
+      Podemos actualizar esta política para reflejar cambios en el sitio o en la ley. La fecha de la última actualización aparece al inicio de esta página.
+
+      ## Contacto
+
+      **Práctica Colectiva El Refugio**  
+      Vega Alta, Puerto Rico  
+      elrefugiopracticacolectiva@gmail.com  
+      787-944-1164

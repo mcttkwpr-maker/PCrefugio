@@ -1,0 +1,38 @@
+title: "El Semillero"
+seo:
+  title: "El Semillero"
+  description: "El Semillero reúne a todos los integrantes de Práctica Colectiva El Refugio, desde los fundadores hasta personas de 15 a 56 años."
+hero:
+  image: /img/area-colectivo.jpg
+  imageAlt: "Miembros de Práctica Colectiva El Refugio frente a un mural"
+  imagePosition: center
+sections:
+  - type: hero
+    title: "El Semillero"
+    text: "Todos los integrantes del Refugio: fundadores, jóvenes y adultos de 15 a 56 años."
+    variant: dark
+  - type: richText
+    title: "Una generación que se siembra"
+    body: |
+      El Semillero reúne a todos los integrantes de Práctica Colectiva El Refugio, desde sus fundadores hasta personas de 15 a 56 años. No es un grupo aparte: es la comunidad que sostiene el barril y hace posible cada encuentro.
+
+      Allí se desarrollan los bailes, las presentaciones y otras actividades del colectivo. Cada generación aporta lo suyo: quienes fundaron El Refugio, quienes llevan años sosteníéndolo y quienes llegan por primera vez.
+
+      ### Aprendizaje recíproco
+
+      El Semillero se construye entre todas las personas que participan. Se comparten los toques, los cantos, los bailes y los procesos de organización, siempre con respeto por la tradición y espacio para lo nuevo.
+
+      ### ¿Qué hacemos?
+
+      - Bailes y presentaciones de bomba y plena.
+      - Encuentros comunitarios y toques en Vega Alta y otros municipios.
+      - Talleres y espacios de aprendizaje entre generaciones.
+      - Apoyo a actividades culturales y a la vida del colectivo.
+
+      Si quieres tocar, cantar, bailar o colaborar, escríbenos. El Semillero también se hace con las personas que están por llegar.
+  - type: cta
+    title: "¿Quieres ser parte del próximo encuentro?"
+    text: "Escríbenos y te contamos cómo participar en los ensayos, presentaciones y actividades del Refugio."
+    ctaLabel: "Escríbenos"
+    ctaUrl: /contacto
+    variant: light

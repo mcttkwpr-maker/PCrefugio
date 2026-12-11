@@ -49,8 +49,8 @@ sections:
         text: "El Semillero reúne a todos los integrantes del Refugio, desde los fundadores hasta personas de 15 a 56 años. Juntos desarrollan bailes, presentaciones y otras actividades, con aprendizaje recíproco entre generaciones."
         image: /img/area-colectivo.jpg
         imageAlt: "Miembros de Práctica Colectiva El Refugio"
-        linkLabel: "Conocer al colectivo"
-        linkUrl: /colectivo
+        linkLabel: "Conocer El Semillero"
+        linkUrl: /semillero
       - title: "Únete"
         text: "¿Quieres tocar, cantar, bailar o colaborar? Escríbenos y te contamos cómo sumarte."
         image: /img/area-une.jpg

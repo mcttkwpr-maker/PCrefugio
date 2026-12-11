@@ -65,6 +65,16 @@ En Inicio, El Colectivo y Contacto el título y el texto salen de la sección **
 
 Las imágenes se suben al CMS y quedan en `public/uploads`; no hace falta tocar código. Al guardar, el CMS hace commit y Cloudflare reconstruye el sitio.
 
+### El Semillero, privacidad y términos
+
+- **El Semillero** tiene su propia página en `/semillero`, enlazada desde el menú, la portada y el pie. Se edita en **Páginas → El Semillero**.
+- **Privacidad** (`/privacidad`) y **Términos** (`/terminos`) son páginas editables desde **Páginas**. Sus enlaces aparecen en el pie.
+- La política de privacidad describe los datos de los formularios, D1, Turnstile, retención y derechos de las personas. Conviene que un asesor legal la revise antes de una campaña o financiamiento.
+
+### Redes sociales en el pie
+
+Los iconos se generan desde **Configuración → Redes sociales**. Se muestran Facebook, Instagram, TikTok, YouTube y WhatsApp cuando tienen una URL. Si una red no aparece, revisa que su campo no esté vacío y guarda de nuevo.
+
 ### Puertas del Refugio en la portada
 
 La página de inicio incluye la sección **Un refugio con muchas puertas**, con tarjetas para **Talleres, Eventos, El Colectivo, Saberes, El Semillero y Únete**. Cada tarjeta tiene imagen, descripción y enlace, y se edita desde **Páginas → Inicio → Secciones de la página → Secciones del Refugio**.
@@ -110,6 +120,8 @@ El panel usa la sesión de Sveltia CMS Additions y exige rol **admin**; también
 - [x] Configuración de build de Cloudflare en Astro.
 - [x] Logo, colores, favicon e imagen OG editables desde el CMS.
 - [x] Portadas con imagen editable en Inicio, Colectivo, Contacto, Eventos, Talleres y Blog.
+- [x] Página de El Semillero y páginas de Privacidad y Términos.
+- [x] Iconos de redes sociales en el pie, incluyendo TikTok.
 - [x] Formulario de contacto con D1, validación, Turnstile y límite de envíos.
 - [x] Inscripción a eventos/talleres con cupos y control de duplicados.
 - [x] Contenido inicial de eventos y blog.
