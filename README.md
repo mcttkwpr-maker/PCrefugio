@@ -133,4 +133,4 @@ El dominio oficial ya está conectado. Revisa [docs/AUDITORIA-PRODUCCION.md](doc
 - [ ] Aviso por correo de mensajes e inscripciones.
 - [ ] Cuentas individuales para el panel (hoy es una clave compartida).
 - [ ] Equipo y talleres reales.
-- [ ] Enlazar el dominio `practicacolectivaelrefugio.com` a Cloudflare.
+- [x] Enlazar el dominio `practicacolectivaelrefugio.com` a Cloudflare, con HTTPS y `www` redirigido.

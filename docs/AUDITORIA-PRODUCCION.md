@@ -1,21 +1,20 @@
 # Auditoría de producción
 
 **Sitio:** Práctica Colectiva El Refugio  
-**Producción actual:** https://pcrefugio.pages.dev  
+**Producción actual:** https://practicacolectivaelrefugio.com  
 **Fecha:** 11 de diciembre de 2026  
 **Alcance:** revisión técnica de build, enlaces, SEO, accesibilidad, encabezados, formularios, CMS, D1 y preparación para el dominio oficial. No sustituye una revisión legal.
 
 ## Veredicto
 
-**Apto para publicar en `pcrefugio.pages.dev` con condiciones.** No lo declararía listo para el dominio oficial ni para una campaña de captación hasta resolver los bloqueadores de la sección siguiente.
+**Apto para publicar en el dominio oficial con condiciones.** El dominio, HTTPS, el canonical y la redirección de `www` ya están activos. Los pendientes son operativos: avisos por correo, contenido real, prueba manual de Turnstile y respaldos.
 
-La base técnica está estable: el build pasa, no hay enlaces internos rotos, la accesibilidad automatizada quedó en cero violaciones y los formularios rechazan envíos sin verificación. Lo que falta es principalmente operativo: dominio, avisos por correo, contenido real y algunos respaldos.
+La base técnica está estable: el build pasa, no hay enlaces internos rotos, la accesibilidad automatizada quedó en cero violaciones y los formularios rechazan envíos sin verificación.
 
 ## Bloqueadores antes de lanzamiento
 
 | Prioridad | Punto | Estado |
 |---|---|---|
-| P0 | **Dominio oficial no conectado.** El proyecto de Pages solo tiene `pcrefugio.pages.dev`. El dominio `practicacolectivaelrefugio.com` sigue apuntando al aparcamiento de GoDaddy (`DPS/2.0.0`). | Pendiente |
 | P0 | **No hay aviso por correo** cuando llega un mensaje o una inscripción. Los datos quedan en D1, pero nadie recibe una notificación. | Pendiente |
 | P1 | **Turnstile real no se probó en un navegador normal.** Se validó el flujo con las claves de prueba de Cloudflare; el navegador automatizado no resuelve el reto real. | Verificar manualmente |
 | P1 | **Contenido incompleto para lanzar:** no hay talleres publicados, el equipo está vacío y los dos eventos existentes ya pasaron. | Pendiente |
@@ -42,7 +41,7 @@ La base técnica está estable: el build pasa, no hay enlaces internos rotos, la
 | Enlaces internos y assets | 0 rotos |
 | Página 404 | Responde 404 correctamente |
 | Sitemap | 14 URLs públicas; `/admin/` excluido |
-| Robots | `Sitemap: https://pcrefugio.pages.dev/sitemap-index.xml`; `/admin/` y `/uploads/` bloqueados |
+| Robots | `Sitemap: https://practicacolectivaelrefugio.com/sitemap-index.xml`; `/admin/` y `/uploads/` bloqueados |
 | Axe (WCAG 2.0/2.1 A y AA + best practices) | **0 violaciones** en Inicio, Colectivo, Eventos, Talleres, Blog, Contacto, Semillero, Privacidad y Términos |
 | Encabezados | HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: SAMEORIGIN` |
 | Formulario de contacto sin Turnstile | 400 (rechazado) |
@@ -50,9 +49,24 @@ La base técnica está estable: el build pasa, no hay enlaces internos rotos, la
 | API del panel sin sesión | 401 (rechazado) |
 | Base D1 | Tablas `contact_messages` y `registrations`; 0 mensajes y 0 inscripciones al cierre |
 | Repositorio | Público, rama `main` |
-| Dominio del proyecto Pages | Solo `pcrefugio.pages.dev` |
+| Dominio del proyecto Pages | `practicacolectivaelrefugio.com` y `www` |
+| HTTPS y canonical | Activos en el dominio oficial; canonical y OG usan el dominio oficial |
+| Redirección `www` | 301 hacia `https://practicacolectivaelrefugio.com` |
+| `pcrefugio.pages.dev` | Sigue respondiendo 200; es el deployment de respaldo |
 
 La accesibilidad automatizada no sustituye una prueba manual con teclado y lector de pantalla. Antes de lanzar conviene probar el menú móvil, el formulario y la inscripción con una persona usuaria real.
+
+## Dominio y certificado
+
+- **Dominio principal:** https://practicacolectivaelrefugio.com
+- **www:** redirige con 301 al dominio principal.
+- **Nameservers:** `gemma.ns.cloudflare.com` y `walt.ns.cloudflare.com`.
+- **HTTPS:** activo para el dominio raíz y `www`.
+- **Canonical, OG y sitemap:** usan el dominio oficial.
+- **DMARC:** se conservó el TXT existente.
+- **Correo:** no hay MX; la dirección de contacto sigue siendo Gmail.
+- **CMS:** falta agregar el dominio oficial a los **Dominios permitidos** de Sveltia Additions. Hazlo desde `/admin/` → Administration → Domains. Sin ese paso, el CMS puede abrir en el dominio nuevo pero rechazar el inicio de sesión.
+- **`pcrefugio.pages.dev`:** sigue disponible como respaldo del deployment. Se puede redirigir al dominio oficial después de configurar el CMS.
 
 ## Rendimiento y mejoras recomendadas
 
@@ -96,10 +110,12 @@ npx wrangler d1 execute el-refugio-db --remote --command \
 
 ## Checklist de lanzamiento
 
-- [ ] Conectar `practicacolectivaelrefugio.com` a Cloudflare Pages.
-- [ ] Configurar `SITE_URL=https://practicacolectivaelrefugio.com` en Pages y reconstruir.
-- [ ] Actualizar `site_url` y `display_url` en `public/admin/config.yml`.
-- [ ] Redirigir `www` al dominio principal y decidir si `pages.dev` redirige al dominio.
+- [x] Conectar `practicacolectivaelrefugio.com` a Cloudflare Pages.
+- [x] Configurar el dominio oficial como `Astro.site` y reconstruir.
+- [x] Actualizar `site_url` y `display_url` en `public/admin/config.yml`.
+- [x] Redirigir `www` al dominio principal.
+- [ ] Agregar `practicacolectivaelrefugio.com` y `www` a los dominios permitidos de Sveltia Additions.
+- [ ] Decidir si `pcrefugio.pages.dev` redirige al dominio oficial después de configurar el CMS.
 - [ ] Configurar aviso por correo para mensajes e inscripciones (Resend u otro proveedor).
 - [ ] Probar Turnstile en un navegador real: contacto e inscripción.
 - [ ] Publicar al menos un evento futuro y un taller con inscripción.
