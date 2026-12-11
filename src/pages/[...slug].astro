@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer from '../components/BlockRenderer.astro';
+
+export async function getStaticPaths() {
+  const reserved = new Set(['home', 'colectivo', 'contacto']);
+  const pages = await getCollection('pages');
+  return pages
+    .filter((page) => !reserved.has(page.id))
+    .map((page) => ({
+      params: { slug: page.id },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+const { title, seo, sections } = page.data;
+---
+
+<BaseLayout
+  title={seo.title ?? title}
+  description={seo.description}
+  image={seo.image}
+  noindex={seo.noindex}
+>
+  <BlockRenderer sections={sections} />
+</BaseLayout>
