@@ -60,6 +60,56 @@ header {
     object-fit: contain;
 }
 
+/* =========================================
+   MARCA SIMPLIFICADA
+   ========================================= */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--verde-selva);
+    line-height: 1;
+}
+
+.brand-mark {
+    display: block;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 auto;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand-kicker {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+}
+
+.brand-name {
+    font-family: 'Bitter', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--verde-selva);
+    transition: color 0.3s;
+}
+
+.brand:hover .brand-name { color: var(--rojo-vino); }
+
+.brand:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 4px;
+    border-radius: 10px;
+}
+
 nav ul {
     list-style: none;
     display: flex;
@@ -375,6 +425,18 @@ footer {
         flex-direction: column;
         gap: 15px;
     }
+
+    .brand-mark {
+        width: 46px;
+        height: 46px;
+    }
+
+    .brand-kicker {
+        font-size: 0.56rem;
+        letter-spacing: 0.09em;
+    }
+
+    .brand-name { font-size: 1.3rem; }
     nav ul {
         flex-wrap: wrap;
         justify-content: center;
@@ -648,4 +710,15 @@ footer {
 
 .btn-evento:hover {
     background-color: #122b25;
+}
+
+/* =========================================
+   AJUSTES MÓVILES DE REJILLAS
+   ========================================= */
+@media (max-width: 768px) {
+    .eventos-grid,
+    .grid-blog,
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
 }
