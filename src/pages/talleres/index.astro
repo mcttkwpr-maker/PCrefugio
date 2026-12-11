@@ -34,6 +34,7 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
 
   <section class="section-eventos">
     <div class="container">
+      <h2 class="section-title">Talleres disponibles</h2>
       {
         workshops.length > 0 ? (
           <div class="workshops-grid">

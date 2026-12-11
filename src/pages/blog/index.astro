@@ -31,6 +31,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 
   <section class="section-blog">
     <div class="container">
+      <h2 class="section-title">Últimas historias</h2>
       {
         posts.length > 0 ? (
           <div class="grid-blog">

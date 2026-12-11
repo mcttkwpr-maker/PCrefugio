@@ -15,7 +15,7 @@
   --madera: #c2903e;
   --texto: #333333;
   --texto-suave: #5f5a52;
-  --texto-suave: color-mix(in srgb, var(--texto) 65%, var(--crema));
+  --texto-suave: color-mix(in srgb, var(--texto) 78%, var(--crema));
   --blanco: #ffffff;
   --borde: #e4ddd1;
   --borde: color-mix(in srgb, var(--verde-selva) 14%, var(--crema));

@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /uploads/
-
-Sitemap: https://practicacolectivaelrefugio.com/sitemap-index.xml
