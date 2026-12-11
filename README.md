@@ -52,6 +52,19 @@ En **Configuración → Datos del sitio → Marca y colores** se puede cambiar e
 
 También se pueden cambiar el **favicon**, el **icono para iOS** y la **imagen para compartir (OG)**. Si se dejan vacíos, se usan los archivos fijos del proyecto.
 
+### Portadas de página
+
+En **Páginas** están **Inicio**, **El Colectivo**, **Contacto**, **Eventos**, **Talleres** y **Blog**. Cada una tiene un bloque **Portada de la página** con:
+
+- **Imagen de portada** — foto horizontal, preferiblemente de 1600 px o más.
+- **Descripción de la imagen** — para lectores de pantalla y redes.
+- **Encuadre** — centro, arriba o abajo.
+- En Eventos, Talleres y Blog también se pueden cambiar el **texto superior**, el **título** y la **introducción** del encabezado.
+
+En Inicio, El Colectivo y Contacto el título y el texto salen de la sección **Portada**; la imagen se toma del bloque de portada de la página.
+
+Las imágenes se suben al CMS y quedan en `public/uploads`; no hace falta tocar código. Al guardar, el CMS hace commit y Cloudflare reconstruye el sitio.
+
 ## Despliegue
 
 Cloudflare Pages debe usar:
@@ -88,6 +101,7 @@ El panel usa la sesión de Sveltia CMS Additions y exige rol **admin**; también
 - [x] Autenticación con Sveltia CMS Additions y GitHub App conectada.
 - [x] Configuración de build de Cloudflare en Astro.
 - [x] Logo, colores, favicon e imagen OG editables desde el CMS.
+- [x] Portadas con imagen editable en Inicio, Colectivo, Contacto, Eventos, Talleres y Blog.
 - [x] Formulario de contacto con D1, validación, Turnstile y límite de envíos.
 - [x] Inscripción a eventos/talleres con cupos y control de duplicados.
 - [x] Contenido inicial de eventos y blog.

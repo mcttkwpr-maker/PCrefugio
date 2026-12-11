@@ -2,6 +2,10 @@ title: Contacto
 seo:
   title: "Contacto | Práctica Colectiva El Refugio"
   description: "Escríbenos para participar en talleres, eventos o actividades de Práctica Colectiva El Refugio en Vega Alta, Puerto Rico."
+hero:
+  image: /img/form-img.jpg
+  imageAlt: "Miembros de Práctica Colectiva El Refugio frente a un mural"
+  imagePosition: center
 sections:
   - type: hero
     title: "Hablemos del próximo toque."

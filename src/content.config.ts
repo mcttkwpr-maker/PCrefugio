@@ -106,11 +106,21 @@ const section = z.discriminatedUnion('type', [
   }),
 ]);
 
+const pageHero = z.object({
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+  imagePosition: z.enum(['center', 'top', 'bottom']).default('center'),
+  eyebrow: z.string().optional(),
+  title: z.string().optional(),
+  text: z.string().optional(),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.yml', base: './src/content/pages' }),
   schema: z.object({
     title: z.string(),
     seo: seo.default({ noindex: false }),
+    hero: pageHero.optional(),
     sections: z.array(section).default([]),
   }),
 });

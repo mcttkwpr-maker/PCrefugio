@@ -9,11 +9,12 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   canonical?: string;
   noindex?: boolean;
 }
 
-const { title, description, image, canonical, noindex = false } = Astro.props;
+const { title, description, image, imageAlt, canonical, noindex = false } = Astro.props;
 
 const settingsEntry = await getEntry('settings', 'site');
 const settings = settingsEntry?.data;
@@ -47,7 +48,7 @@ const faviconType = favicon.endsWith('.svg')
 const appleTouchIcon = branding?.appleTouchIcon || '/apple-touch-icon.png';
 const ogImagePath = image || branding?.ogImage || '/icon-512.png';
 const ogImage = absoluteUrl(ogImagePath, Astro.site);
-const ogImageAlt = branding?.ogImageAlt || metaDescription;
+const ogImageAlt = imageAlt || branding?.ogImageAlt || metaDescription;
 const logoUrl = absoluteUrl(branding?.logo || '/icon-512.png', Astro.site);
 
 const sameAs = settings

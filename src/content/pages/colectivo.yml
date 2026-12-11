@@ -2,6 +2,10 @@ title: El Colectivo
 seo:
   title: "El Colectivo | Práctica Colectiva El Refugio"
   description: "Somos un grupo dedicado a la práctica de los ritmos afropuertorriqueños: bomba, plena, canto y baile. Conoce nuestro manifiesto y nuestro equipo."
+hero:
+  image: /img/tambores.jpg
+  imageAlt: "Tambores de bomba de distintos colores"
+  imagePosition: center
 sections:
   - type: hero
     title: "Detrás de cada toque, hay una familia."

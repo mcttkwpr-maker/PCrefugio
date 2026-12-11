@@ -16,15 +16,23 @@ type Section = CollectionEntry<'pages'>['data']['sections'][number];
 
 interface Props {
   sections: Section[];
+  heroImage?: string;
+  heroImagePosition?: 'center' | 'top' | 'bottom';
 }
 
-const { sections } = Astro.props;
+const { sections, heroImage, heroImagePosition } = Astro.props;
 ---
 
 {
   sections.map((section) => (
     <>
-      {section.type === 'hero' && <Hero block={section} />}
+      {section.type === 'hero' && (
+        <Hero
+          block={section}
+          imageOverride={heroImage}
+          imagePosition={heroImagePosition}
+        />
+      )}
       {section.type === 'richText' && <RichText block={section} />}
       {section.type === 'imageText' && <ImageText block={section} />}
       {section.type === 'cards' && <Cards block={section} />}

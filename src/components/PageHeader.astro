@@ -1,0 +1,42 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: 'center' | 'top' | 'bottom';
+}
+
+const {
+  eyebrow,
+  title,
+  text,
+  image,
+  imageAlt = '',
+  imagePosition = 'center',
+} = Astro.props;
+---
+
+<section
+  class:list={['page-header', { 'page-header--with-image': Boolean(image) }]}
+  style={image ? `--page-header-position: ${imagePosition}` : undefined}
+>
+  {
+    image && (
+      <img
+        class="page-header__bg"
+        src={image}
+        alt={imageAlt}
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    )
+  }
+  <div class="container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {text && <p class="page-intro">{text}</p>}
+  </div>
+</section>

@@ -1,0 +1,12 @@
+title: Blog
+seo:
+  title: "Blog"
+  description: "Historias, noticias y apuntes sobre la bomba, la plena y la comunidad de Práctica Colectiva El Refugio."
+hero:
+  eyebrow: "Saberes del Refugio"
+  title: "Historias, noticias y apuntes"
+  text: "Un espacio para compartir lo que aprendemos alrededor del barril: la historia de nuestros ritmos, los procesos de la agrupación y las voces de la comunidad."
+  image: /img/hero-bg.png
+  imageAlt: "Tambores de bomba de distintos colores"
+  imagePosition: center
+sections: []

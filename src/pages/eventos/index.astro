@@ -1,8 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import EventCard from '../../components/cards/EventCard.astro';
 import { isUpcoming } from '../../lib/site';
+
+const page = await getEntry('pages', 'eventos');
+const hero = page?.data.hero;
 
 const events = await getCollection('events', ({ data }) => !data.draft);
 const upcoming = events
@@ -14,18 +18,21 @@ const past = events
 ---
 
 <BaseLayout
-  title="Eventos"
-  description="Próximos encuentros, toques y actividades culturales de Práctica Colectiva El Refugio en Vega Alta, Puerto Rico."
+  title={page?.data.seo.title ?? page?.data.title ?? 'Eventos'}
+  description={page?.data.seo.description ??
+    'Próximos encuentros, toques y actividades culturales de Práctica Colectiva El Refugio en Vega Alta, Puerto Rico.'}
+  image={page?.data.seo.image ?? hero?.image}
+  imageAlt={hero?.imageAlt}
 >
-  <section class="page-header">
-    <div class="container">
-      <p class="eyebrow">Agenda</p>
-      <h1>Próximos encuentros</h1>
-      <p class="page-intro">
-        Toques comunitarios, festivales y actividades alrededor del barril. Consulta las fechas y acompáñanos.
-      </p>
-    </div>
-  </section>
+  <PageHeader
+    eyebrow={hero?.eyebrow ?? 'Agenda'}
+    title={hero?.title ?? 'Próximos encuentros'}
+    text={hero?.text ??
+      'Toques comunitarios, festivales y actividades alrededor del barril. Consulta las fechas y acompáñanos.'}
+    image={hero?.image}
+    imageAlt={hero?.imageAlt}
+    imagePosition={hero?.imagePosition}
+  />
 
   <section class="section-eventos">
     <div class="container">

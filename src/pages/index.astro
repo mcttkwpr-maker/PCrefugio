@@ -6,14 +6,19 @@ import BlockRenderer from '../components/BlockRenderer.astro';
 const page = await getEntry('pages', 'home');
 if (!page) throw new Error('No se encontró la página de inicio');
 
-const { title, seo, sections } = page.data;
+const { title, seo, hero, sections } = page.data;
 ---
 
 <BaseLayout
   title={seo.title ?? title}
   description={seo.description}
-  image={seo.image}
+  image={seo.image ?? hero?.image}
+  imageAlt={hero?.imageAlt}
   noindex={seo.noindex}
 >
-  <BlockRenderer sections={sections} />
+  <BlockRenderer
+    sections={sections}
+    heroImage={hero?.image}
+    heroImagePosition={hero?.imagePosition}
+  />
 </BaseLayout>

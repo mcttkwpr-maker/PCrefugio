@@ -3,15 +3,18 @@ import type { HeroBlock } from '../../lib/types';
 
 interface Props {
   block: HeroBlock;
+  imageOverride?: string;
+  imagePosition?: 'center' | 'top' | 'bottom';
 }
 
-const { block } = Astro.props;
-const image = block.image;
+const { block, imageOverride, imagePosition = 'center' } = Astro.props;
+const image = imageOverride || block.image;
+const safeImage = image?.replaceAll("'", '%27');
 ---
 
 <section
   class:list={['hero', `hero--${block.variant}`, { 'hero--with-image': Boolean(image) }]}
-  style={image ? `--hero-image: url('${image}')` : undefined}
+  style={safeImage ? `--hero-image: url('${safeImage}'); --hero-position: ${imagePosition}` : undefined}
 >
   <div class="hero-content">
     <h1>{block.title}</h1>

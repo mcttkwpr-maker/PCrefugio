@@ -2,12 +2,14 @@ title: Inicio
 seo:
   title: "Práctica Colectiva El Refugio"
   description: "Bomba, plena y comunidad en Vega Alta, Puerto Rico. Talleres, encuentros y actividades culturales alrededor del barril."
+hero:
+  image: /img/hero-bg.png
+  imageAlt: "Cinco tambores de bomba de distintos colores"
+  imagePosition: center
 sections:
   - type: hero
     title: "Nos reunimos alrededor del barril."
     text: "Tocar, cantar y bailar. Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena puertorriqueña."
-    image: /img/hero-bg.png
-    imageAlt: "Cinco tambores de bomba de distintos colores"
     primaryCta:
       label: "Avísame del Próximo Toque"
       url: /contacto

@@ -1,7 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import WorkshopCard from '../../components/cards/WorkshopCard.astro';
+
+const page = await getEntry('pages', 'talleres');
+const hero = page?.data.hero;
 
 const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).sort((a, b) => {
   if (!a.data.start && !b.data.start) return a.data.title.localeCompare(b.data.title);
@@ -12,18 +16,21 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
 ---
 
 <BaseLayout
-  title="Talleres"
-  description="Talleres formativos de bomba, plena, canto y baile con Práctica Colectiva El Refugio."
+  title={page?.data.seo.title ?? page?.data.title ?? 'Talleres'}
+  description={page?.data.seo.description ??
+    'Talleres formativos de bomba, plena, canto y baile con Práctica Colectiva El Refugio.'}
+  image={page?.data.seo.image ?? hero?.image}
+  imageAlt={hero?.imageAlt}
 >
-  <section class="page-header">
-    <div class="container">
-      <p class="eyebrow">Formación</p>
-      <h1>Talleres del Refugio</h1>
-      <p class="page-intro">
-        Espacios de aprendizaje para todxs: desde los primeros toques hasta la investigación y la escritura de canciones.
-      </p>
-    </div>
-  </section>
+  <PageHeader
+    eyebrow={hero?.eyebrow ?? 'Formación'}
+    title={hero?.title ?? 'Talleres del Refugio'}
+    text={hero?.text ??
+      'Espacios de aprendizaje para todxs: desde los primeros toques hasta la investigación y la escritura de canciones.'}
+    image={hero?.image}
+    imageAlt={hero?.imageAlt}
+    imagePosition={hero?.imagePosition}
+  />
 
   <section class="section-eventos">
     <div class="container">

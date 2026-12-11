@@ -40,6 +40,24 @@ collections:
           - { name: description, label: Descripción para Google, widget: text, required: false, hint: "Máximo 160 caracteres." }
           - { name: image, label: Imagen para compartir, widget: image, required: false }
           - { name: noindex, label: Ocultar de buscadores, widget: boolean, default: false }
+      - name: hero
+        label: Portada de la página
+        widget: object
+        collapsed: false
+        required: false
+        hint: "Imagen de fondo del encabezado. En Inicio, El Colectivo y Contacto se usa en la sección Portada; en Eventos, Talleres y Blog controla el encabezado completo."
+        fields:
+          - { name: image, label: Imagen de portada, widget: image, required: false, hint: "Foto horizontal de al menos 1600 px de ancho. Se muestra detrás del título." }
+          - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false, hint: "Para lectores de pantalla y buscadores." }
+          - name: imagePosition
+            label: Encuadre de la imagen
+            widget: select
+            options: [{ label: Centro, value: center }, { label: Arriba, value: top }, { label: Abajo, value: bottom }]
+            default: center
+            hint: "Ajusta qué parte de la foto se ve."
+          - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Solo se usa en Eventos, Talleres y Blog. Ejemplo: Agenda." }
+          - { name: title, label: Título del encabezado, widget: string, required: false, hint: "Solo se usa en Eventos, Talleres y Blog." }
+          - { name: text, label: Introducción del encabezado, widget: text, required: false, hint: "Solo se usa en Eventos, Talleres y Blog." }
       - name: sections
         label: Secciones de la página
         widget: list
@@ -51,8 +69,6 @@ collections:
             fields:
               - { name: title, label: Título, widget: string, required: true }
               - { name: text, label: Texto, widget: text, required: false }
-              - { name: image, label: Imagen de fondo, widget: image, required: false }
-              - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
               - name: primaryCta
                 label: Botón principal
                 widget: object

@@ -335,7 +335,7 @@ ol {
   padding: 120px 24px;
   background-color: var(--verde-selva);
   background-image: var(--hero-image, none);
-  background-position: center;
+  background-position: var(--hero-position, center);
   background-size: cover;
   color: var(--blanco);
   text-align: center;
@@ -434,6 +434,54 @@ ol {
 
 .page-header h1 {
   margin-bottom: 14px;
+}
+
+.page-header--with-image {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0 80px;
+  background: var(--verde-selva);
+  color: var(--blanco);
+}
+
+.page-header__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--page-header-position, center);
+}
+
+.page-header--with-image::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 43, 37, 0.68) 0%,
+    rgba(18, 43, 37, 0.82) 58%,
+    rgba(18, 43, 37, 0.9) 100%
+  );
+  content: '';
+}
+
+.page-header--with-image .container {
+  position: relative;
+  z-index: 2;
+}
+
+.page-header--with-image .eyebrow {
+  color: var(--madera);
+}
+
+.page-header--with-image h1 {
+  color: var(--blanco);
+}
+
+.page-header--with-image .page-intro {
+  color: #f1ece4;
 }
 
 .page-intro {
@@ -1432,6 +1480,10 @@ ol {
 
   .hero {
     padding: 72px 18px;
+  }
+
+  .page-header--with-image {
+    padding: 76px 0 58px;
   }
 
   .hero-actions {
