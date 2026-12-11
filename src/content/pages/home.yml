@@ -16,8 +16,8 @@ sections:
       url: /talleres
     variant: dark
   - type: upcomingEvents
-    title: "Próximos Encuentros y Talleres"
-    text: "El barril está listo. Descubre dónde será nuestro próximo toque, taller o actividad comunitaria."
+    title: "Encuentros y Talleres"
+    text: "Próximas actividades y momentos recientes alrededor del barril."
     limit: 3
   - type: contactForm
     title: "El próximo toque se está cocinando..."

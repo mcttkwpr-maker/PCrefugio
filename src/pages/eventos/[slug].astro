@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, formatTime } from '../../lib/site';
+import { formatDate, formatTime, renderMarkdown } from '../../lib/site';
 
 export async function getStaticPaths() {
   const events = await getCollection('events', ({ data }) => !data.draft);
@@ -75,6 +75,8 @@ const jsonLd = {
 
     <div class="container detail-body">
       {data.image && <img class="detail-image" src={data.image} alt={data.imageAlt ?? ''} loading="eager" />}
+
+      {data.description && <div class="prose" set:html={renderMarkdown(data.description)} />}
 
       <dl class="detail-list">
         <div><dt>Lugar</dt><dd>{data.venue}{data.address ? `, ${data.address}` : ''}</dd></div>

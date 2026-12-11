@@ -4,9 +4,10 @@ import { formatDay, formatMonth, formatTime } from '../../lib/site';
 
 interface Props {
   event: Event;
+  past?: boolean;
 }
 
-const { event } = Astro.props;
+const { event, past = false } = Astro.props;
 const href = `/eventos/${event.id}`;
 const statusLabel =
   event.data.status === 'cancelled'
@@ -22,7 +23,7 @@ const statusLabel =
     <span class="mes">{formatMonth(event.data.start)}</span>
   </div>
   <div class="evento-info">
-    <span class="evento-tipo">{statusLabel ?? 'Evento'}</span>
+    <span class="evento-tipo">{statusLabel ?? (past ? 'Edición reciente' : 'Evento')}</span>
     <h3><a href={href}>{event.data.title}</a></h3>
     <p>{event.data.summary}</p>
     <div class="evento-detalles">

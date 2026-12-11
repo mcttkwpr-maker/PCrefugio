@@ -1,0 +1,19 @@
+title: "Herencia del Tambor en el Viejo San Juan"
+summary: "Mercado artesanal, espectáculos folclóricos y presentaciones de bomba y plena para celebrar la Navidad."
+description: |
+  Una tarde para celebrar nuestras raíces al ritmo de la bomba y la plena, con mercado artesanal y espectáculos folclóricos en el Viejo San Juan.
+
+  La actividad es libre de costo y abierta a toda la familia.
+start: 2026-12-05T16:00:00-04:00
+allDay: false
+venue: "Plaza de la Barandilla"
+address: "Viejo San Juan"
+municipality: "San Juan, Puerto Rico"
+mode: presencial
+image: /img/tambores.jpg
+imageAlt: "Tambores de bomba de distintos colores"
+registration: none
+price: "Evento libre de costo"
+status: scheduled
+featured: true
+draft: false

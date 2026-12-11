@@ -215,6 +215,7 @@ collections:
     fields:
       - { name: title, label: Título, widget: string, required: true }
       - { name: summary, label: Resumen, widget: text, required: true }
+      - { name: description, label: Descripción completa, widget: markdown, required: false }
       - { name: start, label: Fecha y hora de inicio, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: true, hint: "Hora de Puerto Rico (AST)." }
       - { name: end, label: Fecha y hora de fin, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: false }
       - { name: allDay, label: Todo el día, widget: boolean, default: false }

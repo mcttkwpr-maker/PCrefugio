@@ -14,7 +14,14 @@ const interests = block.interestOptions.length > 0 ? block.interestOptions : ['I
 
 <section class="section-form" id="formulario">
   <div class="form-shell">
-    <div class="form-image" role="img" aria-label="Miembros de Práctica Colectiva El Refugio frente a un mural"></div>
+    <div class="form-image">
+      <img
+        src="/img/form-img.jpg"
+        alt="Miembros de Práctica Colectiva El Refugio frente a un mural"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
     <div class="form-content">
       <h2>{block.title}</h2>
       {block.text && <p class="form-intro">{block.text}</p>}

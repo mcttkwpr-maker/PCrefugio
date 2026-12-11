@@ -10,9 +10,16 @@ interface Props {
 
 const { block } = Astro.props;
 
-const events = (await getCollection('events', ({ data }) => !data.draft && data.status === 'scheduled' && isUpcoming(data.start)))
-  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime())
-  .slice(0, block.limit);
+const allEvents = await getCollection('events', ({ data }) => !data.draft && data.status === 'scheduled');
+const upcoming = allEvents
+  .filter((event) => isUpcoming(event.data.start))
+  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+const recent = allEvents
+  .filter((event) => !isUpcoming(event.data.start))
+  .sort((a, b) => b.data.start.getTime() - a.data.start.getTime());
+
+const showingPast = upcoming.length === 0;
+const events = (showingPast ? recent : upcoming).slice(0, block.limit);
 ---
 
 <section class="section-eventos" id="eventos">
@@ -23,7 +30,7 @@ const events = (await getCollection('events', ({ data }) => !data.draft && data.
     {
       events.length > 0 ? (
         <div class="eventos-grid">
-          {events.map((event) => <EventCard event={event} />)}
+          {events.map((event) => <EventCard event={event} past={showingPast} />)}
         </div>
       ) : (
         <div class="empty-state">
