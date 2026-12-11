@@ -1,0 +1,17 @@
+---
+import { TURNSTILE_SITE_KEY } from '../lib/turnstile';
+---
+
+{
+  TURNSTILE_SITE_KEY && (
+    <div class="turnstile-wrap">
+      <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="light" />
+      <script
+        is:inline
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      />
+    </div>
+  )
+}

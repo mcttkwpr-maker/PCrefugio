@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import type { ContactFormBlock } from '../../lib/types';
+import Turnstile from '../Turnstile.astro';
 
 interface Props {
   block: ContactFormBlock;
@@ -10,7 +11,6 @@ const { block } = Astro.props;
 const settingsEntry = await getEntry('settings', 'site');
 const settings = settingsEntry?.data;
 const interests = block.interestOptions.length > 0 ? block.interestOptions : ['Información general'];
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <section class="section-form" id="formulario">
@@ -110,14 +110,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         <input type="hidden" name="evento" data-event-field />
         <input type="hidden" name="taller" data-workshop-field />
 
-        {
-          turnstileSiteKey && (
-            <>
-              <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" />
-              <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
-            </>
-          )
-        }
+        <Turnstile />
 
         <button type="submit" class="btn-primary btn-form">{block.buttonLabel}</button>
         {block.privacyNote && <p class="micro-copy" id="contacto-privacidad-nota">{block.privacyNote}</p>}

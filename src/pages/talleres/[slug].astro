@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RegistrationForm from '../../components/RegistrationForm.astro';
 import { formatDate, formatTime, renderMarkdown } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -13,6 +14,9 @@ export async function getStaticPaths() {
 
 const { workshop } = Astro.props;
 const { data } = workshop;
+const registrationOpen =
+  ['open', 'upcoming'].includes(data.status) &&
+  (!data.start || data.start.getTime() > Date.now() - 6 * 60 * 60 * 1000);
 ---
 
 <BaseLayout title={data.title} description={data.summary} image={data.image}>
@@ -47,17 +51,29 @@ const { data } = workshop;
       {data.description && <div class="prose" set:html={renderMarkdown(data.description)} />}
 
       {
-        data.status !== 'cancelled' && data.registration !== 'none' && (
+        data.registration === 'external' && data.registrationUrl && registrationOpen && (
           <div class="detail-actions">
-            <a
-              class="btn-primary"
-              href={data.registration === 'external' && data.registrationUrl ? data.registrationUrl : `/contacto?taller=${workshop.id}`}
-              target={data.registration === 'external' ? '_blank' : undefined}
-              rel={data.registration === 'external' ? 'noopener' : undefined}
-            >
+            <a class="btn-primary" href={data.registrationUrl} target="_blank" rel="noopener">
               Inscribirme
             </a>
           </div>
+        )
+      }
+
+      {
+        data.registration === 'internal' && registrationOpen && (
+          <RegistrationForm
+            activityType="workshop"
+            activitySlug={workshop.id}
+            activityTitle={data.title}
+            capacity={data.capacity}
+          />
+        )
+      }
+
+      {
+        data.registration === 'internal' && !registrationOpen && (
+          <p class="notice">La inscripción para este taller está cerrada.</p>
         )
       }
 

@@ -1144,6 +1144,35 @@ ol {
   margin: 10px 0;
 }
 
+.registration {
+  margin-top: 42px;
+  padding-top: 32px;
+  border-top: 1px solid var(--borde);
+}
+
+.registration h2 {
+  margin-bottom: 10px;
+}
+
+.registration > p {
+  color: var(--texto-suave);
+}
+
+.registration-form {
+  max-width: 720px;
+  margin-top: 22px;
+}
+
+.capacity-note {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #f8eee0;
+  color: var(--rojo-vino) !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 /* =========================================
    ARTÍCULO Y DETALLE
    ========================================= */

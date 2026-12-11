@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RegistrationForm from '../../components/RegistrationForm.astro';
 import { formatDate, formatTime, renderMarkdown } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -15,6 +16,8 @@ const { event } = Astro.props;
 const { data } = event;
 const statusLabel =
   data.status === 'cancelled' ? 'Evento cancelado' : data.status === 'postponed' ? 'Evento aplazado' : null;
+const registrationOpen =
+  data.status === 'scheduled' && data.start.getTime() > Date.now() - 6 * 60 * 60 * 1000;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -87,17 +90,29 @@ const jsonLd = {
       </dl>
 
       {
-        data.status === 'scheduled' && data.registration !== 'none' && (
+        data.registration === 'external' && data.registrationUrl && registrationOpen && (
           <div class="detail-actions">
-            <a
-              class="btn-primary"
-              href={data.registration === 'external' && data.registrationUrl ? data.registrationUrl : `/contacto?evento=${event.id}`}
-              target={data.registration === 'external' ? '_blank' : undefined}
-              rel={data.registration === 'external' ? 'noopener' : undefined}
-            >
+            <a class="btn-primary" href={data.registrationUrl} target="_blank" rel="noopener">
               Inscribirme
             </a>
           </div>
+        )
+      }
+
+      {
+        data.registration === 'internal' && registrationOpen && (
+          <RegistrationForm
+            activityType="event"
+            activitySlug={event.id}
+            activityTitle={data.title}
+            capacity={data.capacity}
+          />
+        )
+      }
+
+      {
+        data.registration === 'internal' && !registrationOpen && (
+          <p class="notice">La inscripción para esta actividad está cerrada.</p>
         )
       }
 

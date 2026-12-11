@@ -1,0 +1,2 @@
+export const TURNSTILE_SITE_KEY =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGrNACThcOAs6n-F';

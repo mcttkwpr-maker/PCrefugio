@@ -1,0 +1,146 @@
+---
+import { getEntry } from 'astro:content';
+import Turnstile from './Turnstile.astro';
+
+interface Props {
+  activityType: 'event' | 'workshop';
+  activitySlug: string;
+  activityTitle: string;
+  capacity?: number;
+}
+
+const { activityType, activitySlug, activityTitle, capacity } = Astro.props;
+const settingsEntry = await getEntry('settings', 'site');
+const settings = settingsEntry?.data;
+---
+
+<section class="registration" id="inscripcion">
+  <h2>Inscríbete</h2>
+  <p>
+    Completa tus datos para reservar tu espacio en <strong>{activityTitle}</strong>.
+  </p>
+  {capacity && <p class="capacity-note">Cupos disponibles: {capacity}</p>}
+
+  <form action="/api/inscripcion" method="post" class="registration-form" data-registration-form>
+    <input type="hidden" name="tipo" value={activityType} />
+    <input type="hidden" name="actividad" value={activitySlug} />
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="registro-nombre">Tu nombre</label>
+        <input
+          id="registro-nombre"
+          name="nombre"
+          type="text"
+          autocomplete="name"
+          maxlength="120"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="registro-email">Tu correo electrónico</label>
+        <input
+          id="registro-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="200"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="registro-telefono">Teléfono <span class="optional">(opcional)</span></label>
+      <input
+        id="registro-telefono"
+        name="telefono"
+        type="tel"
+        autocomplete="tel"
+        maxlength="40"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="registro-notas">Notas o necesidades <span class="optional">(opcional)</span></label>
+      <textarea
+        id="registro-notas"
+        name="notas"
+        rows="3"
+        maxlength="1000"
+        placeholder="¿Necesitas algo para participar?"
+      ></textarea>
+    </div>
+
+    <div class="form-group form-group--check">
+      <input id="registro-privacidad" name="privacidad" type="checkbox" required />
+      <label for="registro-privacidad">
+        Autorizo que me contacten sobre esta actividad y acepto el uso de mis datos para gestionar la
+        inscripción.
+      </label>
+    </div>
+
+    <div class="form-honeypot" aria-hidden="true">
+      <label for="registro-website">No completes este campo</label>
+      <input id="registro-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <Turnstile />
+
+    <button type="submit" class="btn-primary btn-form">Confirmar inscripción</button>
+    <p class="form-status" data-registration-status role="status" hidden></p>
+  </form>
+
+  {settings?.email && (
+    <p class="micro-copy">
+      ¿Problemas con el formulario? Escríbenos a <a href={`mailto:${settings.email}`}>{settings.email}</a>.
+    </p>
+  )}
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector('[data-registration-form]');
+    if (!form) return;
+    const status = form.querySelector('[data-registration-status]');
+    if (!status) return;
+
+    const show = (message, isError = false) => {
+      status.hidden = false;
+      status.textContent = message;
+      status.classList.toggle('form-status--error', isError);
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      if (data.get('website')) return;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+
+        let result = {};
+        try {
+          result = await response.json();
+        } catch {
+          result = {};
+        }
+
+        if (response.ok) {
+          show(result.message || '¡Inscripción confirmada!');
+          form.reset();
+          if (window.turnstile) window.turnstile.reset();
+          return;
+        }
+
+        show(result.message || 'No pudimos completar la inscripción. Intenta de nuevo.', true);
+      } catch {
+        show('No pudimos completar la inscripción. Revisa tu conexión e intenta de nuevo.', true);
+      }
+    });
+  })();
+</script>
