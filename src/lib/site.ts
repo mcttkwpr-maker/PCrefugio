@@ -46,6 +46,12 @@ export function isPast(value: Date | string): boolean {
   return !isUpcoming(value);
 }
 
+export function normalizePath(path: string): string {
+  let normalized = path.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  if (normalized.length > 1) normalized = normalized.replace(/\/$/, '');
+  return normalized || '/';
+}
+
 export function absoluteUrl(path: string, site: URL | undefined): string {
   if (path.startsWith('http')) return path;
   return new URL(path, site ?? new URL('https://practicacolectivaelrefugio.com')).toString();

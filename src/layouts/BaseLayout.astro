@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { absoluteUrl } from '../lib/site';
+import { absoluteUrl, normalizePath } from '../lib/site';
 import '../styles/global.css';
 
 interface Props {
@@ -20,9 +20,12 @@ const settings = settingsEntry?.data;
 const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 const metaDescription = description ?? settings?.description ?? '';
-const canonicalUrl = canonical
-  ? absoluteUrl(canonical, Astro.site)
-  : new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const canonicalPath = canonical
+  ? canonical.startsWith('http')
+    ? canonical
+    : normalizePath(canonical)
+  : normalizePath(Astro.url.pathname);
+const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
 const ogImage = image ? absoluteUrl(image, Astro.site) : absoluteUrl('/icon-512.png', Astro.site);
 
 const sameAs = settings
