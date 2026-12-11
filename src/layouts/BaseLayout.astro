@@ -18,6 +18,16 @@ const { title, description, image, canonical, noindex = false } = Astro.props;
 const settingsEntry = await getEntry('settings', 'site');
 const settings = settingsEntry?.data;
 const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
+const branding = settings?.branding;
+const colors = branding?.colors ?? {};
+const themeStyle = [
+  `--crema: ${colors.background ?? '#F9F6F0'}`,
+  `--texto: ${colors.text ?? '#333333'}`,
+  `--verde-selva: ${colors.brand ?? '#1A3A32'}`,
+  `--rojo-vino: ${colors.accent ?? '#7B1C2E'}`,
+  `--teal: ${colors.link ?? '#007B85'}`,
+  `--madera: ${colors.detail ?? '#C2903E'}`,
+].join('; ');
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 const metaDescription = description ?? settings?.description ?? '';
 const canonicalPath = canonical
@@ -57,7 +67,7 @@ const organization = {
 ---
 
 <!doctype html>
-<html lang="es-PR">
+<html lang="es-PR" style={themeStyle}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -82,7 +92,7 @@ const organization = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#1A3A32" />
+    <meta name="theme-color" content={colors.brand ?? '#1A3A32'} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -7,6 +7,11 @@ interface Props {
 
 const { settings } = Astro.props;
 const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
+const branding = settings?.branding;
+const logo = branding?.logo ?? '/img/isotipo.svg';
+const logoAlt = branding?.logoAlt ?? '';
+const brandName = branding?.brandName ?? 'El Refugio';
+const brandKicker = branding?.brandKicker ?? 'Práctica Colectiva de Bomba';
 const nav = settings?.nav ?? [
   { label: 'Inicio', url: '/' },
   { label: 'El Colectivo', url: '/colectivo' },
@@ -28,10 +33,10 @@ function isActive(url: string): boolean {
 <header class="site-header">
   <div class="container header-content">
     <a class="brand" href="/" aria-label={`${siteName} — Inicio`}>
-      <img src="/img/isotipo.svg" alt="" class="brand-mark" width="56" height="56" />
+      <img src={logo} alt={logoAlt} class="brand-mark" width="56" height="56" />
       <span class="brand-text">
-        <span class="brand-kicker">Práctica Colectiva de Bomba</span>
-        <span class="brand-name">El Refugio</span>
+        <span class="brand-kicker">{brandKicker}</span>
+        <span class="brand-name">{brandName}</span>
       </span>
     </a>
 

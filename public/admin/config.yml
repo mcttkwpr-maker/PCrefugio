@@ -324,6 +324,28 @@ collections:
           - { name: siteName, label: Nombre completo, widget: string, required: true }
           - { name: shortName, label: Nombre corto, widget: string, required: true }
           - { name: description, label: Descripción, widget: text, required: true }
+          - name: branding
+            label: Marca y colores
+            widget: object
+            collapsed: false
+            required: false
+            hint: "Mantén buen contraste entre el texto y el fondo. El logo se muestra a 56 px."
+            fields:
+              - { name: logo, label: Logo, widget: image, required: false, hint: "PNG o SVG cuadrado, preferiblemente con fondo transparente." }
+              - { name: logoAlt, label: Texto alternativo del logo, widget: string, required: false }
+              - { name: brandName, label: Nombre corto, widget: string, required: false, default: "El Refugio" }
+              - { name: brandKicker, label: Línea superior, widget: string, required: false, default: "Práctica Colectiva de Bomba" }
+              - name: colors
+                label: Colores
+                widget: object
+                required: false
+                fields:
+                  - { name: background, label: Fondo, widget: color, default: "#F9F6F0" }
+                  - { name: text, label: Texto, widget: color, default: "#333333" }
+                  - { name: brand, label: Color principal, widget: color, default: "#1A3A32" }
+                  - { name: accent, label: Botones y acentos, widget: color, default: "#7B1C2E" }
+                  - { name: link, label: Enlaces, widget: color, default: "#007B85" }
+                  - { name: detail, label: Detalles, widget: color, default: "#C2903E" }
           - { name: email, label: Correo, widget: string, required: false }
           - name: phonePrimary
             label: Teléfono principal

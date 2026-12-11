@@ -46,6 +46,12 @@ Todo el contenido se administra desde `/admin/`. Las páginas institucionales se
 
 Las colecciones vacías se muestran con un mensaje de “próximamente” y se activan en cuanto se publica el primer contenido.
 
+### Marca y colores
+
+En **Configuración → Datos del sitio → Marca y colores** se puede cambiar el logo, el nombre corto, la línea superior y los colores principales del sitio (fondo, texto, color principal, botones, enlaces y detalles). Al guardar, el CMS hace commit y Cloudflare reconstruye el sitio.
+
+El favicon y la imagen para compartir siguen siendo archivos fijos del proyecto; se pueden cambiar más adelante sin tocar el contenido.
+
 ## Despliegue
 
 Cloudflare Pages debe usar:

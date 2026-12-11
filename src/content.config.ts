@@ -211,6 +211,24 @@ const settings = defineCollection({
       .object({ name: z.string(), number: z.string() })
       .optional(),
     address: z.string().optional(),
+    branding: z
+      .object({
+        logo: z.string().optional(),
+        logoAlt: z.string().optional(),
+        brandName: z.string().optional(),
+        brandKicker: z.string().optional(),
+        colors: z
+          .object({
+            background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+            text: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+            brand: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+            accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+            link: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+            detail: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+          })
+          .optional(),
+      })
+      .optional(),
     social: z
       .object({
         facebook: z.string().optional(),

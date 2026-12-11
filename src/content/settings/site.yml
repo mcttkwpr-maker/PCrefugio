@@ -1,6 +1,18 @@
 siteName: Práctica Colectiva El Refugio
 shortName: El Refugio
 description: "Bomba, plena y comunidad en Vega Alta, Puerto Rico."
+branding:
+  logo: /img/isotipo.svg
+  logoAlt: Práctica Colectiva El Refugio
+  brandName: El Refugio
+  brandKicker: Práctica Colectiva de Bomba
+  colors:
+    background: "#F9F6F0"
+    text: "#333333"
+    brand: "#1A3A32"
+    accent: "#7B1C2E"
+    link: "#007B85"
+    detail: "#C2903E"
 email: elrefugiopracticacolectiva@gmail.com
 phonePrimary:
   name: Karen M. Rosado

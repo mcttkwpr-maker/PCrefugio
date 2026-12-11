@@ -7,14 +7,18 @@
   --crema: #f9f6f0;
   --verde-selva: #1a3a32;
   --verde-oscuro: #122b25;
+  --verde-oscuro: color-mix(in srgb, var(--verde-selva) 82%, #000000);
   --rojo-vino: #7b1c2e;
   --rojo-oscuro: #5a131f;
+  --rojo-oscuro: color-mix(in srgb, var(--rojo-vino) 82%, #000000);
   --teal: #007b85;
   --madera: #c2903e;
   --texto: #333333;
   --texto-suave: #5f5a52;
+  --texto-suave: color-mix(in srgb, var(--texto) 65%, var(--crema));
   --blanco: #ffffff;
   --borde: #e4ddd1;
+  --borde: color-mix(in srgb, var(--verde-selva) 14%, var(--crema));
   --sombra: 0 18px 50px rgba(18, 43, 37, 0.1);
   --radio: 12px;
   --container: 1180px;
@@ -181,6 +185,7 @@ ol {
   flex: 0 0 auto;
   width: 56px;
   height: 56px;
+  object-fit: contain;
 }
 
 .brand-text {
