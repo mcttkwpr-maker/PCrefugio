@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer from '../components/BlockRenderer.astro';
+
+const page = await getEntry('pages', 'contacto');
+if (!page) throw new Error('No se encontró la página de contacto');
+
+const { title, seo, sections } = page.data;
+---
+
+<BaseLayout
+  title={seo.title ?? title}
+  description={seo.description}
+  image={seo.image}
+  noindex={seo.noindex}
+>
+  <BlockRenderer sections={sections} />
+</BaseLayout>

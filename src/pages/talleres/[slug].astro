@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, formatTime, renderMarkdown } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const workshops = await getCollection('workshops', ({ data }) => !data.draft);
+  return workshops.map((workshop) => ({
+    params: { slug: workshop.id },
+    props: { workshop },
+  }));
+}
+
+const { workshop } = Astro.props;
+const { data } = workshop;
+---
+
+<BaseLayout title={data.title} description={data.summary} image={data.image}>
+  <article class="event-detail">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Taller · {data.mode}</p>
+        <h1>{data.title}</h1>
+        <p class="page-intro">{data.summary}</p>
+        {(data.start || data.duration) && (
+          <p class="event-when">
+            {data.start && formatDate(data.start)}
+            {data.start && !data.duration && ` · ${formatTime(data.start)}`}
+            {data.duration && ` · ${data.duration}`}
+          </p>
+        )}
+      </div>
+    </header>
+
+    <div class="container detail-body">
+      {data.image && <img class="detail-image" src={data.image} alt={data.imageAlt ?? ''} loading="eager" />}
+
+      <dl class="detail-list">
+        {data.facilitator && <div><dt>Facilita</dt><dd>{data.facilitator}</dd></div>}
+        {data.venue && <div><dt>Lugar</dt><dd>{data.venue}{data.address ? `, ${data.address}` : ''}</dd></div>}
+        {data.capacity && <div><dt>Cupos</dt><dd>{data.capacity}</dd></div>}
+        {data.price && <div><dt>Precio</dt><dd>{data.price}</dd></div>}
+        {data.requirements && <div><dt>Requisitos</dt><dd>{data.requirements}</dd></div>}
+        {data.materials && <div><dt>Materiales</dt><dd>{data.materials}</dd></div>}
+      </dl>
+
+      {data.description && <div class="prose" set:html={renderMarkdown(data.description)} />}
+
+      {
+        data.status !== 'cancelled' && data.registration !== 'none' && (
+          <div class="detail-actions">
+            <a
+              class="btn-primary"
+              href={data.registration === 'external' && data.registrationUrl ? data.registrationUrl : `/contacto?taller=${workshop.id}`}
+              target={data.registration === 'external' ? '_blank' : undefined}
+              rel={data.registration === 'external' ? 'noopener' : undefined}
+            >
+              Inscribirme
+            </a>
+          </div>
+        )
+      }
+
+      <a class="card-link" href="/talleres">← Volver a talleres</a>
+    </div>
+  </article>
+</BaseLayout>

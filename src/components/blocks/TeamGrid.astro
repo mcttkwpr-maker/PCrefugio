@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import type { TeamGridBlock } from '../../lib/types';
+
+interface Props {
+  block: TeamGridBlock;
+}
+
+const { block } = Astro.props;
+const members = (await getCollection('team', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+{
+  members.length > 0 && (
+    <section class="section-team">
+      <div class="container">
+        <h2 class="section-title">{block.title}</h2>
+        {block.text && <p class="section-intro">{block.text}</p>}
+        <div class="team-grid">
+          {members.map((member) => {
+            const initials = member.data.name
+              .split(/\s+/)
+              .filter(Boolean)
+              .map((part) => part[0])
+              .slice(0, 2)
+              .join('')
+              .toUpperCase();
+            return (
+              <article class="team-member">
+                {member.data.photo ? (
+                  <img
+                    class="member-photo"
+                    src={member.data.photo}
+                    alt={member.data.photoAlt ?? member.data.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span class="member-photo member-photo--initials" aria-hidden="true">{initials}</span>
+                )}
+                <h3 class="member-name">{member.data.name}</h3>
+                <p class="member-role">{member.data.role}</p>
+                {member.data.bio && <p class="member-bio">{member.data.bio}</p>}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}

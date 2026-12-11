@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/cards/EventCard.astro';
+import { isUpcoming } from '../../lib/site';
+
+const events = await getCollection('events', ({ data }) => !data.draft);
+const upcoming = events
+  .filter((event) => event.data.status === 'scheduled' && isUpcoming(event.data.start))
+  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+const past = events
+  .filter((event) => !isUpcoming(event.data.start) || event.data.status !== 'scheduled')
+  .sort((a, b) => b.data.start.getTime() - a.data.start.getTime());
+---
+
+<BaseLayout
+  title="Eventos"
+  description="Próximos encuentros, toques y actividades culturales de Práctica Colectiva El Refugio en Vega Alta, Puerto Rico."
+>
+  <section class="page-header">
+    <div class="container">
+      <p class="eyebrow">Agenda</p>
+      <h1>Próximos encuentros</h1>
+      <p class="page-intro">
+        Toques comunitarios, festivales y actividades alrededor del barril. Consulta las fechas y acompáñanos.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-eventos">
+    <div class="container">
+      <h2 class="section-title">Eventos próximos</h2>
+      {
+        upcoming.length > 0 ? (
+          <div class="eventos-grid">
+            {upcoming.map((event) => <EventCard event={event} />)}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <p>Estamos preparando el próximo encuentro. Escríbenos y te avisamos en cuanto tengamos fecha.</p>
+            <a class="btn-primary" href="/contacto">Avísame del próximo toque</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    past.length > 0 && (
+      <section class="section-eventos section-eventos--past">
+        <div class="container">
+          <h2 class="section-title">Ediciones anteriores</h2>
+          <div class="eventos-grid">
+            {past.map((event) => <EventCard event={event} past />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

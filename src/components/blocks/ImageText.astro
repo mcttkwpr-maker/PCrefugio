@@ -1,0 +1,22 @@
+---
+import type { ImageTextBlock } from '../../lib/types';
+import { renderMarkdown } from '../../lib/site';
+
+interface Props {
+  block: ImageTextBlock;
+}
+
+const { block } = Astro.props;
+---
+
+<section class="section-image-text">
+  <div class:list={['container', 'image-text', { 'image-text--reverse': block.imagePosition === 'left' }]}>
+    <div class="image-text__media">
+      <img src={block.image} alt={block.imageAlt} loading="lazy" decoding="async" />
+    </div>
+    <div class="image-text__body prose">
+      <h2>{block.title}</h2>
+      <div set:html={renderMarkdown(block.body)} />
+    </div>
+  </div>
+</section>

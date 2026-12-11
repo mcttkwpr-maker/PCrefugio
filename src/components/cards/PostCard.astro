@@ -1,0 +1,32 @@
+---
+import type { Post } from '../../lib/types';
+import { formatDate } from '../../lib/site';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const href = `/blog/${post.id}`;
+---
+
+<article class="card">
+  <a class="card-media" href={href} tabindex="-1" aria-hidden="true">
+    {
+      post.data.cover ? (
+        <img src={post.data.cover} alt={post.data.coverAlt ?? ''} loading="lazy" decoding="async" />
+      ) : (
+        <span class="card-media__placeholder">{post.data.category}</span>
+      )
+    }
+  </a>
+  <div class="card-content">
+    <span class="card-tag">{post.data.category}</span>
+    <h3><a href={href}>{post.data.title}</a></h3>
+    <p>{post.data.description}</p>
+    <p class="card-meta">
+      <time datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate)}</time>
+    </p>
+    <a href={href} class="card-link">Leer artículo →</a>
+  </div>
+</article>

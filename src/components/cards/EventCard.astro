@@ -1,0 +1,35 @@
+---
+import type { Event } from '../../lib/types';
+import { formatDay, formatMonth, formatTime } from '../../lib/site';
+
+interface Props {
+  event: Event;
+  past?: boolean;
+}
+
+const { event, past = false } = Astro.props;
+const href = `/eventos/${event.id}`;
+const statusLabel =
+  event.data.status === 'cancelled'
+    ? 'Cancelado'
+    : event.data.status === 'postponed'
+      ? 'Aplazado'
+      : null;
+---
+
+<article class="evento-card">
+  <div class="evento-fecha" aria-hidden="true">
+    <span class="dia">{formatDay(event.data.start)}</span>
+    <span class="mes">{formatMonth(event.data.start)}</span>
+  </div>
+  <div class="evento-info">
+    <span class="evento-tipo">{statusLabel ?? (past ? 'Edición reciente' : 'Evento')}</span>
+    <h3><a href={href}>{event.data.title}</a></h3>
+    <p>{event.data.summary}</p>
+    <div class="evento-detalles">
+      {!event.data.allDay && <span>🕒 {formatTime(event.data.start)}</span>}
+      <span>📍 {event.data.venue}{event.data.municipality ? `, ${event.data.municipality}` : ''}</span>
+    </div>
+    <a href={href} class="btn-evento">{event.data.registration === 'none' ? 'Más información' : 'Ver e inscribirme'}</a>
+  </div>
+</article>

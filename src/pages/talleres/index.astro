@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkshopCard from '../../components/cards/WorkshopCard.astro';
+
+const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).sort((a, b) => {
+  if (!a.data.start && !b.data.start) return a.data.title.localeCompare(b.data.title);
+  if (!a.data.start) return 1;
+  if (!b.data.start) return -1;
+  return a.data.start.getTime() - b.data.start.getTime();
+});
+---
+
+<BaseLayout
+  title="Talleres"
+  description="Talleres formativos de bomba, plena, canto y baile con Práctica Colectiva El Refugio."
+>
+  <section class="page-header">
+    <div class="container">
+      <p class="eyebrow">Formación</p>
+      <h1>Talleres del Refugio</h1>
+      <p class="page-intro">
+        Espacios de aprendizaje para todxs: desde los primeros toques hasta la investigación y la escritura de canciones.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-eventos">
+    <div class="container">
+      {
+        workshops.length > 0 ? (
+          <div class="workshops-grid">
+            {workshops.map((workshop) => <WorkshopCard workshop={workshop} />)}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <p>Estamos preparando el calendario de talleres. Escríbenos para recibir información cuando abramos inscripciones.</p>
+            <a class="btn-primary" href="/contacto">Quiero información</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

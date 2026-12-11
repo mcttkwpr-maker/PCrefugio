@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.cover}
+>
+  <article class="post">
+    <header class="post-header">
+      <div class="container">
+        <p class="eyebrow">{post.data.category}</p>
+        <h1>{post.data.title}</h1>
+        <p class="post-meta">
+          <time datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate)}</time>
+          {post.data.author && <span> · {post.data.author}</span>}
+        </p>
+        {post.data.description && <p class="post-intro">{post.data.description}</p>}
+      </div>
+    </header>
+
+    {
+      post.data.cover && (
+        <div class="container">
+          <img
+            class="post-cover"
+            src={post.data.cover}
+            alt={post.data.coverAlt ?? ''}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      )
+    }
+
+    <div class="container prose">
+      <Content />
+    </div>
+
+    <div class="container post-footer">
+      <a class="card-link" href="/blog">← Volver al blog</a>
+    </div>
+  </article>
+</BaseLayout>

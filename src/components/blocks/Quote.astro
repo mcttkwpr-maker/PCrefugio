@@ -1,0 +1,23 @@
+---
+import type { QuoteBlock } from '../../lib/types';
+
+interface Props {
+  block: QuoteBlock;
+}
+
+const { block } = Astro.props;
+---
+
+<section class="section-quote">
+  <div class="container">
+    <blockquote>
+      <p>{block.quote}</p>
+      {block.author && (
+        <footer>
+          — {block.author}
+          {block.role && <span>{block.role}</span>}
+        </footer>
+      )}
+    </blockquote>
+  </div>
+</section>

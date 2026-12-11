@@ -1,0 +1,32 @@
+---
+import type { CardsBlock } from '../../lib/types';
+
+interface Props {
+  block: CardsBlock;
+}
+
+const { block } = Astro.props;
+---
+
+{
+  block.items.length > 0 && (
+    <section class="section-cards">
+      <div class="container">
+        {block.title && <h2 class="section-title">{block.title}</h2>}
+        {block.text && <p class="section-intro">{block.text}</p>}
+        <div class="cards-grid">
+          {block.items.map((item) => (
+            <article class="info-card">
+              {item.image && <img src={item.image} alt={item.imageAlt ?? ''} loading="lazy" decoding="async" />}
+              <div class="info-card__body">
+                <h3>{item.title}</h3>
+                {item.text && <p>{item.text}</p>}
+                {item.linkUrl && item.linkLabel && <a class="card-link" href={item.linkUrl}>{item.linkLabel} →</a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

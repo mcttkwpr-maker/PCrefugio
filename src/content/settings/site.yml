@@ -1,0 +1,33 @@
+siteName: Práctica Colectiva El Refugio
+shortName: El Refugio
+description: "Bomba, plena y comunidad en Vega Alta, Puerto Rico."
+email: elrefugiopracticacolectiva@gmail.com
+phonePrimary:
+  name: Karen M. Rosado
+  number: "787-944-1164"
+phoneSecondary:
+  name: Carlos Santana
+  number: "787-638-0347"
+address: "Vega Alta, Puerto Rico"
+social:
+  facebook: "https://www.facebook.com/profile.php?id=61585825949562"
+  instagram: ""
+  tiktok: ""
+  youtube: ""
+  whatsapp: ""
+nav:
+  - label: Inicio
+    url: /
+  - label: El Colectivo
+    url: /colectivo
+  - label: Eventos
+    url: /eventos
+  - label: Talleres
+    url: /talleres
+  - label: Blog
+    url: /blog
+  - label: Contacto
+    url: /contacto
+footerText: "Práctica Colectiva El Refugio. Todos los derechos reservados."
+ctaLabel: Únete al Refugio
+ctaUrl: /contacto

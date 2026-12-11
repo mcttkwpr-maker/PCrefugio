@@ -1,0 +1,95 @@
+---
+import type { Settings } from '../lib/site';
+
+interface Props {
+  settings?: Settings;
+}
+
+const { settings } = Astro.props;
+const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
+const nav = settings?.nav ?? [
+  { label: 'Inicio', url: '/' },
+  { label: 'El Colectivo', url: '/colectivo' },
+  { label: 'Eventos', url: '/eventos' },
+  { label: 'Talleres', url: '/talleres' },
+  { label: 'Blog', url: '/blog' },
+  { label: 'Contacto', url: '/contacto' },
+];
+const ctaLabel = settings?.ctaLabel ?? 'Únete al Refugio';
+const ctaUrl = settings?.ctaUrl ?? '/contacto';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(url: string): boolean {
+  if (url === '/') return path === '/';
+  return path === url || path.startsWith(`${url}/`);
+}
+---
+
+<header class="site-header">
+  <div class="container header-content">
+    <a class="brand" href="/" aria-label={`${siteName} — Inicio`}>
+      <img src="/img/isotipo.svg" alt="" class="brand-mark" width="56" height="56" />
+      <span class="brand-text">
+        <span class="brand-kicker">Práctica Colectiva de Bomba</span>
+        <span class="brand-name">El Refugio</span>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      data-menu-toggle
+    >
+      <span aria-hidden="true">☰</span>
+    </button>
+
+    <nav class="nav-links" id="menu-principal" aria-label="Navegación principal">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.url} class:list={{ 'is-active': isActive(item.url) }} aria-current={isActive(item.url) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={ctaUrl} class="btn-header">{ctaLabel}</a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector('[data-menu-toggle]');
+    const menu = document.getElementById('menu-principal');
+    if (!toggle || !menu) return;
+
+    const setOpen = (open) => {
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      toggle.querySelector('span').textContent = open ? '✕' : '☰';
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(!menu.classList.contains('is-open'));
+    });
+
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980) setOpen(false);
+    });
+  })();
+</script>
