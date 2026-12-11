@@ -1,3 +1,5 @@
+import { notifyAdmin, type EmailEnv } from '../_lib/email';
+
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   run(): Promise<{ success: boolean }>;
@@ -8,7 +10,7 @@ interface D1Database {
   prepare(query: string): D1PreparedStatement;
 }
 
-interface Env {
+interface Env extends EmailEnv {
   DB?: D1Database;
   TURNSTILE_SECRET_KEY?: string;
   FORM_SALT?: string;
@@ -17,6 +19,7 @@ interface Env {
 interface Context {
   request: Request;
   env: Env;
+  waitUntil?: (promise: Promise<unknown>) => void;
 }
 
 const MAX = {
@@ -62,7 +65,7 @@ function allowedOrigin(origin: string): boolean {
   );
 }
 
-export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
+export const onRequestPost = async ({ request, env, waitUntil }: Context): Promise<Response> => {
   if (!env.DB) {
     return json(
       { ok: false, message: 'El servicio de mensajes todavía no está configurado.' },
@@ -169,6 +172,23 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
 
   if (!result.success) {
     return json({ ok: false, message: 'No pudimos guardar el mensaje. Intenta de nuevo.' }, 500);
+  }
+
+  const notification = notifyAdmin(env, `Nuevo mensaje de ${name}`, [
+    { label: 'Nombre', value: name },
+    { label: 'Correo', value: email },
+    { label: 'Teléfono', value: phone },
+    { label: 'Interés', value: interest },
+    { label: 'Mensaje', value: message },
+    { label: 'Página', value: page },
+    { label: 'Evento', value: eventSlug },
+    { label: 'Taller', value: workshopSlug },
+  ]);
+
+  if (waitUntil) {
+    waitUntil(notification);
+  } else {
+    await notification;
   }
 
   return json({ ok: true, message: '¡Gracias! Recibimos tu mensaje.' }, 201);

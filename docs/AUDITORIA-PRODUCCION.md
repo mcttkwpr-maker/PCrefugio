@@ -15,12 +15,12 @@ La base técnica está estable: el build pasa, no hay enlaces internos rotos, la
 
 | Prioridad | Punto | Estado |
 |---|---|---|
-| P0 | **No hay aviso por correo** cuando llega un mensaje o una inscripción. Los datos quedan en D1, pero nadie recibe una notificación. | Pendiente |
+| P0 | **Aviso por correo:** el código ya está implementado; falta activar Email Service, verificar el Gmail como destino y guardar `EMAIL_API_TOKEN`. | Configuración pendiente |
 | P1 | **Turnstile real no se probó en un navegador normal.** Se validó el flujo con las claves de prueba de Cloudflare; el navegador automatizado no resuelve el reto real. | Verificar manualmente |
 | P1 | **Contenido incompleto para lanzar:** no hay talleres publicados, el equipo está vacío y los dos eventos existentes ya pasaron. | Pendiente |
 | P1 | **Rotar la clave de emergencia del panel.** La clave `ADMIN_PANEL_TOKEN` se compartió en la conversación. El panel ya usa las cuentas del CMS, así que la clave es solo un respaldo. | Recomendado |
 | P1 | **Revisión legal** de Privacidad y Términos antes de una campaña o solicitud de fondos. | Recomendado |
-| P1 | **Respaldos de D1.** No hay un calendario de exportación o copia de seguridad. | Pendiente |
+| P1 | **Respaldos de D1.** Time Travel está activo (7 días en Free) y el workflow semanal cifrado está creado; faltan los secretos de GitHub. | Configuración pendiente |
 
 ## Lo que se corrigió durante la auditoría
 
@@ -116,13 +116,14 @@ npx wrangler d1 execute el-refugio-db --remote --command \
 - [x] Redirigir `www` al dominio principal.
 - [ ] Agregar `practicacolectivaelrefugio.com` y `www` a los dominios permitidos de Sveltia Additions.
 - [ ] Decidir si `pcrefugio.pages.dev` redirige al dominio oficial después de configurar el CMS.
-- [ ] Configurar aviso por correo para mensajes e inscripciones (Resend u otro proveedor).
+- [ ] Activar Email Service, verificar el Gmail del colectivo y guardar `EMAIL_API_TOKEN`. Ver [EMAIL.md](EMAIL.md).
+- [ ] Agregar los secretos del workflow de respaldo y ejecutarlo una vez. Ver [RESPALDOS.md](RESPALDOS.md).
 - [ ] Probar Turnstile en un navegador real: contacto e inscripción.
 - [ ] Publicar al menos un evento futuro y un taller con inscripción.
 - [ ] Completar equipo y contenido real.
 - [ ] Rotar `ADMIN_PANEL_TOKEN` o eliminarlo si el acceso por CMS es suficiente.
 - [ ] Revisar Privacidad y Términos con asesoría legal.
-- [ ] Programar exportación/backup de D1.
+- [ ] Configurar los secretos del respaldo semanal y probar una restauración. Time Travel ya está activo.
 - [ ] Verificar acceso de Cloudflare y Sveltia al repositorio después de hacerlo privado.
 - [ ] Configurar Search Console y una analítica sin cookies si se desea.
 - [ ] Optimizar imágenes a WebP/AVIF.

@@ -1,3 +1,5 @@
+import { notifyAdmin, type EmailEnv } from '../_lib/email';
+
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   run(): Promise<{ success: boolean; meta?: { changes?: number } }>;
@@ -12,7 +14,7 @@ interface Fetcher {
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
 }
 
-interface Env {
+interface Env extends EmailEnv {
   DB?: D1Database;
   ASSETS?: Fetcher;
   TURNSTILE_SECRET_KEY?: string;
@@ -22,6 +24,7 @@ interface Env {
 interface Context {
   request: Request;
   env: Env;
+  waitUntil?: (promise: Promise<unknown>) => void;
 }
 
 interface Activity {
@@ -90,7 +93,7 @@ async function verifyTurnstile(request: Request, env: Env, token: string): Promi
   return Boolean(outcome.success);
 }
 
-export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
+export const onRequestPost = async ({ request, env, waitUntil }: Context): Promise<Response> => {
   if (!env.DB || !env.ASSETS) {
     return json({ ok: false, message: 'El sistema de inscripciones no está configurado.' }, 503);
   }
@@ -227,6 +230,22 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
       );
     }
     throw error;
+  }
+
+  const notification = notifyAdmin(env, `Nueva inscripción: ${activity.title}`, [
+    { label: 'Actividad', value: activity.title },
+    { label: 'Tipo', value: type === 'event' ? 'Evento' : 'Taller' },
+    { label: 'Nombre', value: name },
+    { label: 'Correo', value: email },
+    { label: 'Teléfono', value: phone },
+    { label: 'Notas', value: notes },
+    { label: 'Estado', value: 'Confirmada' },
+  ]);
+
+  if (waitUntil) {
+    waitUntil(notification);
+  } else {
+    await notification;
   }
 
   return json(

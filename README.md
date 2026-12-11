@@ -112,6 +112,11 @@ Dentro del CMS: **/admin/ → Inscripciones**. También en **https://practicacol
 
 El panel usa la sesión de Sveltia CMS Additions y exige rol **admin**; también acepta una clave de emergencia. Permite ver, filtrar, cancelar y exportar inscripciones y mensajes. Ver [docs/PANEL.md](docs/PANEL.md).
 
+## Correo y respaldos
+
+- **Correo:** el código de avisos ya está en `functions/_lib/email.ts`; falta activar Email Service, verificar el Gmail del colectivo y guardar `EMAIL_API_TOKEN`. Ver [docs/EMAIL.md](docs/EMAIL.md).
+- **Respaldos:** Time Travel está activo en D1 (7 días en Free). Además hay un workflow semanal cifrado en `.github/workflows/backup-d1.yml`. Ver [docs/RESPALDOS.md](docs/RESPALDOS.md).
+
 ## Auditoría de producción
 
 El dominio oficial ya está conectado. Revisa [docs/AUDITORIA-PRODUCCION.md](docs/AUDITORIA-PRODUCCION.md) para los pendientes de operación, las pruebas realizadas, el acceso con repositorio privado y la ubicación de D1.
@@ -130,7 +135,8 @@ El dominio oficial ya está conectado. Revisa [docs/AUDITORIA-PRODUCCION.md](doc
 - [x] Inscripción a eventos/talleres con cupos y control de duplicados.
 - [x] Contenido inicial de eventos y blog.
 - [x] Panel de inscripciones y mensajes dentro del CMS, con sesión de Additions y exportación CSV.
-- [ ] Aviso por correo de mensajes e inscripciones.
-- [ ] Cuentas individuales para el panel (hoy es una clave compartida).
+- [ ] Activar aviso por correo de mensajes e inscripciones (código listo).
+- [x] Workflow semanal de respaldo cifrado de D1 (faltan los secretos).
+- [ ] Cuentas individuales para el panel (hoy usa la sesión del CMS y una clave de emergencia).
 - [ ] Equipo y talleres reales.
 - [x] Enlazar el dominio `practicacolectivaelrefugio.com` a Cloudflare, con HTTPS y `www` redirigido.
