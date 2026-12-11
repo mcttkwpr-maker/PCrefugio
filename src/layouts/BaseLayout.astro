@@ -83,6 +83,13 @@ const organization = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      try {
+        if (new URLSearchParams(location.search).has('embed')) {
+          document.documentElement.classList.add('admin-embed');
+        }
+      } catch {}
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonicalUrl} />

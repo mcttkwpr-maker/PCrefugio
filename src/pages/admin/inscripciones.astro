@@ -15,18 +15,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       <div id="admin-login" class="admin-login">
         <h2>Entrar al panel</h2>
-        <p>Escribe la clave de administración. Se guarda solo mientras esta pestaña esté abierta.</p>
-        <form id="admin-login-form">
-          <label for="admin-token">Clave de administración</label>
-          <input
-            id="admin-token"
-            type="password"
-            autocomplete="current-password"
-            required
-            placeholder="Clave del panel"
-          />
-          <button type="submit" class="btn-primary">Entrar</button>
-        </form>
+        <p>
+          Si ya iniciaste sesión en el CMS con una cuenta administradora, entra directo. Este panel
+          valida tu sesión del CMS.
+        </p>
+        <a class="btn-primary admin-login__cms" href="/admin/" target="_top">Iniciar sesión en el CMS</a>
+        <p class="admin-login__hint">
+          Después de entrar al CMS, abre <strong>Inscripciones</strong> en la barra superior.
+        </p>
+
+        <details class="admin-login__fallback">
+          <summary>Usar la clave de emergencia del panel</summary>
+          <p>Esta clave es independiente de tu cuenta del CMS. Úsala solo si el CMS no está disponible.</p>
+          <form id="admin-login-form">
+            <label for="admin-token">Clave de administración</label>
+            <input
+              id="admin-token"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Clave del panel"
+            />
+            <button type="submit" class="btn-primary">Entrar</button>
+          </form>
+        </details>
         <p id="admin-login-error" class="admin-alert" hidden></p>
       </div>
 
@@ -35,6 +47,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <div class="admin-toolbar__links">
             <a href="/admin/">Panel del CMS</a>
             <a href="/" target="_blank" rel="noopener">Ver sitio</a>
+            <span id="admin-user" class="admin-user"></span>
           </div>
           <div class="admin-toolbar__actions">
             <button type="button" class="admin-btn" id="admin-refresh">Actualizar</button>
@@ -77,8 +90,23 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <script is:inline>
   (() => {
     const TOKEN_KEY = 'refugio-admin-token';
+    const CMS_USER_KEY = 'sveltia-cms.user';
+
+    const readCmsUser = () => {
+      try {
+        const value = localStorage.getItem(CMS_USER_KEY);
+        const parsed = value ? JSON.parse(value) : null;
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const cmsUser = readCmsUser();
     const state = {
-      token: sessionStorage.getItem(TOKEN_KEY) || '',
+      token: '',
+      source: '',
+      cmsUser: null,
       tab: 'registrations',
       registrations: [],
       messages: [],
@@ -86,6 +114,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       activity: '',
       status: '',
     };
+
+    if (cmsUser?.refreshToken && cmsUser.role === 'admin') {
+      state.token = cmsUser.refreshToken;
+      state.source = 'cms';
+      state.cmsUser = cmsUser;
+    } else if (cmsUser?.refreshToken) {
+      state.cmsUser = cmsUser;
+    } else {
+      const storedToken = sessionStorage.getItem(TOKEN_KEY);
+      if (storedToken) {
+        state.token = storedToken;
+        state.source = 'panel';
+      }
+    }
 
     const $ = (selector) => document.querySelector(selector);
     const login = $('#admin-login');
@@ -129,12 +171,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       loginError.hidden = !message;
       loginError.textContent = message;
       state.token = '';
+      state.source = '';
       sessionStorage.removeItem(TOKEN_KEY);
     };
 
     const showApp = () => {
       login.hidden = true;
       app.hidden = false;
+      const userLabel = $('#admin-user');
+      if (state.source === 'cms') {
+        userLabel.textContent = `Sesión CMS: ${state.cmsUser?.name || state.cmsUser?.login || 'Administrador'}`;
+        $('#admin-logout').textContent = 'Ir al CMS';
+      } else {
+        userLabel.textContent = 'Clave del panel';
+        $('#admin-logout').textContent = 'Salir';
+      }
     };
 
     async function api(path, options = {}) {
@@ -147,7 +198,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         },
       });
       if (response.status === 401) {
-        showLogin('La clave no es válida o expiró. Vuelve a entrar.');
+        showLogin(
+          state.source === 'cms'
+            ? 'Tu sesión del CMS no es válida o la cuenta no tiene rol de administrador. Vuelve a entrar al CMS.'
+            : 'La clave no es válida o expiró. Vuelve a entrar.',
+        );
         throw new Error('unauthorized');
       }
       const data = await response.json().catch(() => ({}));
@@ -382,6 +437,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       const token = $('#admin-token').value.trim();
       if (!token) return;
       state.token = token;
+      state.source = 'panel';
       sessionStorage.setItem(TOKEN_KEY, token);
       await loadAll();
     });
@@ -414,12 +470,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     $('#admin-refresh').addEventListener('click', loadAll);
     $('#admin-export').addEventListener('click', downloadCsv);
     $('#admin-logout').addEventListener('click', () => {
+      if (state.source === 'cms') {
+        window.top.location.href = '/admin/';
+        return;
+      }
       showLogin();
       showStatus('');
     });
 
     if (state.token) {
       loadAll();
+    } else if (state.cmsUser?.refreshToken) {
+      showLogin(
+        `Tu cuenta del CMS tiene el rol "${state.cmsUser.role || 'sin rol'}". Necesitas una cuenta administradora para ver inscripciones y mensajes.`,
+      );
     } else {
       showLogin();
     }

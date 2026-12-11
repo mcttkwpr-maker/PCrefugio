@@ -18,7 +18,7 @@ interface RegistrationRow {
 }
 
 export const onRequestGet = async ({ request, env }: Context): Promise<Response> => {
-  if (!authorized(request, env) || !env.DB) return unauthorized();
+  if (!(await authorized(request, env)) || !env.DB) return unauthorized();
 
   const origin = request.headers.get('Origin');
   if (origin && !allowedOrigin(origin)) return json({ ok: false, message: 'Origen no permitido.' }, 403);
@@ -57,7 +57,7 @@ export const onRequestGet = async ({ request, env }: Context): Promise<Response>
 };
 
 export const onRequestPatch = async ({ request, env }: Context): Promise<Response> => {
-  if (!authorized(request, env) || !env.DB) return unauthorized();
+  if (!(await authorized(request, env)) || !env.DB) return unauthorized();
 
   const origin = request.headers.get('Origin');
   if (origin && !allowedOrigin(origin)) return json({ ok: false, message: 'Origen no permitido.' }, 403);

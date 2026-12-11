@@ -1860,3 +1860,59 @@ ol {
     padding: 36px 0 60px;
   }
 }
+
+.admin-login__cms {
+  display: inline-flex;
+  margin-top: 6px;
+}
+
+.admin-login__hint {
+  margin-top: 10px;
+  font-size: 0.86rem;
+}
+
+.admin-login__fallback {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borde);
+}
+
+.admin-login__fallback summary {
+  color: var(--teal);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-login__fallback form {
+  margin-top: 12px;
+}
+
+.admin-user {
+  align-self: center;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+.admin-embed .site-header,
+.admin-embed .site-footer,
+.admin-embed .skip-link {
+  display: none !important;
+}
+
+.admin-embed .admin-panel {
+  min-height: 100vh;
+  padding: 22px 0 42px;
+}
+
+.admin-embed .admin-heading {
+  margin-bottom: 18px;
+}
+
+.admin-embed .admin-heading h1 {
+  font-size: 1.9rem;
+}
+
+.admin-embed .admin-heading p:not(.eyebrow) {
+  display: none;
+}

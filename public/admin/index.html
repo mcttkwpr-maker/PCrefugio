@@ -8,5 +8,29 @@
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script>
+      (() => {
+        const register = () => {
+          if (!window.CMS?.registerCustomPage) return false;
+
+          window.CMS.registerCustomPage({
+            id: 'inscripciones',
+            label: 'Inscripciones',
+            icon: 'assignment',
+            url: '/admin/inscripciones?embed=1',
+          });
+
+          return true;
+        };
+
+        if (!register()) {
+          const timer = setInterval(() => {
+            if (register()) clearInterval(timer);
+          }, 100);
+
+          setTimeout(() => clearInterval(timer), 15000);
+        }
+      })();
+    </script>
   </body>
 </html>
