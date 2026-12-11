@@ -112,6 +112,10 @@ Dentro del CMS: **/admin/ → Inscripciones**. También en **https://pcrefugio.p
 
 El panel usa la sesión de Sveltia CMS Additions y exige rol **admin**; también acepta una clave de emergencia. Permite ver, filtrar, cancelar y exportar inscripciones y mensajes. Ver [docs/PANEL.md](docs/PANEL.md).
 
+## Auditoría de producción
+
+Antes de conectar el dominio oficial, revisa [docs/AUDITORIA-PRODUCCION.md](docs/AUDITORIA-PRODUCCION.md): incluye bloqueadores, pruebas realizadas, acceso con repositorio privado y ubicación de D1.
+
 ## Estado actual
 
 - [x] Base Astro con páginas, blog, eventos, talleres, equipo y SEO.
