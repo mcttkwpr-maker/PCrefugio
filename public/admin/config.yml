@@ -5,12 +5,10 @@ backend:
   repo: mcttkwpr-maker/PCrefugio
   branch: main
   auth_type: additions
-  # Reemplaza esta URL por la de tu Worker de Sveltia CMS Additions.
-  # Ver docs/CMS-SETUP.md
-  base_url: https://sveltia-cms-additions.example.workers.dev
+  # Worker de Sveltia CMS Additions en Cloudflare\r\n  base_url: https://elrefugio-cms-auth.pinolero-tic.workers.dev
 
-site_url: https://practicacolectivaelrefugio.com
-display_url: https://practicacolectivaelrefugio.com
+site_url: https://pcrefugio.pages.dev
+display_url: https://pcrefugio.pages.dev
 logo_url: /img/isotipo.svg
 publish_mode: simple
 
