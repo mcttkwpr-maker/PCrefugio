@@ -8,3 +8,5 @@ dist/
 Thumbs.db
 .wrangler/
 _site/
+
+_worker.bundle
