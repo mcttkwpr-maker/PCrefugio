@@ -1,0 +1,36 @@
+---
+import type { Workshop } from '../../lib/types';
+import { formatDate, formatDay, formatMonth } from '../../lib/site';
+
+interface Props {
+  workshop: Workshop;
+}
+
+const { workshop } = Astro.props;
+const href = `/talleres/${workshop.id}`;
+---
+
+<article class="workshop-card">
+  <div class="workshop-date" aria-hidden="true">
+    {workshop.data.start ? (
+      <>
+        <span class="dia">{formatDay(workshop.data.start)}</span>
+        <span class="mes">{formatMonth(workshop.data.start)}</span>
+      </>
+    ) : (
+      <span class="mes">Taller</span>
+    )}
+  </div>
+  <div class="workshop-body">
+    <span class="evento-tipo">{workshop.data.mode}</span>
+    <h3><a href={href}>{workshop.data.title}</a></h3>
+    <p>{workshop.data.summary}</p>
+    <ul class="workshop-meta">
+      {workshop.data.facilitator && <li>Facilita: {workshop.data.facilitator}</li>}
+      {workshop.data.start && <li>{formatDate(workshop.data.start)}</li>}
+      {workshop.data.duration && <li>{workshop.data.duration}</li>}
+      {workshop.data.price && <li>{workshop.data.price}</li>}
+    </ul>
+    <a href={href} class="btn-evento">Ver taller</a>
+  </div>
+</article>

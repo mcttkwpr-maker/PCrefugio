@@ -1,0 +1,17 @@
+---
+import type { CtaBlock } from '../../lib/types';
+
+interface Props {
+  block: CtaBlock;
+}
+
+const { block } = Astro.props;
+---
+
+<section class:list={['section-cta', `section-cta--${block.variant}`]}>
+  <div class="container">
+    <h2>{block.title}</h2>
+    {block.text && <p>{block.text}</p>}
+    <a class="btn-secondary" href={block.ctaUrl}>{block.ctaLabel}</a>
+  </div>
+</section>

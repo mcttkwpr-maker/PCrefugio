@@ -1,0 +1,42 @@
+title: Inicio
+seo:
+  title: "Práctica Colectiva El Refugio"
+  description: "Bomba, plena y comunidad en Vega Alta, Puerto Rico. Talleres, encuentros y actividades culturales alrededor del barril."
+sections:
+  - type: hero
+    title: "Nos reunimos alrededor del barril."
+    text: "Tocar, cantar y bailar. Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena puertorriqueña."
+    image: /img/hero-bg.png
+    imageAlt: "Cinco tambores de bomba de distintos colores"
+    primaryCta:
+      label: "Avísame del Próximo Toque"
+      url: /contacto
+    secondaryCta:
+      label: "Conoce los Talleres"
+      url: /talleres
+    variant: dark
+  - type: upcomingEvents
+    title: "Próximos Encuentros y Talleres"
+    text: "El barril está listo. Descubre dónde será nuestro próximo toque, taller o actividad comunitaria."
+    limit: 3
+  - type: contactForm
+    title: "El próximo toque se está cocinando..."
+    text: "Estamos afinando los tambores y preparando el próximo encuentro. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles."
+    buttonLabel: "Quiero que me avisen"
+    privacyNote: "No hacemos spam. Solo te escribiremos cuando el barril esté listo."
+    interestOptions:
+      - "Aprender a tocar"
+      - "Cantar / Escribir canciones"
+      - "Bailar"
+      - "Aprender de historia"
+      - "Todo lo anterior"
+  - type: recentPosts
+    title: "Saberes del Refugio"
+    text: "Historias, noticias y apuntes sobre la bomba, la plena y nuestra comunidad."
+    limit: 3
+  - type: cta
+    title: "No somos solo un taller, somos un refugio."
+    text: "Un espacio para mantener viva la fórmula original de nuestros ritmos afropuertorriqueños, uniendo el conocimiento histórico con nuestro folclore."
+    ctaLabel: "Conoce al Colectivo"
+    ctaUrl: /colectivo
+    variant: dark

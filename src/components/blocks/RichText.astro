@@ -1,0 +1,17 @@
+---
+import type { RichTextBlock } from '../../lib/types';
+import { renderMarkdown } from '../../lib/site';
+
+interface Props {
+  block: RichTextBlock;
+}
+
+const { block } = Astro.props;
+---
+
+<section class="section-manifiesto">
+  <div class="container prose">
+    {block.title && <h2>{block.title}</h2>}
+    <div set:html={renderMarkdown(block.body)} />
+  </div>
+</section>

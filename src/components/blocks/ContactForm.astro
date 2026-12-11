@@ -1,0 +1,168 @@
+---
+import { getEntry } from 'astro:content';
+import type { ContactFormBlock } from '../../lib/types';
+
+interface Props {
+  block: ContactFormBlock;
+}
+
+const { block } = Astro.props;
+const settingsEntry = await getEntry('settings', 'site');
+const settings = settingsEntry?.data;
+const interests = block.interestOptions.length > 0 ? block.interestOptions : ['Información general'];
+---
+
+<section class="section-form" id="formulario">
+  <div class="form-shell">
+    <div class="form-image" role="img" aria-label="Miembros de Práctica Colectiva El Refugio frente a un mural"></div>
+    <div class="form-content">
+      <h2>{block.title}</h2>
+      {block.text && <p class="form-intro">{block.text}</p>}
+
+      <form
+        action="/api/contacto"
+        method="post"
+        class="contact-form"
+        data-contact-form
+        data-email={settings?.email ?? ''}
+      >
+        <div class="form-group">
+          <label for="contacto-nombre">Tu nombre</label>
+          <input
+            id="contacto-nombre"
+            name="nombre"
+            type="text"
+            autocomplete="name"
+            placeholder="Ej. Juan Pérez"
+            maxlength="120"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="contacto-email">Tu correo electrónico</label>
+          <input
+            id="contacto-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="correo@ejemplo.com"
+            maxlength="200"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="contacto-telefono">Teléfono <span class="optional">(opcional)</span></label>
+          <input
+            id="contacto-telefono"
+            name="telefono"
+            type="tel"
+            autocomplete="tel"
+            placeholder="787-000-0000"
+            maxlength="40"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="contacto-interes">¿Qué te interesa más?</label>
+          <select id="contacto-interes" name="interes">
+            {interests.map((interest) => <option value={interest}>{interest}</option>)}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contacto-mensaje">Mensaje</label>
+          <textarea
+            id="contacto-mensaje"
+            name="mensaje"
+            rows="4"
+            maxlength="2000"
+            placeholder="Cuéntanos qué te gustaría saber o en qué te gustaría participar."
+          ></textarea>
+        </div>
+
+        <div class="form-group form-group--check">
+          <input id="contacto-privacidad" name="privacidad" type="checkbox" required />
+          <label for="contacto-privacidad">
+            Autorizo que me contacten con información sobre actividades del colectivo.
+          </label>
+        </div>
+
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="contacto-website">No completes este campo</label>
+          <input id="contacto-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn-primary btn-form">{block.buttonLabel}</button>
+        {block.privacyNote && <p class="micro-copy" id="contacto-privacidad-nota">{block.privacyNote}</p>}
+        <p class="form-status" data-form-status role="status" hidden></p>
+      </form>
+
+      {
+        (settings?.email || settings?.phonePrimary) && (
+          <div class="contact-details">
+            {settings.email && (
+              <p>
+                <strong>Correo:</strong> <a href={`mailto:${settings.email}`}>{settings.email}</a>
+              </p>
+            )}
+            {settings.phonePrimary && (
+              <p>
+                <strong>{settings.phonePrimary.name}:</strong>{' '}
+                <a href={`tel:${settings.phonePrimary.number.replace(/[^+\d]/g, '')}`}>{settings.phonePrimary.number}</a>
+              </p>
+            )}
+            {settings.phoneSecondary && (
+              <p>
+                <strong>{settings.phoneSecondary.name}:</strong>{' '}
+                <a href={`tel:${settings.phoneSecondary.number.replace(/[^+\d]/g, '')}`}>{settings.phoneSecondary.number}</a>
+              </p>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector('[data-contact-form]');
+    if (!form) return;
+    const status = form.querySelector('[data-form-status]');
+    if (!status) return;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      if (data.get('website')) return;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error('Form endpoint unavailable');
+        status.hidden = false;
+        status.textContent = '¡Gracias! Recibimos tu mensaje y te contactaremos pronto.';
+        form.reset();
+      } catch {
+        const email = form.dataset.email;
+        const subject = encodeURIComponent('Contacto desde el sitio web');
+        const body = encodeURIComponent(
+          `Nombre: ${data.get('nombre') || ''}\nCorreo: ${data.get('email') || ''}\nTeléfono: ${data.get('telefono') || ''}\nInterés: ${data.get('interes') || ''}\n\n${data.get('mensaje') || ''}`,
+        );
+        if (email) {
+          window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+          status.hidden = false;
+          status.textContent = 'Abrimos tu aplicación de correo para completar el envío.';
+        } else {
+          status.hidden = false;
+          status.textContent = 'No pudimos enviar el formulario. Escríbenos por correo.';
+        }
+      }
+    });
+  })();
+</script>

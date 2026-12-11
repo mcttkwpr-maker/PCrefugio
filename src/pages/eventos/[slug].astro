@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, formatTime } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events', ({ data }) => !data.draft);
+  return events.map((event) => ({
+    params: { slug: event.id },
+    props: { event },
+  }));
+}
+
+const { event } = Astro.props;
+const { data } = event;
+const statusLabel =
+  data.status === 'cancelled' ? 'Evento cancelado' : data.status === 'postponed' ? 'Evento aplazado' : null;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: data.title,
+  description: data.summary,
+  startDate: data.start.toISOString(),
+  endDate: data.end?.toISOString(),
+  eventStatus:
+    data.status === 'cancelled'
+      ? 'https://schema.org/EventCancelled'
+      : data.status === 'postponed'
+        ? 'https://schema.org/EventPostponed'
+        : 'https://schema.org/EventScheduled',
+  eventAttendanceMode:
+    data.mode === 'virtual'
+      ? 'https://schema.org/OnlineEventAttendanceMode'
+      : data.mode === 'hibrido'
+        ? 'https://schema.org/MixedEventAttendanceMode'
+        : 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: data.venue,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: data.address,
+      addressLocality: data.municipality,
+      addressRegion: 'PR',
+      addressCountry: 'PR',
+    },
+  },
+  image: data.image,
+  organizer: {
+    '@type': 'Organization',
+    name: 'Práctica Colectiva El Refugio',
+    url: Astro.site?.toString(),
+  },
+};
+---
+
+<BaseLayout title={data.title} description={data.summary} image={data.image}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="event-detail">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Evento · {data.mode}</p>
+        <h1>{data.title}</h1>
+        {statusLabel && <p class="notice">{statusLabel}</p>}
+        <p class="page-intro">{data.summary}</p>
+        <p class="event-when">
+          {formatDate(data.start)}
+          {!data.allDay && ` · ${formatTime(data.start)}`}
+          {data.end && ` – ${formatTime(data.end)}`}
+        </p>
+      </div>
+    </header>
+
+    <div class="container detail-body">
+      {data.image && <img class="detail-image" src={data.image} alt={data.imageAlt ?? ''} loading="eager" />}
+
+      <dl class="detail-list">
+        <div><dt>Lugar</dt><dd>{data.venue}{data.address ? `, ${data.address}` : ''}</dd></div>
+        <div><dt>Municipio</dt><dd>{data.municipality}</dd></div>
+        <div><dt>Modalidad</dt><dd>{data.mode}</dd></div>
+        {data.capacity && <div><dt>Cupos</dt><dd>{data.capacity}</dd></div>}
+        {data.price && <div><dt>Precio</dt><dd>{data.price}</dd></div>}
+      </dl>
+
+      {
+        data.status === 'scheduled' && data.registration !== 'none' && (
+          <div class="detail-actions">
+            <a
+              class="btn-primary"
+              href={data.registration === 'external' && data.registrationUrl ? data.registrationUrl : `/contacto?evento=${event.id}`}
+              target={data.registration === 'external' ? '_blank' : undefined}
+              rel={data.registration === 'external' ? 'noopener' : undefined}
+            >
+              Inscribirme
+            </a>
+          </div>
+        )
+      }
+
+      <a class="card-link" href="/eventos">← Volver a la agenda</a>
+    </div>
+  </article>
+</BaseLayout>

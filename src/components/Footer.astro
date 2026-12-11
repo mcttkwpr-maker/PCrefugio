@@ -1,0 +1,42 @@
+---
+import type { Settings } from '../lib/site';
+
+interface Props {
+  settings?: Settings;
+}
+
+const { settings } = Astro.props;
+const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
+const social = settings?.social ?? {};
+const year = new Date().getFullYear();
+const links = [
+  social.facebook ? { label: 'Facebook', url: social.facebook } : null,
+  social.instagram ? { label: 'Instagram', url: social.instagram } : null,
+  social.whatsapp ? { label: 'WhatsApp', url: social.whatsapp } : null,
+  { label: 'Contacto', url: '/contacto' },
+].filter((link): link is { label: string; url: string } => Boolean(link));
+---
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <span class="footer-title">{siteName}</span>
+      <span class="footer-subtitle">Bomba · Plena · Comunidad</span>
+    </div>
+
+    <div class="footer-links">
+      {
+        links.map((link) => (
+          <a href={link.url} target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+      {settings?.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
+    </div>
+
+    <p class="footer-copy">
+      © {year} {siteName}. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>

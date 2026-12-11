@@ -1,0 +1,28 @@
+---
+import type { GalleryBlock } from '../../lib/types';
+
+interface Props {
+  block: GalleryBlock;
+}
+
+const { block } = Astro.props;
+---
+
+{
+  block.images.length > 0 && (
+    <section class="section-galeria">
+      <div class="container">
+        <h2 class="section-title">{block.title}</h2>
+        {block.text && <p class="section-intro">{block.text}</p>}
+        <div class="galeria-grid">
+          {block.images.map((image) => (
+            <figure class="galeria-item">
+              <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+              {image.caption && <figcaption>{image.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,229 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const link = z.object({
+  label: z.string(),
+  url: z.string(),
+});
+
+const seo = z.object({
+  title: z.string().optional(),
+  description: z.string().optional(),
+  image: z.string().optional(),
+  noindex: z.boolean().default(false),
+});
+
+const galleryImage = z.object({
+  src: z.string(),
+  alt: z.string(),
+  caption: z.string().optional(),
+});
+
+const card = z.object({
+  title: z.string(),
+  text: z.string().optional(),
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+  linkLabel: z.string().optional(),
+  linkUrl: z.string().optional(),
+});
+
+const section = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('hero'),
+    title: z.string(),
+    text: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    primaryCta: link.optional(),
+    secondaryCta: link.optional(),
+    variant: z.enum(['dark', 'light']).default('dark'),
+  }),
+  z.object({
+    type: z.literal('richText'),
+    title: z.string().optional(),
+    body: z.string(),
+  }),
+  z.object({
+    type: z.literal('imageText'),
+    title: z.string(),
+    body: z.string(),
+    image: z.string(),
+    imageAlt: z.string(),
+    imagePosition: z.enum(['left', 'right']).default('right'),
+  }),
+  z.object({
+    type: z.literal('cards'),
+    title: z.string().optional(),
+    text: z.string().optional(),
+    items: z.array(card).default([]),
+  }),
+  z.object({
+    type: z.literal('gallery'),
+    title: z.string(),
+    text: z.string().optional(),
+    images: z.array(galleryImage).default([]),
+  }),
+  z.object({
+    type: z.literal('quote'),
+    quote: z.string(),
+    author: z.string().optional(),
+    role: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal('cta'),
+    title: z.string(),
+    text: z.string().optional(),
+    ctaLabel: z.string(),
+    ctaUrl: z.string(),
+    variant: z.enum(['dark', 'light']).default('dark'),
+  }),
+  z.object({
+    type: z.literal('upcomingEvents'),
+    title: z.string(),
+    text: z.string().optional(),
+    limit: z.number().int().min(1).max(12).default(3),
+  }),
+  z.object({
+    type: z.literal('recentPosts'),
+    title: z.string(),
+    text: z.string().optional(),
+    limit: z.number().int().min(1).max(12).default(3),
+  }),
+  z.object({
+    type: z.literal('teamGrid'),
+    title: z.string(),
+    text: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal('contactForm'),
+    title: z.string(),
+    text: z.string().optional(),
+    buttonLabel: z.string().default('Enviar'),
+    privacyNote: z.string().optional(),
+    interestOptions: z.array(z.string()).default([]),
+  }),
+]);
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    seo: seo.default({ noindex: false }),
+    sections: z.array(section).default([]),
+  }),
+});
+
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    publishDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    author: z.string().default('Práctica Colectiva El Refugio'),
+    category: z.enum(['Historia', 'Noticias', 'Comunidad']).default('Noticias'),
+    tags: z.array(z.string()).default([]),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    draft: z.boolean().default(false),
+    featured: z.boolean().default(false),
+  }),
+});
+
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/events' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    start: z.coerce.date(),
+    end: z.coerce.date().optional(),
+    allDay: z.boolean().default(false),
+    venue: z.string(),
+    address: z.string().optional(),
+    municipality: z.string().default('Vega Alta, Puerto Rico'),
+    mode: z.enum(['presencial', 'virtual', 'hibrido']).default('presencial'),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    registration: z.enum(['none', 'internal', 'external']).default('none'),
+    registrationUrl: z.string().optional(),
+    capacity: z.number().int().positive().optional(),
+    price: z.string().optional(),
+    status: z.enum(['scheduled', 'cancelled', 'postponed']).default('scheduled'),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const workshops = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/workshops' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    description: z.string().optional(),
+    facilitator: z.string().optional(),
+    start: z.coerce.date().optional(),
+    end: z.coerce.date().optional(),
+    duration: z.string().optional(),
+    mode: z.enum(['presencial', 'virtual', 'hibrido']).default('presencial'),
+    venue: z.string().optional(),
+    address: z.string().optional(),
+    requirements: z.string().optional(),
+    capacity: z.number().int().positive().optional(),
+    price: z.string().optional(),
+    materials: z.string().optional(),
+    registration: z.enum(['none', 'internal', 'external']).default('none'),
+    registrationUrl: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    status: z.enum(['open', 'closed', 'cancelled', 'upcoming']).default('upcoming'),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const team = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/team' }),
+  schema: z.object({
+    name: z.string(),
+    role: z.string(),
+    bio: z.string().optional(),
+    photo: z.string().optional(),
+    photoAlt: z.string().optional(),
+    order: z.number().int().default(0),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const settings = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/settings' }),
+  schema: z.object({
+    siteName: z.string(),
+    shortName: z.string(),
+    description: z.string(),
+    email: z.string().optional(),
+    phonePrimary: z
+      .object({ name: z.string(), number: z.string() })
+      .optional(),
+    phoneSecondary: z
+      .object({ name: z.string(), number: z.string() })
+      .optional(),
+    address: z.string().optional(),
+    social: z
+      .object({
+        facebook: z.string().optional(),
+        instagram: z.string().optional(),
+        tiktok: z.string().optional(),
+        youtube: z.string().optional(),
+        whatsapp: z.string().optional(),
+      })
+      .default({}),
+    nav: z.array(link).default([]),
+    footerText: z.string().optional(),
+    ctaLabel: z.string().optional(),
+    ctaUrl: z.string().optional(),
+  }),
+});
+
+export const collections = { pages, posts, events, workshops, team, settings };

@@ -1,0 +1,36 @@
+---
+import type { HeroBlock } from '../../lib/types';
+
+interface Props {
+  block: HeroBlock;
+}
+
+const { block } = Astro.props;
+const image = block.image;
+---
+
+<section
+  class:list={['hero', `hero--${block.variant}`, { 'hero--with-image': Boolean(image) }]}
+  style={image ? `--hero-image: url('${image}')` : undefined}
+>
+  <div class="hero-content">
+    <h1>{block.title}</h1>
+    {block.text && <p>{block.text}</p>}
+    {
+      (block.primaryCta || block.secondaryCta) && (
+        <div class="hero-actions">
+          {block.primaryCta && (
+            <a class="btn-primary" href={block.primaryCta.url}>
+              {block.primaryCta.label}
+            </a>
+          )}
+          {block.secondaryCta && (
+            <a class="btn-secondary" href={block.secondaryCta.url}>
+              {block.secondaryCta.label}
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>

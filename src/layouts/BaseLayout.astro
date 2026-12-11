@@ -1,0 +1,101 @@
+---
+import { getEntry } from 'astro:content';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { absoluteUrl } from '../lib/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image, canonical, noindex = false } = Astro.props;
+
+const settingsEntry = await getEntry('settings', 'site');
+const settings = settingsEntry?.data;
+const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const metaDescription = description ?? settings?.description ?? '';
+const canonicalUrl = canonical
+  ? absoluteUrl(canonical, Astro.site)
+  : new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const ogImage = image ? absoluteUrl(image, Astro.site) : absoluteUrl('/icon-512.png', Astro.site);
+
+const sameAs = settings
+  ? [settings.social.facebook, settings.social.instagram, settings.social.tiktok, settings.social.youtube].filter(
+      (value): value is string => Boolean(value),
+    )
+  : [];
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: siteName,
+  alternateName: settings?.shortName,
+  url: Astro.site?.toString(),
+  logo: absoluteUrl('/icon-512.png', Astro.site),
+  description: settings?.description,
+  email: settings?.email,
+  telephone: settings?.phonePrimary?.number,
+  address: settings
+    ? {
+        '@type': 'PostalAddress',
+        addressLocality: 'Vega Alta',
+        addressRegion: 'PR',
+        addressCountry: 'PR',
+      }
+    : undefined,
+  sameAs,
+};
+---
+
+<!doctype html>
+<html lang="es-PR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_PR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#1A3A32" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header settings={settings} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer settings={settings} />
+  </body>
+</html>

@@ -1,0 +1,362 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: mcttkwpr-maker/PCrefugio
+  branch: main
+  auth_type: additions
+  # Reemplaza esta URL por la de tu Worker de Sveltia CMS Additions.
+  # Ver docs/CMS-SETUP.md
+  base_url: https://sveltia-cms-additions.example.workers.dev
+
+site_url: https://practicacolectivaelrefugio.com
+display_url: https://practicacolectivaelrefugio.com
+logo_url: /img/isotipo.svg
+publish_mode: simple
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: pages
+    label: Páginas
+    label_singular: Página
+    description: Páginas armadas por secciones. Puedes agregar, quitar y reordenar bloques.
+    folder: src/content/pages
+    create: true
+    delete: false
+    extension: yml
+    format: yaml
+    identifier_field: title
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Título de la página, widget: string, required: true }
+      - name: seo
+        label: SEO y redes
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: title, label: Título para Google, widget: string, required: false, hint: "Si lo dejas vacío se usa el título de la página." }
+          - { name: description, label: Descripción para Google, widget: text, required: false, hint: "Máximo 160 caracteres." }
+          - { name: image, label: Imagen para compartir, widget: image, required: false }
+          - { name: noindex, label: Ocultar de buscadores, widget: boolean, default: false }
+      - name: sections
+        label: Secciones de la página
+        widget: list
+        label_singular: Sección
+        summary: "{{fields.title}} ({{type}})"
+        types:
+          - name: hero
+            label: Portada
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Texto, widget: text, required: false }
+              - { name: image, label: Imagen de fondo, widget: image, required: false }
+              - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
+              - name: primaryCta
+                label: Botón principal
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Texto del botón, widget: string }
+                  - { name: url, label: Enlace, widget: string }
+              - name: secondaryCta
+                label: Botón secundario
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Texto del botón, widget: string }
+                  - { name: url, label: Enlace, widget: string }
+              - name: variant
+                label: Fondo
+                widget: select
+                options: [{ label: Oscuro, value: dark }, { label: Claro, value: light }]
+                default: dark
+          - name: richText
+            label: Texto
+            fields:
+              - { name: title, label: Título, widget: string, required: false }
+              - { name: body, label: Contenido, widget: markdown, required: true }
+          - name: imageText
+            label: Imagen con texto
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: body, label: Texto, widget: markdown, required: true }
+              - { name: image, label: Imagen, widget: image, required: true }
+              - { name: imageAlt, label: Descripción de la imagen, widget: string, required: true }
+              - name: imagePosition
+                label: Posición de la imagen
+                widget: select
+                options: [{ label: Derecha, value: right }, { label: Izquierda, value: left }]
+                default: right
+          - name: cards
+            label: Tarjetas
+            fields:
+              - { name: title, label: Título de la sección, widget: string, required: false }
+              - { name: text, label: Introducción, widget: text, required: false }
+              - name: items
+                label: Tarjetas
+                widget: list
+                label_singular: Tarjeta
+                fields:
+                  - { name: title, label: Título, widget: string, required: true }
+                  - { name: text, label: Texto, widget: text, required: false }
+                  - { name: image, label: Imagen, widget: image, required: false }
+                  - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
+                  - { name: linkLabel, label: Texto del enlace, widget: string, required: false }
+                  - { name: linkUrl, label: Enlace, widget: string, required: false }
+          - name: gallery
+            label: Galería
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Introducción, widget: text, required: false }
+              - name: images
+                label: Imágenes
+                widget: list
+                label_singular: Imagen
+                fields:
+                  - { name: src, label: Imagen, widget: image, required: true }
+                  - { name: alt, label: Descripción de la imagen, widget: string, required: true }
+                  - { name: caption, label: Pie de foto, widget: string, required: false }
+          - name: quote
+            label: Cita
+            fields:
+              - { name: quote, label: Cita, widget: text, required: true }
+              - { name: author, label: Autor, widget: string, required: false }
+              - { name: role, label: Rol o descripción, widget: string, required: false }
+          - name: cta
+            label: Llamado a la acción
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Texto, widget: text, required: false }
+              - { name: ctaLabel, label: Texto del botón, widget: string, required: true }
+              - { name: ctaUrl, label: Enlace del botón, widget: string, required: true }
+              - name: variant
+                label: Fondo
+                widget: select
+                options: [{ label: Oscuro, value: dark }, { label: Claro, value: light }]
+                default: dark
+          - name: upcomingEvents
+            label: Próximos eventos (automático)
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Introducción, widget: text, required: false }
+              - { name: limit, label: Cantidad de eventos, widget: number, default: 3, min: 1, max: 12 }
+          - name: recentPosts
+            label: Publicaciones recientes (automático)
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Introducción, widget: text, required: false }
+              - { name: limit, label: Cantidad de publicaciones, widget: number, default: 3, min: 1, max: 12 }
+          - name: teamGrid
+            label: Equipo (automático)
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Introducción, widget: text, required: false }
+          - name: contactForm
+            label: Formulario de contacto
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Texto, widget: text, required: false }
+              - { name: buttonLabel, label: Texto del botón, widget: string, default: Enviar }
+              - { name: privacyNote, label: Nota de privacidad, widget: text, required: false }
+              - name: interestOptions
+                label: Opciones de interés
+                widget: list
+                label_singular: Opción
+                field: { name: option, label: Opción, widget: string }
+                required: false
+
+  - name: posts
+    label: Blog
+    label_singular: Artículo
+    description: Noticias, historias y apuntes. Los borradores no se publican.
+    folder: src/content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: blog/{{slug}}
+    summary: "{{title}} — {{publishDate}}"
+    sortable_fields: [publishDate, title]
+    fields:
+      - { name: title, label: Título, widget: string, required: true }
+      - { name: description, label: Resumen, widget: text, required: true, hint: "Una o dos frases. Aparece en Google y en las tarjetas." }
+      - { name: publishDate, label: Fecha de publicación, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: true }
+      - { name: updatedDate, label: Fecha de actualización, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: false }
+      - { name: author, label: Autor, widget: string, default: "Práctica Colectiva El Refugio" }
+      - name: category
+        label: Categoría
+        widget: select
+        options: [Historia, Noticias, Comunidad]
+        default: Noticias
+      - { name: tags, label: Etiquetas, widget: list, required: false, field: { name: tag, label: Etiqueta, widget: string } }
+      - { name: cover, label: Imagen de portada, widget: image, required: false }
+      - { name: coverAlt, label: Descripción de la portada, widget: string, required: false }
+      - { name: featured, label: Destacado, widget: boolean, default: false }
+      - { name: draft, label: Borrador, widget: boolean, default: true, hint: "Actívalo para no publicarlo todavía." }
+      - { name: body, label: Contenido, widget: markdown, required: true }
+
+  - name: events
+    label: Eventos
+    label_singular: Evento
+    description: Toques, festivales y encuentros. Los eventos pasados se archivan solos.
+    folder: src/content/events
+    create: true
+    extension: yml
+    format: yaml
+    identifier_field: title
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: eventos/{{slug}}
+    summary: "{{title}} — {{start}}"
+    sortable_fields: [start, title]
+    fields:
+      - { name: title, label: Título, widget: string, required: true }
+      - { name: summary, label: Resumen, widget: text, required: true }
+      - { name: start, label: Fecha y hora de inicio, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: true, hint: "Hora de Puerto Rico (AST)." }
+      - { name: end, label: Fecha y hora de fin, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: false }
+      - { name: allDay, label: Todo el día, widget: boolean, default: false }
+      - { name: venue, label: Lugar, widget: string, required: true }
+      - { name: address, label: Dirección, widget: string, required: false }
+      - { name: municipality, label: Municipio, widget: string, default: "Vega Alta, Puerto Rico" }
+      - name: mode
+        label: Modalidad
+        widget: select
+        options: [{ label: Presencial, value: presencial }, { label: Virtual, value: virtual }, { label: Híbrido, value: hibrido }]
+        default: presencial
+      - { name: image, label: Imagen, widget: image, required: false }
+      - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
+      - name: registration
+        label: Inscripción
+        widget: select
+        options: [{ label: No requiere, value: none }, { label: Formulario interno, value: internal }, { label: Enlace externo, value: external }]
+        default: none
+      - { name: registrationUrl, label: Enlace de inscripción, widget: string, required: false }
+      - { name: capacity, label: Cupos, widget: number, required: false, min: 1 }
+      - { name: price, label: Precio, widget: string, required: false, hint: "Ej. Gratis, $10, Aporte voluntario." }
+      - name: status
+        label: Estado
+        widget: select
+        options: [{ label: Programado, value: scheduled }, { label: Aplazado, value: postponed }, { label: Cancelado, value: cancelled }]
+        default: scheduled
+      - { name: featured, label: Destacado, widget: boolean, default: false }
+      - { name: draft, label: Borrador, widget: boolean, default: true }
+
+  - name: workshops
+    label: Talleres
+    label_singular: Taller
+    description: Talleres formativos con fechas, facilitador, requisitos y cupos.
+    folder: src/content/workshops
+    create: true
+    extension: yml
+    format: yaml
+    identifier_field: title
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: talleres/{{slug}}
+    summary: "{{title}}"
+    sortable_fields: [start, title]
+    fields:
+      - { name: title, label: Nombre del taller, widget: string, required: true }
+      - { name: summary, label: Resumen, widget: text, required: true }
+      - { name: description, label: Descripción completa, widget: markdown, required: false }
+      - { name: facilitator, label: Facilitador/a, widget: string, required: false }
+      - { name: start, label: Fecha y hora de inicio, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: false }
+      - { name: end, label: Fecha y hora de fin, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: false }
+      - { name: duration, label: Duración, widget: string, required: false, hint: "Ej. 2 horas, 4 sesiones." }
+      - name: mode
+        label: Modalidad
+        widget: select
+        options: [{ label: Presencial, value: presencial }, { label: Virtual, value: virtual }, { label: Híbrido, value: hibrido }]
+        default: presencial
+      - { name: venue, label: Lugar, widget: string, required: false }
+      - { name: address, label: Dirección, widget: string, required: false }
+      - { name: requirements, label: Requisitos, widget: text, required: false }
+      - { name: capacity, label: Cupos, widget: number, required: false, min: 1 }
+      - { name: price, label: Precio, widget: string, required: false }
+      - { name: materials, label: Materiales, widget: text, required: false }
+      - name: registration
+        label: Inscripción
+        widget: select
+        options: [{ label: No requiere, value: none }, { label: Formulario interno, value: internal }, { label: Enlace externo, value: external }]
+        default: none
+      - { name: registrationUrl, label: Enlace de inscripción, widget: string, required: false }
+      - { name: image, label: Imagen, widget: image, required: false }
+      - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
+      - name: status
+        label: Estado
+        widget: select
+        options: [{ label: Próximamente, value: upcoming }, { label: Abierto, value: open }, { label: Cerrado, value: closed }, { label: Cancelado, value: cancelled }]
+        default: upcoming
+      - { name: featured, label: Destacado, widget: boolean, default: false }
+      - { name: draft, label: Borrador, widget: boolean, default: true }
+
+  - name: team
+    label: Equipo
+    label_singular: Persona
+    description: Personas que facilitan y sostienen el colectivo.
+    folder: src/content/team
+    create: true
+    extension: yml
+    format: yaml
+    identifier_field: name
+    summary: "{{name}} — {{role}}"
+    sortable_fields: [order, name]
+    fields:
+      - { name: name, label: Nombre, widget: string, required: true }
+      - { name: role, label: Rol, widget: string, required: true }
+      - { name: bio, label: Biografía breve, widget: text, required: false }
+      - { name: photo, label: Foto, widget: image, required: false }
+      - { name: photoAlt, label: Descripción de la foto, widget: string, required: false }
+      - { name: order, label: Orden, widget: number, default: 0 }
+      - { name: draft, label: Borrador, widget: boolean, default: true }
+
+  - name: settings
+    label: Configuración
+    label_singular: Ajuste
+    description: Datos generales, contacto, redes y menú del sitio.
+    files:
+      - name: site
+        label: Datos del sitio
+        file: src/content/settings/site.yml
+        fields:
+          - { name: siteName, label: Nombre completo, widget: string, required: true }
+          - { name: shortName, label: Nombre corto, widget: string, required: true }
+          - { name: description, label: Descripción, widget: text, required: true }
+          - { name: email, label: Correo, widget: string, required: false }
+          - name: phonePrimary
+            label: Teléfono principal
+            widget: object
+            required: false
+            fields:
+              - { name: name, label: Nombre, widget: string }
+              - { name: number, label: Número, widget: string }
+          - name: phoneSecondary
+            label: Teléfono secundario
+            widget: object
+            required: false
+            fields:
+              - { name: name, label: Nombre, widget: string }
+              - { name: number, label: Número, widget: string }
+          - { name: address, label: Dirección o municipio, widget: string, required: false }
+          - name: social
+            label: Redes sociales
+            widget: object
+            required: false
+            fields:
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: tiktok, label: TikTok, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+              - { name: whatsapp, label: WhatsApp, widget: string, required: false }
+          - name: nav
+            label: Menú principal
+            widget: list
+            label_singular: Enlace
+            fields:
+              - { name: label, label: Texto, widget: string }
+              - { name: url, label: Enlace, widget: string }
+          - { name: footerText, label: Texto del pie, widget: string, required: false }
+          - { name: ctaLabel, label: Texto del botón de cabecera, widget: string, required: false }
+          - { name: ctaUrl, label: Enlace del botón de cabecera, widget: string, required: false }
