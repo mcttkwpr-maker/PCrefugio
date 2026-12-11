@@ -13,6 +13,7 @@ export type UpcomingEventsBlock = Extract<Section, { type: 'upcomingEvents' }>;
 export type RecentPostsBlock = Extract<Section, { type: 'recentPosts' }>;
 export type TeamGridBlock = Extract<Section, { type: 'teamGrid' }>;
 export type ContactFormBlock = Extract<Section, { type: 'contactForm' }>;
+export type AreasBlock = Extract<Section, { type: 'areas' }>;
 
 export type Post = CollectionEntry<'posts'>;
 export type Event = CollectionEntry<'events'>;

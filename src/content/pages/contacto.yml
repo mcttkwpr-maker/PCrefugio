@@ -16,6 +16,9 @@ sections:
     text: "Completa el formulario y te contactaremos."
     buttonLabel: "Enviar mensaje"
     privacyNote: "Usaremos tus datos solo para responder a tu mensaje. No los compartiremos con terceros."
+    image: /img/form-img.jpg
+    imageAlt: "Miembros de Práctica Colectiva El Refugio frente a un mural"
+    imageCaption: "Cada encuentro empieza con una conversación."
     interestOptions:
       - "Aprender a tocar"
       - "Cantar / Escribir canciones"

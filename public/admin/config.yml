@@ -88,6 +88,23 @@ collections:
                 widget: select
                 options: [{ label: Oscuro, value: dark }, { label: Claro, value: light }]
                 default: dark
+          - name: areas
+            label: Secciones del Refugio
+            fields:
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Introducción, widget: text, required: false }
+              - name: items
+                label: Secciones
+                widget: list
+                label_singular: Sección
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Título, widget: string, required: true }
+                  - { name: text, label: Descripción, widget: text, required: false }
+                  - { name: image, label: Imagen, widget: image, required: false, hint: "Foto horizontal; se recorta en formato 4:3." }
+                  - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
+                  - { name: linkLabel, label: Texto del enlace, widget: string, required: false }
+                  - { name: linkUrl, label: Enlace, widget: string, required: false }
           - name: richText
             label: Texto
             fields:
@@ -176,6 +193,9 @@ collections:
               - { name: text, label: Texto, widget: text, required: false }
               - { name: buttonLabel, label: Texto del botón, widget: string, default: Enviar }
               - { name: privacyNote, label: Nota de privacidad, widget: text, required: false }
+              - { name: image, label: Foto del formulario, widget: image, required: false, hint: "Se muestra a la izquierda del formulario en escritorio. Si la dejas vacía se usa la foto actual." }
+              - { name: imageAlt, label: Descripción de la foto, widget: string, required: false }
+              - { name: imageCaption, label: Frase sobre la foto, widget: string, required: false, hint: "Aparece debajo de la foto, sobre el fondo verde." }
               - name: interestOptions
                 label: Opciones de interés
                 widget: list

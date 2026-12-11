@@ -65,6 +65,14 @@ En Inicio, El Colectivo y Contacto el título y el texto salen de la sección **
 
 Las imágenes se suben al CMS y quedan en `public/uploads`; no hace falta tocar código. Al guardar, el CMS hace commit y Cloudflare reconstruye el sitio.
 
+### Puertas del Refugio en la portada
+
+La página de inicio incluye la sección **Un refugio con muchas puertas**, con tarjetas para **Talleres, Eventos, El Colectivo, Saberes, El Semillero y Únete**. Cada tarjeta tiene imagen, descripción y enlace, y se edita desde **Páginas → Inicio → Secciones de la página → Secciones del Refugio**.
+
+### Foto del formulario
+
+El formulario se muestra en dos columnas: foto a la izquierda y campos a la derecha. La foto y la frase se pueden cambiar desde **Páginas → Inicio o Contacto → Formulario de contacto → Foto del formulario**. La foto se muestra completa, sin recortar a las personas, y los datos de contacto aparecen debajo.
+
 ## Despliegue
 
 Cloudflare Pages debe usar:

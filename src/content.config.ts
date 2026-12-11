@@ -103,6 +103,15 @@ const section = z.discriminatedUnion('type', [
     buttonLabel: z.string().default('Enviar'),
     privacyNote: z.string().optional(),
     interestOptions: z.array(z.string()).default([]),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    imageCaption: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal('areas'),
+    title: z.string(),
+    text: z.string().optional(),
+    items: z.array(card).default([]),
   }),
 ]);
 

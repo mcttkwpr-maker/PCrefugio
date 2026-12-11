@@ -1,0 +1,46 @@
+---
+import type { AreasBlock } from '../../lib/types';
+
+interface Props {
+  block: AreasBlock;
+}
+
+const { block } = Astro.props;
+---
+
+<section class="section-areas">
+  <div class="container">
+    <h2 class="section-title">{block.title}</h2>
+    {block.text && <p class="section-intro">{block.text}</p>}
+
+    <div class="areas-grid">
+      {
+        block.items.map((item) => (
+          <article class="area-card">
+            {item.image && (
+              <div class="area-card__media">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt ?? ''}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div class="area-card__body">
+              <h3>
+                {item.linkUrl ? <a href={item.linkUrl}>{item.title}</a> : item.title}
+              </h3>
+              {item.text && <p>{item.text}</p>}
+              {item.linkLabel && item.linkUrl && (
+                <a class="card-link" href={item.linkUrl}>
+                  {item.linkLabel}
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

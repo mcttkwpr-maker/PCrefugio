@@ -11,17 +11,35 @@ const { block } = Astro.props;
 const settingsEntry = await getEntry('settings', 'site');
 const settings = settingsEntry?.data;
 const interests = block.interestOptions.length > 0 ? block.interestOptions : ['Información general'];
+const image = block.image ?? '/img/form-img.jpg';
+const imageAlt = block.imageAlt ?? 'Miembros de Práctica Colectiva El Refugio frente a un mural';
+const imageCaption = block.imageCaption ?? 'Un refugio para aprender, compartir y sostener la tradición.';
 ---
 
 <section class="section-form" id="formulario">
   <div class="form-shell">
     <div class="form-image">
-      <img
-        src="/img/form-img.jpg"
-        alt="Miembros de Práctica Colectiva El Refugio frente a un mural"
-        loading="lazy"
-        decoding="async"
-      />
+      <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+      <div class="form-image-caption">
+        <div>
+          <p class="eyebrow">{settings?.branding?.brandKicker ?? 'Bomba · Plena · Comunidad'}</p>
+          <p class="form-image-quote">{imageCaption}</p>
+        </div>
+        <div class="form-image-contact">
+          {settings?.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
+          {settings?.phonePrimary && (
+            <a href={`tel:${settings.phonePrimary.number.replace(/[^+\d]/g, '')}`}>
+              {settings.phonePrimary.name}: {settings.phonePrimary.number}
+            </a>
+          )}
+          {settings?.phoneSecondary && (
+            <a href={`tel:${settings.phoneSecondary.number.replace(/[^+\d]/g, '')}`}>
+              {settings.phoneSecondary.name}: {settings.phoneSecondary.number}
+            </a>
+          )}
+        </div>
+        <p class="form-image-place">Vega Alta, Puerto Rico</p>
+      </div>
     </div>
     <div class="form-content">
       <h2>{block.title}</h2>
@@ -88,7 +106,7 @@ const interests = block.interestOptions.length > 0 ? block.interestOptions : ['I
           <textarea
             id="contacto-mensaje"
             name="mensaje"
-            rows="4"
+            rows="3"
             maxlength="2000"
             placeholder="Cuéntanos qué te gustaría saber o en qué te gustaría participar."
           ></textarea>
@@ -116,30 +134,6 @@ const interests = block.interestOptions.length > 0 ? block.interestOptions : ['I
         {block.privacyNote && <p class="micro-copy" id="contacto-privacidad-nota">{block.privacyNote}</p>}
         <p class="form-status" data-form-status role="status" hidden></p>
       </form>
-
-      {
-        (settings?.email || settings?.phonePrimary) && (
-          <div class="contact-details">
-            {settings.email && (
-              <p>
-                <strong>Correo:</strong> <a href={`mailto:${settings.email}`}>{settings.email}</a>
-              </p>
-            )}
-            {settings.phonePrimary && (
-              <p>
-                <strong>{settings.phonePrimary.name}:</strong>{' '}
-                <a href={`tel:${settings.phonePrimary.number.replace(/[^+\d]/g, '')}`}>{settings.phonePrimary.number}</a>
-              </p>
-            )}
-            {settings.phoneSecondary && (
-              <p>
-                <strong>{settings.phoneSecondary.name}:</strong>{' '}
-                <a href={`tel:${settings.phoneSecondary.number.replace(/[^+\d]/g, '')}`}>{settings.phoneSecondary.number}</a>
-              </p>
-            )}
-          </div>
-        )
-      }
     </div>
   </div>
 </section>
