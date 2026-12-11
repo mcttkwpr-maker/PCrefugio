@@ -108,13 +108,13 @@ Ver [docs/FORMULARIOS.md](docs/FORMULARIOS.md) y [docs/INSCRIPCIONES.md](docs/IN
 
 ### Panel de inscripciones y mensajes
 
-Dentro del CMS: **/admin/ → Inscripciones**. También en **https://pcrefugio.pages.dev/admin/inscripciones**.
+Dentro del CMS: **/admin/ → Inscripciones**. También en **https://practicacolectivaelrefugio.com/admin/inscripciones**.
 
 El panel usa la sesión de Sveltia CMS Additions y exige rol **admin**; también acepta una clave de emergencia. Permite ver, filtrar, cancelar y exportar inscripciones y mensajes. Ver [docs/PANEL.md](docs/PANEL.md).
 
 ## Auditoría de producción
 
-Antes de conectar el dominio oficial, revisa [docs/AUDITORIA-PRODUCCION.md](docs/AUDITORIA-PRODUCCION.md): incluye bloqueadores, pruebas realizadas, acceso con repositorio privado y ubicación de D1.
+El dominio oficial ya está conectado. Revisa [docs/AUDITORIA-PRODUCCION.md](docs/AUDITORIA-PRODUCCION.md) para los pendientes de operación, las pruebas realizadas, el acceso con repositorio privado y la ubicación de D1.
 
 ## Estado actual
 

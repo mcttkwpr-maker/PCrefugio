@@ -54,5 +54,5 @@ export function normalizePath(path: string): string {
 
 export function absoluteUrl(path: string, site: URL | undefined): string {
   if (path.startsWith('http')) return path;
-  return new URL(path, site ?? new URL('https://pcrefugio.pages.dev')).toString();
+  return new URL(path, site ?? new URL('https://practicacolectivaelrefugio.com')).toString();
 }
