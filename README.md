@@ -77,9 +77,9 @@ Ver [docs/FORMULARIOS.md](docs/FORMULARIOS.md) y [docs/INSCRIPCIONES.md](docs/IN
 
 ### Panel de inscripciones y mensajes
 
-**https://pcrefugio.pages.dev/admin/inscripciones**
+Dentro del CMS: **/admin/ → Inscripciones**. También en **https://pcrefugio.pages.dev/admin/inscripciones**.
 
-Panel protegido con una clave de administración para ver, filtrar, cancelar y exportar inscripciones y mensajes. Ver [docs/PANEL.md](docs/PANEL.md).
+El panel usa la sesión de Sveltia CMS Additions y exige rol **admin**; también acepta una clave de emergencia. Permite ver, filtrar, cancelar y exportar inscripciones y mensajes. Ver [docs/PANEL.md](docs/PANEL.md).
 
 ## Estado actual
 
@@ -91,7 +91,7 @@ Panel protegido con una clave de administración para ver, filtrar, cancelar y e
 - [x] Formulario de contacto con D1, validación, Turnstile y límite de envíos.
 - [x] Inscripción a eventos/talleres con cupos y control de duplicados.
 - [x] Contenido inicial de eventos y blog.
-- [x] Panel protegido de inscripciones y mensajes con exportación CSV.
+- [x] Panel de inscripciones y mensajes dentro del CMS, con sesión de Additions y exportación CSV.
 - [ ] Aviso por correo de mensajes e inscripciones.
 - [ ] Cuentas individuales para el panel (hoy es una clave compartida).
 - [ ] Equipo y talleres reales.
