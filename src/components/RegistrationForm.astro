@@ -19,7 +19,7 @@ const settings = settingsEntry?.data;
   <p>
     Completa tus datos para reservar tu espacio en <strong>{activityTitle}</strong>.
   </p>
-  {capacity && <p class="capacity-note">Cupos disponibles: {capacity}</p>}
+  {capacity && <p class="capacity-note">Cupos: {capacity}</p>}
 
   <form action="/api/inscripcion" method="post" class="registration-form" data-registration-form>
     <input type="hidden" name="tipo" value={activityType} />
