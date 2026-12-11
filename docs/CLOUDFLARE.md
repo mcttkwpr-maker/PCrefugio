@@ -19,6 +19,8 @@ En el panel de Cloudflare:
 | Node version | `24` (variable `NODE_VERSION=24`; Astro 7 exige 22.23.4 o superior) |
 | Variable opcional | `SITE_URL=https://tudominio.com` cuando el dominio esté conectado |
 
+`wrangler.toml` declara el binding D1 `DB` y el directorio `dist`. No lo elimines: la función `/api/contacto` lo necesita. La base es `el-refugio-db` y las migraciones están en `migrations/`.
+
 Guardar y hacer un **Retry deployment** o esperar el próximo push.
 
 > La configuración anterior usaba Eleventy (`npx @11ty/eleventy` + `_site`). Al cambiar a Astro, los archivos `.eleventy.js`, `.eleventyignore` y `colectivo.11tydata.js` dejan de usarse.

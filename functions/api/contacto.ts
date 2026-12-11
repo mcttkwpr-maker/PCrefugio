@@ -58,7 +58,7 @@ function allowedOrigin(origin: string): boolean {
   return (
     /^https:\/\/([a-z0-9-]+\.)?pcrefugio\.pages\.dev$/.test(origin) ||
     /^https:\/\/(www\.)?practicacolectivaelrefugio\.com$/.test(origin) ||
-    /^http:\/\/localhost(:\d+)?$/.test(origin)
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
   );
 }
 
