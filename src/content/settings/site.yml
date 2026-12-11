@@ -1,36 +1,36 @@
 siteName: Práctica Colectiva El Refugio
 shortName: El Refugio
-description: "Bomba, plena y comunidad en Vega Alta, Puerto Rico."
+description: Bomba, plena y comunidad en Vega Alta, Puerto Rico.
 branding:
   logo: /img/isotipo.svg
   logoAlt: Práctica Colectiva El Refugio
-  brandName: El Refugio
-  brandKicker: Práctica Colectiva de Bomba
   favicon: /favicon.svg
   appleTouchIcon: /apple-touch-icon.png
-  ogImage: ""
-  ogImageAlt: ""
+  ogImage: ''
+  ogImageAlt: ''
+  brandName: El Refugio
+  brandKicker: Práctica Colectiva de Bomba
   colors:
-    background: "#F9F6F0"
-    text: "#333333"
-    brand: "#1A3A32"
-    accent: "#7B1C2E"
-    link: "#007B85"
-    detail: "#C2903E"
+    background: '#F9F6F0'
+    text: '#333333'
+    brand: '#1A3A32'
+    accent: '#7B1C2E'
+    link: '#007B85'
+    detail: '#C2903E'
 email: elrefugiopracticacolectiva@gmail.com
 phonePrimary:
   name: Karen M. Rosado
-  number: "787-944-1164"
+  number: 787-944-1164
 phoneSecondary:
   name: Carlos Santana
-  number: "787-638-0347"
-address: "Vega Alta, Puerto Rico"
+  number: 787-638-0347
+address: Vega Alta, Puerto Rico
 social:
-  facebook: "https://www.facebook.com/profile.php?id=61585825949562"
-  instagram: ""
-  tiktok: ""
-  youtube: ""
-  whatsapp: ""
+  facebook: https://www.facebook.com/profile.php?id=61585825949562
+  instagram: ''
+  tiktok: https://l.facebook.com/l.php?u=https%3A%2F%2Ftiktok.com%2F%40pcelrefugio%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETF1WjBYdXRmNDlrU0Q0aWdmc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHx4QGRWU1eOcmQyHIcJBP51MjcKPYEx8S3zfirVan_VrniFzlgenWzOdGl8j_aem_UFU2lGD-jvX4Pf6fyGI7kg&h=AUB9icdmsu3b_1Hy62frXuJIWdrbv1qO0E21jSKsn_CvEXWnfVZfhp21Za6ODsBmw9ph8ldtNRmw6NLRu6bo-j3KXyEZr4fkSK6GkNt3pCUN554rmeesm50GORWJpy-oL21N7aTYyv7YtW8-qPqd
+  youtube: ''
+  whatsapp: ''
 nav:
   - label: Inicio
     url: /
@@ -44,6 +44,6 @@ nav:
     url: /blog
   - label: Contacto
     url: /contacto
-footerText: "Práctica Colectiva El Refugio. Todos los derechos reservados."
+footerText: Práctica Colectiva El Refugio. Todos los derechos reservados.
 ctaLabel: Únete al Refugio
 ctaUrl: /contacto
