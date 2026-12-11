@@ -1,0 +1,427 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Inscripciones y mensajes" description="Panel de administración de El Refugio." noindex>
+  <section class="admin-panel">
+    <div class="container">
+      <div class="admin-heading">
+        <p class="eyebrow">Administración</p>
+        <h1>Inscripciones y mensajes</h1>
+        <p>
+          Consulta las inscripciones a eventos y talleres, revisa los mensajes de contacto y exporta los datos.
+        </p>
+      </div>
+
+      <div id="admin-login" class="admin-login">
+        <h2>Entrar al panel</h2>
+        <p>Escribe la clave de administración. Se guarda solo mientras esta pestaña esté abierta.</p>
+        <form id="admin-login-form">
+          <label for="admin-token">Clave de administración</label>
+          <input
+            id="admin-token"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Clave del panel"
+          />
+          <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+        <p id="admin-login-error" class="admin-alert" hidden></p>
+      </div>
+
+      <div id="admin-app" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-toolbar__links">
+            <a href="/admin/">Panel del CMS</a>
+            <a href="/" target="_blank" rel="noopener">Ver sitio</a>
+          </div>
+          <div class="admin-toolbar__actions">
+            <button type="button" class="admin-btn" id="admin-refresh">Actualizar</button>
+            <button type="button" class="admin-btn" id="admin-logout">Salir</button>
+          </div>
+        </div>
+
+        <div class="admin-stats" id="admin-stats"></div>
+
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab is-active" data-tab="registrations" role="tab">
+            Inscripciones <span data-count="registrations">0</span>
+          </button>
+          <button type="button" class="admin-tab" data-tab="messages" role="tab">
+            Mensajes <span data-count="messages">0</span>
+          </button>
+        </div>
+
+        <div class="admin-filters">
+          <div class="admin-filter">
+            <label for="admin-activity-filter">Actividad</label>
+            <select id="admin-activity-filter"><option value="">Todas</option></select>
+          </div>
+          <div class="admin-filter">
+            <label for="admin-status-filter">Estado</label>
+            <select id="admin-status-filter"><option value="">Todos</option></select>
+          </div>
+          <div class="admin-filter admin-filter--action">
+            <button type="button" class="admin-btn admin-btn--primary" id="admin-export">Exportar CSV</button>
+          </div>
+        </div>
+
+        <p id="admin-status" class="admin-alert" role="status" hidden></p>
+        <div id="admin-table-wrap"></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const TOKEN_KEY = 'refugio-admin-token';
+    const state = {
+      token: sessionStorage.getItem(TOKEN_KEY) || '',
+      tab: 'registrations',
+      registrations: [],
+      messages: [],
+      activities: [],
+      activity: '',
+      status: '',
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const login = $('#admin-login');
+    const app = $('#admin-app');
+    const loginForm = $('#admin-login-form');
+    const loginError = $('#admin-login-error');
+    const statusBox = $('#admin-status');
+    const tableWrap = $('#admin-table-wrap');
+    const activityFilter = $('#admin-activity-filter');
+    const statusFilter = $('#admin-status-filter');
+
+    const escape = (value) =>
+      String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+
+    const formatDate = (value) => {
+      if (!value) return '—';
+      const normalized = value.includes('T') ? value : value.replace(' ', 'T') + 'Z';
+      const date = new Date(normalized);
+      if (Number.isNaN(date.getTime())) return value;
+      return new Intl.DateTimeFormat('es-PR', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+        timeZone: 'America/Puerto_Rico',
+      }).format(date);
+    };
+
+    const showStatus = (message, isError = false) => {
+      statusBox.hidden = !message;
+      statusBox.textContent = message;
+      statusBox.classList.toggle('admin-alert--error', isError);
+    };
+
+    const showLogin = (message = '') => {
+      login.hidden = false;
+      app.hidden = true;
+      loginError.hidden = !message;
+      loginError.textContent = message;
+      state.token = '';
+      sessionStorage.removeItem(TOKEN_KEY);
+    };
+
+    const showApp = () => {
+      login.hidden = true;
+      app.hidden = false;
+    };
+
+    async function api(path, options = {}) {
+      const response = await fetch(`/api/admin${path}`, {
+        ...options,
+        headers: {
+          Authorization: `Bearer ${state.token}`,
+          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(options.headers || {}),
+        },
+      });
+      if (response.status === 401) {
+        showLogin('La clave no es válida o expiró. Vuelve a entrar.');
+        throw new Error('unauthorized');
+      }
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.message || 'No pudimos cargar los datos.');
+      return data;
+    }
+
+    const activityKey = (type, slug) => `${type}:${slug}`;
+    const activityMap = () =>
+      new Map(state.activities.map((item) => [activityKey(item.type, item.slug), item]));
+    const activityTitle = (type, slug) => {
+      const activity = activityMap().get(activityKey(type, slug));
+      return activity?.title || slug;
+    };
+
+    function filteredRegistrations() {
+      return state.registrations.filter((row) => {
+        if (state.activity && activityKey(row.activity_type, row.activity_slug) !== state.activity) return false;
+        if (state.status && row.status !== state.status) return false;
+        return true;
+      });
+    }
+
+    function filteredMessages() {
+      return state.messages.filter((row) => !state.status || row.status === state.status);
+    }
+
+    function statusLabel(value) {
+      const labels = {
+        confirmed: 'Confirmada',
+        cancelled: 'Cancelada',
+        waitlist: 'En espera',
+        new: 'Nuevo',
+        read: 'Leído',
+        archived: 'Archivado',
+      };
+      return labels[value] || value;
+    }
+
+    function renderStats() {
+      const confirmed = state.registrations.filter((row) => row.status === 'confirmed').length;
+      const cancelled = state.registrations.filter((row) => row.status === 'cancelled').length;
+      const newMessages = state.messages.filter((row) => row.status === 'new').length;
+      $('#admin-stats').innerHTML = `
+        <div class="admin-stat"><strong>${confirmed}</strong><span>Inscripciones confirmadas</span></div>
+        <div class="admin-stat"><strong>${cancelled}</strong><span>Inscripciones canceladas</span></div>
+        <div class="admin-stat"><strong>${newMessages}</strong><span>Mensajes nuevos</span></div>
+        <div class="admin-stat"><strong>${state.registrations.length}</strong><span>Inscripciones totales</span></div>
+      `;
+      $('[data-count="registrations"]').textContent = state.registrations.length;
+      $('[data-count="messages"]').textContent = state.messages.length;
+    }
+
+    function renderActivityFilter() {
+      const previous = state.activity;
+      const map = activityMap();
+      const options = new Map();
+      for (const row of state.registrations) {
+        const key = activityKey(row.activity_type, row.activity_slug);
+        options.set(key, map.get(key)?.title || row.activity_slug);
+      }
+      activityFilter.innerHTML =
+        '<option value="">Todas</option>' +
+        [...options.entries()]
+          .sort((a, b) => a[1].localeCompare(b[1], 'es'))
+          .map(([key, title]) => `<option value="${escape(key)}">${escape(title)}</option>`)
+          .join('');
+      activityFilter.value = options.has(previous) ? previous : '';
+      state.activity = activityFilter.value;
+    }
+
+    function renderStatusFilter() {
+      const previous = state.status;
+      const values =
+        state.tab === 'registrations'
+          ? [
+              ['confirmed', 'Confirmadas'],
+              ['cancelled', 'Canceladas'],
+              ['waitlist', 'En espera'],
+            ]
+          : [
+              ['new', 'Nuevos'],
+              ['read', 'Leídos'],
+              ['archived', 'Archivados'],
+            ];
+      statusFilter.innerHTML =
+        '<option value="">Todos</option>' +
+        values.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+      statusFilter.value = values.some(([value]) => value === previous) ? previous : '';
+      state.status = statusFilter.value;
+    }
+
+    function renderTable() {
+      if (state.tab === 'registrations') {
+        const rows = filteredRegistrations();
+        if (rows.length === 0) {
+          tableWrap.innerHTML = '<div class="admin-empty">No hay inscripciones con estos filtros.</div>';
+          return;
+        }
+        tableWrap.innerHTML = `
+          <div class="admin-table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>Fecha</th><th>Actividad</th><th>Persona</th><th>Contacto</th><th>Notas</th><th>Estado</th><th></th></tr></thead>
+              <tbody>
+                ${rows
+                  .map((row) => {
+                    const action =
+                      row.status === 'confirmed'
+                        ? `<button type="button" class="admin-btn admin-btn--danger" data-action="status" data-type="registration" data-id="${row.id}" data-status="cancelled">Cancelar</button>`
+                        : row.status === 'cancelled'
+                          ? `<button type="button" class="admin-btn" data-action="status" data-type="registration" data-id="${row.id}" data-status="confirmed">Reactivar</button>`
+                          : `<button type="button" class="admin-btn" data-action="status" data-type="registration" data-id="${row.id}" data-status="confirmed">Confirmar</button>`;
+                    return `<tr>
+                      <td data-label="Fecha">${escape(formatDate(row.created_at))}</td>
+                      <td data-label="Actividad">${escape(activityTitle(row.activity_type, row.activity_slug))}</td>
+                      <td data-label="Persona">${escape(row.name)}</td>
+                      <td data-label="Contacto"><a href="mailto:${escape(row.email)}">${escape(row.email)}</a>${row.phone ? `<br>${escape(row.phone)}` : ''}</td>
+                      <td data-label="Notas">${escape(row.notes || '—')}</td>
+                      <td data-label="Estado"><span class="admin-badge admin-badge--${escape(row.status)}">${escape(statusLabel(row.status))}</span></td>
+                      <td class="admin-table__action">${action}</td>
+                    </tr>`;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>`;
+        return;
+      }
+
+      const rows = filteredMessages();
+      if (rows.length === 0) {
+        tableWrap.innerHTML = '<div class="admin-empty">No hay mensajes con estos filtros.</div>';
+        return;
+      }
+      tableWrap.innerHTML = `
+        <div class="admin-table-scroll">
+          <table class="admin-table">
+            <thead><tr><th>Fecha</th><th>Persona</th><th>Contacto</th><th>Interés</th><th>Mensaje</th><th>Página</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+              ${rows
+                .map((row) => {
+                  const action =
+                    row.status === 'new'
+                      ? `<button type="button" class="admin-btn" data-action="status" data-type="message" data-id="${row.id}" data-status="read">Marcar leído</button>`
+                      : `<button type="button" class="admin-btn" data-action="status" data-type="message" data-id="${row.id}" data-status="new">Marcar nuevo</button>`;
+                  return `<tr>
+                    <td data-label="Fecha">${escape(formatDate(row.created_at))}</td>
+                    <td data-label="Persona">${escape(row.name)}</td>
+                    <td data-label="Contacto"><a href="mailto:${escape(row.email)}">${escape(row.email)}</a>${row.phone ? `<br>${escape(row.phone)}` : ''}</td>
+                    <td data-label="Interés">${escape(row.interest || '—')}</td>
+                    <td data-label="Mensaje" class="admin-message">${escape(row.message || '—')}</td>
+                    <td data-label="Página">${escape(row.page || '—')}</td>
+                    <td data-label="Estado"><span class="admin-badge admin-badge--${escape(row.status)}">${escape(statusLabel(row.status))}</span></td>
+                    <td class="admin-table__action">${action}</td>
+                  </tr>`;
+                })
+                .join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function render() {
+      renderStats();
+      renderActivityFilter();
+      renderStatusFilter();
+      renderTable();
+    }
+
+    async function loadAll() {
+      showStatus('Cargando…');
+      try {
+        const [registrations, messages, manifest] = await Promise.all([
+          api('/registrations'),
+          api('/messages'),
+          fetch('/actividades.json').then((response) => response.json()),
+        ]);
+        state.registrations = registrations.registrations || [];
+        state.messages = messages.messages || [];
+        state.activities = manifest.activities || [];
+        showApp();
+        showStatus('');
+        render();
+      } catch (error) {
+        if (error.message !== 'unauthorized') {
+          showStatus(error.message || 'No pudimos cargar los datos.', true);
+        }
+      }
+    }
+
+    async function changeStatus(type, id, status) {
+      const label = type === 'registration' ? 'esta inscripción' : 'este mensaje';
+      if (!window.confirm(`¿Seguro que quieres cambiar ${label}?`)) return;
+      try {
+        await api(type === 'registration' ? '/registrations' : '/messages', {
+          method: 'PATCH',
+          body: JSON.stringify({ id: Number(id), status }),
+        });
+        await loadAll();
+        showStatus('Actualizado.');
+      } catch (error) {
+        if (error.message !== 'unauthorized') showStatus(error.message, true);
+      }
+    }
+
+    function downloadCsv() {
+      const rows = state.tab === 'registrations' ? filteredRegistrations() : filteredMessages();
+      if (rows.length === 0) {
+        showStatus('No hay datos para exportar.', true);
+        return;
+      }
+      const columns =
+        state.tab === 'registrations'
+          ? ['created_at', 'activity_type', 'activity_slug', 'name', 'email', 'phone', 'notes', 'status']
+          : ['created_at', 'name', 'email', 'phone', 'interest', 'message', 'page', 'status'];
+      const csvEscape = (value) => `"${String(value ?? '').replaceAll('"', '""')}"`;
+      const content = [
+        columns.join(','),
+        ...rows.map((row) => columns.map((column) => csvEscape(row[column])).join(',')),
+      ].join('\n');
+      const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${state.tab === 'registrations' ? 'inscripciones' : 'mensajes'}-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const token = $('#admin-token').value.trim();
+      if (!token) return;
+      state.token = token;
+      sessionStorage.setItem(TOKEN_KEY, token);
+      await loadAll();
+    });
+
+    document.querySelectorAll('[data-tab]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.tab = button.dataset.tab;
+        state.status = '';
+        document.querySelectorAll('[data-tab]').forEach((item) => item.classList.toggle('is-active', item === button));
+        render();
+      });
+    });
+
+    activityFilter.addEventListener('change', () => {
+      state.activity = activityFilter.value;
+      renderTable();
+    });
+
+    statusFilter.addEventListener('change', () => {
+      state.status = statusFilter.value;
+      renderTable();
+    });
+
+    tableWrap.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-action="status"]');
+      if (!button) return;
+      changeStatus(button.dataset.type, button.dataset.id, button.dataset.status);
+    });
+
+    $('#admin-refresh').addEventListener('click', loadAll);
+    $('#admin-export').addEventListener('click', downloadCsv);
+    $('#admin-logout').addEventListener('click', () => {
+      showLogin();
+      showStatus('');
+    });
+
+    if (state.token) {
+      loadAll();
+    } else {
+      showLogin();
+    }
+  })();
+</script>

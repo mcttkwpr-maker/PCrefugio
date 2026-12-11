@@ -75,6 +75,12 @@ El formulario de contacto guarda en **Cloudflare D1** (`contact_messages`) con v
 
 Ver [docs/FORMULARIOS.md](docs/FORMULARIOS.md) y [docs/INSCRIPCIONES.md](docs/INSCRIPCIONES.md) para consultar y exportar los datos.
 
+### Panel de inscripciones y mensajes
+
+**https://pcrefugio.pages.dev/admin/inscripciones**
+
+Panel protegido con una clave de administración para ver, filtrar, cancelar y exportar inscripciones y mensajes. Ver [docs/PANEL.md](docs/PANEL.md).
+
 ## Estado actual
 
 - [x] Base Astro con páginas, blog, eventos, talleres, equipo y SEO.
@@ -85,7 +91,8 @@ Ver [docs/FORMULARIOS.md](docs/FORMULARIOS.md) y [docs/INSCRIPCIONES.md](docs/IN
 - [x] Formulario de contacto con D1, validación, Turnstile y límite de envíos.
 - [x] Inscripción a eventos/talleres con cupos y control de duplicados.
 - [x] Contenido inicial de eventos y blog.
+- [x] Panel protegido de inscripciones y mensajes con exportación CSV.
 - [ ] Aviso por correo de mensajes e inscripciones.
-- [ ] Panel de mensajes/inscripciones dentro del CMS.
+- [ ] Cuentas individuales para el panel (hoy es una clave compartida).
 - [ ] Equipo y talleres reales.
 - [ ] Enlazar el dominio `practicacolectivaelrefugio.com` a Cloudflare.
