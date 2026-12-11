@@ -54,14 +54,11 @@ DELETE FROM contact_messages WHERE created_at < datetime('now', '-1 year');
 - No compartir exports con terceros.
 - El aviso de privacidad debe explicar dónde se guardan los datos y cómo pedir su eliminación.
 
-## Turnstile (opcional)
+## Turnstile
 
-La función ya soporta Turnstile si se configuran estas variables en Cloudflare Pages:
+Turnstile está activo en el formulario de contacto y en el de inscripción. La clave pública está en `src/lib/turnstile.ts` y el secreto en la variable `TURNSTILE_SECRET_KEY` del proyecto de Pages.
 
-- `PUBLIC_TURNSTILE_SITE_KEY`: se usa para mostrar el widget.
-- `TURNSTILE_SECRET_KEY`: se usa para verificarlo en el servidor.
-
-Si solo se configura el secreto sin la clave pública, los envíos fallarán. Actualmente la protección activa es honeypot + límite por IP + validación de origen.
+Si se cambia el widget en Cloudflare, hay que actualizar ambos valores. Para pruebas locales se pueden usar las claves de prueba oficiales de Cloudflare, pero no deben publicarse.
 
 ## Correo de notificación
 
@@ -69,4 +66,4 @@ Hoy los mensajes **no se envían por correo**; quedan en D1. Para recibir un avi
 
 ## Inscripciones
 
-La tabla `registrations` está lista, pero el formulario público de inscripción a eventos/talleres todavía no está conectado. Cuando se implemente, debe validar cupos y duplicados en la misma transacción.
+Las inscripciones a eventos y talleres ya están conectadas y usan la tabla `registrations`. Ver [docs/INSCRIPCIONES.md](INSCRIPCIONES.md) para el flujo, las validaciones, la exportación y los pendientes.

@@ -71,9 +71,9 @@ Ver [docs/CMS-SETUP.md](docs/CMS-SETUP.md).
 
 ## Formularios
 
-El formulario de contacto guarda en **Cloudflare D1** (`contact_messages`) con validación en servidor, honeypot y límite de envíos. También existe la tabla `registrations` para inscripciones futuras.
+El formulario de contacto guarda en **Cloudflare D1** (`contact_messages`) con validación en servidor, honeypot, Turnstile y límite de envíos. Las inscripciones a eventos y talleres usan `registrations`, con control de cupos y duplicados.
 
-Ver [docs/FORMULARIOS.md](docs/FORMULARIOS.md) para consultar y exportar los mensajes.
+Ver [docs/FORMULARIOS.md](docs/FORMULARIOS.md) y [docs/INSCRIPCIONES.md](docs/INSCRIPCIONES.md) para consultar y exportar los datos.
 
 ## Estado actual
 
@@ -82,9 +82,10 @@ Ver [docs/FORMULARIOS.md](docs/FORMULARIOS.md) para consultar y exportar los men
 - [x] Autenticación con Sveltia CMS Additions y GitHub App conectada.
 - [x] Configuración de build de Cloudflare en Astro.
 - [x] Logo, colores, favicon e imagen OG editables desde el CMS.
-- [x] Formulario de contacto con D1, validación y límite de envíos.
+- [x] Formulario de contacto con D1, validación, Turnstile y límite de envíos.
+- [x] Inscripción a eventos/talleres con cupos y control de duplicados.
 - [x] Contenido inicial de eventos y blog.
-- [ ] Turnstile y aviso por correo de nuevos mensajes.
-- [ ] Formulario de inscripción a eventos/talleres sobre `registrations`.
+- [ ] Aviso por correo de mensajes e inscripciones.
+- [ ] Panel de mensajes/inscripciones dentro del CMS.
 - [ ] Equipo y talleres reales.
 - [ ] Enlazar el dominio `practicacolectivaelrefugio.com` a Cloudflare.
