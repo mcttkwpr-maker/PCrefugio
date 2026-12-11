@@ -17,6 +17,7 @@ En el panel de Cloudflare:
 | Build output directory | `dist` |
 | Root directory | `/` (vacío) |
 | Node version | `24` (variable `NODE_VERSION=24`; Astro 7 exige 22.23.4 o superior) |
+| Variable opcional | `SITE_URL=https://tudominio.com` cuando el dominio esté conectado |
 
 Guardar y hacer un **Retry deployment** o esperar el próximo push.
 

@@ -1135,6 +1135,15 @@ ol {
   font-size: 0.88rem;
 }
 
+.form-status--error {
+  background: #f8e6e8;
+  color: var(--rojo-vino);
+}
+
+.cf-turnstile {
+  margin: 10px 0;
+}
+
 /* =========================================
    ARTÍCULO Y DETALLE
    ========================================= */

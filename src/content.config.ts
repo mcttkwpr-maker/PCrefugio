@@ -217,6 +217,10 @@ const settings = defineCollection({
         logoAlt: z.string().optional(),
         brandName: z.string().optional(),
         brandKicker: z.string().optional(),
+        favicon: z.string().optional(),
+        appleTouchIcon: z.string().optional(),
+        ogImage: z.string().optional(),
+        ogImageAlt: z.string().optional(),
         colors: z
           .object({
             background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),

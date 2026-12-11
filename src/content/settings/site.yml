@@ -6,6 +6,10 @@ branding:
   logoAlt: Práctica Colectiva El Refugio
   brandName: El Refugio
   brandKicker: Práctica Colectiva de Bomba
+  favicon: /favicon.svg
+  appleTouchIcon: /apple-touch-icon.png
+  ogImage: ""
+  ogImageAlt: ""
   colors:
     background: "#F9F6F0"
     text: "#333333"

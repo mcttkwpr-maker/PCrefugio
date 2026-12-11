@@ -36,7 +36,19 @@ const canonicalPath = canonical
     : normalizePath(canonical)
   : normalizePath(Astro.url.pathname);
 const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
-const ogImage = image ? absoluteUrl(image, Astro.site) : absoluteUrl('/icon-512.png', Astro.site);
+const favicon = branding?.favicon || '/favicon.svg';
+const faviconType = favicon.endsWith('.svg')
+  ? 'image/svg+xml'
+  : favicon.endsWith('.png')
+    ? 'image/png'
+    : favicon.endsWith('.ico')
+      ? 'image/x-icon'
+      : undefined;
+const appleTouchIcon = branding?.appleTouchIcon || '/apple-touch-icon.png';
+const ogImagePath = image || branding?.ogImage || '/icon-512.png';
+const ogImage = absoluteUrl(ogImagePath, Astro.site);
+const ogImageAlt = branding?.ogImageAlt || metaDescription;
+const logoUrl = absoluteUrl(branding?.logo || '/icon-512.png', Astro.site);
 
 const sameAs = settings
   ? [settings.social.facebook, settings.social.instagram, settings.social.tiktok, settings.social.youtube].filter(
@@ -50,7 +62,7 @@ const organization = {
   name: siteName,
   alternateName: settings?.shortName,
   url: Astro.site?.toString(),
-  logo: absoluteUrl('/icon-512.png', Astro.site),
+  logo: logoUrl,
   description: settings?.description,
   email: settings?.email,
   telephone: settings?.phonePrimary?.number,
@@ -82,15 +94,16 @@ const organization = {
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="es_PR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImage} />
 
+    <link rel="icon" href={favicon} type={faviconType} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href={appleTouchIcon} />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content={colors.brand ?? '#1A3A32'} />
 

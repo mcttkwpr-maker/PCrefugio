@@ -333,6 +333,10 @@ collections:
             fields:
               - { name: logo, label: Logo, widget: image, required: false, hint: "PNG o SVG cuadrado, preferiblemente con fondo transparente." }
               - { name: logoAlt, label: Texto alternativo del logo, widget: string, required: false }
+              - { name: favicon, label: Favicon, widget: image, required: false, hint: "PNG o SVG cuadrado, 32×32 a 512×512 px." }
+              - { name: appleTouchIcon, label: Icono para iOS, widget: image, required: false, hint: "PNG de 180×180 px." }
+              - { name: ogImage, label: Imagen para compartir (OG), widget: image, required: false, hint: "1200×630 px; se usa cuando la página no tiene imagen propia." }
+              - { name: ogImageAlt, label: Texto alternativo de la imagen OG, widget: string, required: false }
               - { name: brandName, label: Nombre corto, widget: string, required: false, default: "El Refugio" }
               - { name: brandKicker, label: Línea superior, widget: string, required: false, default: "Práctica Colectiva de Bomba" }
               - name: colors

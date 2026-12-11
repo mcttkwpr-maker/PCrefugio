@@ -1,0 +1,8 @@
+name = "pcrefugio"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-11"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "el-refugio-db"
+database_id = "31f2ce1f-c2f4-4c70-84f6-4db198550838"
