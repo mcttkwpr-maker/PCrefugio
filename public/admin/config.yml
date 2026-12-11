@@ -5,7 +5,8 @@ backend:
   repo: mcttkwpr-maker/PCrefugio
   branch: main
   auth_type: additions
-  # Worker de Sveltia CMS Additions en Cloudflare\r\n  base_url: https://elrefugio-cms-auth.pinolero-tic.workers.dev
+  # Worker de Sveltia CMS Additions en Cloudflare
+  base_url: https://elrefugio-cms-auth.pinolero-tic.workers.dev
 
 site_url: https://pcrefugio.pages.dev
 display_url: https://pcrefugio.pages.dev
