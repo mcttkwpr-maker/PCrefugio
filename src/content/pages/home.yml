@@ -1,87 +1,92 @@
 title: Inicio
 seo:
-  title: "Práctica Colectiva El Refugio"
-  description: "Bomba, plena y comunidad en Vega Alta, Puerto Rico. Talleres, encuentros y actividades culturales alrededor del barril."
+  title: Práctica Colectiva El Refugio
+  description: Bomba, plena y comunidad en Vega Alta, Puerto Rico. Talleres, encuentros y actividades culturales alrededor del barril.
+  image: ''
+  noindex: false
 hero:
   image: /img/hero-bg.png
-  imageAlt: "Cinco tambores de bomba de distintos colores"
+  imageAlt: Cinco tambores de bomba de distintos colores
   imagePosition: center
+  eyebrow: ''
+  title: ''
+  text: ''
 sections:
   - type: hero
-    title: "Nos reunimos alrededor del barril."
-    text: "Tocar, cantar y bailar. Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena puertorriqueña."
+    title: Nos reunimos alrededor del tambor.
+    text: Tocar, cantar y bailar. Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena puertorriqueña.
     primaryCta:
-      label: "Avísame del Próximo Toque"
+      label: Avísame del Próximo Toque
       url: /contacto
     secondaryCta:
-      label: "Conoce los Talleres"
+      label: Conoce los Talleres
       url: /talleres
     variant: dark
   - type: areas
-    title: "Un refugio con muchas puertas"
-    text: "Cada espacio tiene su propio ritmo. Encuentra por dónde entrar."
+    title: Un refugio con muchas puertas
+    text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
     items:
-      - title: "Talleres"
-        text: "Bomba, plena, canto y baile. Aprende desde los primeros toques hasta la investigación y la composición."
+      - title: Talleres
+        text: Bomba, plena, canto y baile. Aprende desde los primeros toques hasta la investigación y la composición.
         image: /img/area-talleres.jpg
-        imageAlt: "Tambores de bomba de distintos colores"
-        linkLabel: "Ver talleres"
+        imageAlt: Tambores de bomba de distintos colores
+        linkLabel: Ver talleres
         linkUrl: /talleres
-      - title: "Eventos"
-        text: "Toques comunitarios, festivales y micrófonos abiertos en Vega Alta y alrededor de la isla."
+      - title: Eventos
+        text: Toques comunitarios, festivales y micrófonos abiertos en Vega Alta y alrededor de la isla.
         image: /img/area-eventos.jpg
-        imageAlt: "Tambores de bomba preparados para un encuentro"
-        linkLabel: "Ver la agenda"
+        imageAlt: Tambores de bomba preparados para un encuentro
+        linkLabel: Ver la agenda
         linkUrl: /eventos
-      - title: "El Colectivo"
-        text: "Músicos, bailadores y gestores culturales que sostienen el barril y mantienen viva la tradición."
+      - title: El Colectivo
+        text: Músicos, bailadores y gestores culturales que sostienen el barril y mantienen viva la tradición.
         image: /img/area-colectivo.jpg
-        imageAlt: "Miembros de Práctica Colectiva El Refugio frente a un mural"
-        linkLabel: "Conocer al colectivo"
+        imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+        linkLabel: Conocer al colectivo
         linkUrl: /colectivo
-      - title: "Saberes"
-        text: "Historias, apuntes e investigaciones sobre nuestros ritmos, nuestra memoria y nuestra gente."
+      - title: Saberes
+        text: Historias, apuntes e investigaciones sobre nuestros ritmos, nuestra memoria y nuestra gente.
         image: /img/area-saberes.jpg
-        imageAlt: "Ilustración de un libro, montañas y un tambor"
-        linkLabel: "Leer el blog"
+        imageAlt: Ilustración de un libro, montañas y un tambor
+        linkLabel: Leer el blog
         linkUrl: /blog
-      - title: "El Semillero"
-        text: "El Semillero reúne a todos los integrantes del Refugio, desde los fundadores hasta personas de 15 a 56 años. Juntos desarrollan bailes, presentaciones y otras actividades, con aprendizaje recíproco entre generaciones."
+      - title: El Semillero
+        text: El Semillero reúne a todos los integrantes del Refugio, desde los fundadores hasta personas de 15 a 56 años. Juntos desarrollan bailes, presentaciones y otras actividades, con aprendizaje recíproco entre generaciones.
         image: /img/area-colectivo.jpg
-        imageAlt: "Miembros de Práctica Colectiva El Refugio"
-        linkLabel: "Conocer El Semillero"
+        imageAlt: Miembros de Práctica Colectiva El Refugio
+        linkLabel: Conocer El Semillero
         linkUrl: /semillero
-      - title: "Únete"
-        text: "¿Quieres tocar, cantar, bailar o colaborar? Escríbenos y te contamos cómo sumarte."
+      - title: Únete
+        text: ¿Quieres tocar, cantar, bailar o colaborar? Escríbenos y te contamos cómo sumarte.
         image: /img/area-une.jpg
-        imageAlt: "Miembros de Práctica Colectiva El Refugio"
-        linkLabel: "Escríbenos"
+        imageAlt: Miembros de Práctica Colectiva El Refugio
+        linkLabel: Escríbenos
         linkUrl: /contacto
   - type: upcomingEvents
-    title: "Encuentros y Talleres"
-    text: "Próximas actividades y momentos recientes alrededor del barril."
+    title: Encuentros y Talleres
+    text: Próximas actividades y momentos recientes alrededor del barril.
     limit: 3
   - type: contactForm
-    title: "El próximo toque se está cocinando..."
-    text: "Estamos afinando los tambores y preparando el próximo encuentro. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles."
-    buttonLabel: "Quiero que me avisen"
-    privacyNote: "No hacemos spam. Solo te escribiremos cuando el barril esté listo."
+    title: El próximo toque se está cocinando...
+    text: Estamos afinando los tambores y preparando el próximo encuentro. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.
     image: /img/form-img.jpg
-    imageAlt: "Miembros de Práctica Colectiva El Refugio frente a un mural"
-    imageCaption: "Un refugio para aprender, compartir y sostener la tradición."
+    imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+    buttonLabel: Quiero que me avisen
+    privacyNote: No hacemos spam. Solo te escribiremos cuando el barril esté listo.
+    imageCaption: Un refugio para aprender, compartir y sostener la tradición.
     interestOptions:
-      - "Aprender a tocar"
-      - "Cantar / Escribir canciones"
-      - "Bailar"
-      - "Aprender de historia"
-      - "Todo lo anterior"
+      - Aprender a tocar
+      - Cantar / Escribir canciones
+      - Bailar
+      - Aprender de historia
+      - Todo lo anterior
   - type: recentPosts
-    title: "Saberes del Refugio"
-    text: "Historias, noticias y apuntes sobre la bomba, la plena y nuestra comunidad."
+    title: Saberes del Refugio
+    text: Historias, noticias y apuntes sobre la bomba, la plena y nuestra comunidad.
     limit: 3
   - type: cta
-    title: "No somos solo un taller, somos un refugio."
-    text: "Un espacio para mantener viva la fórmula original de nuestros ritmos afropuertorriqueños, uniendo el conocimiento histórico con nuestro folclore."
-    ctaLabel: "Conoce al Colectivo"
-    ctaUrl: /colectivo
+    title: No somos solo un taller, somos un refugio.
+    text: Un espacio para mantener viva la fórmula original de nuestros ritmos afropuertorriqueños, uniendo el conocimiento histórico con nuestro folclore.
     variant: dark
+    ctaLabel: Conoce al Colectivo
+    ctaUrl: /colectivo
