@@ -1,15 +1,16 @@
 ---
-title: "Partes del Tambor Moderno de Bomba Puertorriqueña"
-description: "Un recorrido por las piezas que dan forma y sonido al tambor: duelas, falcas, cuero, corona, cáncamos y portacáncamos."
+title: 'Partes del Tambor Moderno de Bomba Puertorriqueña: Episodio 2'
+description: 'Un recorrido por las piezas que dan forma y sonido al tambor: duelas, falcas, cuero, corona, cáncamos y portacáncamos.'
 publishDate: 2026-12-09T09:00:00-04:00
-author: "Práctica Colectiva El Refugio"
+updatedDate: ''
+author: Práctica Colectiva El Refugio
 category: Historia
 tags:
   - Saberes del Refugio
   - tambor
   - bomba
 cover: /img/tambor-info.jpg
-coverAlt: "Ilustración de un tambor de bomba con sus piezas señaladas"
+coverAlt: Ilustración de un tambor de bomba con sus piezas señaladas
 featured: true
 draft: false
 ---
