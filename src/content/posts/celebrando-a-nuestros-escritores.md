@@ -1,15 +1,16 @@
 ---
-title: "Celebrando a nuestros escritores"
-description: "En el Día del Escritor Puertorriqueño celebramos a quienes crean canciones, poemas, versos e historias, en especial a los de El Semillero."
+title: Celebrando a nuestros escritores
+description: En el Día del Escritor Puertorriqueño celebramos a quienes crean canciones, poemas, versos e historias, en especial a los de El Semillero.
 publishDate: 2026-11-12T09:00:00-04:00
-author: "Práctica Colectiva El Refugio"
+updatedDate: ''
+author: Práctica Colectiva El Refugio
 category: Comunidad
 tags:
   - Día del Escritor
   - El Semillero
-  - poesía
+  - Poesía
 cover: /img/escritores.png
-coverAlt: "Cartel del Día del Escritor Puertorriqueño con motivo de El Semillero"
+coverAlt: Cartel del Día del Escritor Puertorriqueño con motivo de El Semillero
 featured: true
 draft: false
 ---
