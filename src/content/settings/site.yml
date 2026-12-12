@@ -13,8 +13,8 @@ branding:
   colors:
     background: '#F9F6F0'
     text: '#333333'
-    brand: '#1A3A32'
-    accent: '#7B1C2E'
+    brand: '#7b1c2e'
+    accent: '#1a3a32'
     link: '#007B85'
     detail: '#C2903E'
 email: elrefugiopracticacolectiva@gmail.com
@@ -24,12 +24,12 @@ phonePrimary:
 phoneSecondary:
   name: Carlos Santana
   number: 787-638-0347
-address: Vega Alta, Puerto Rico
+address: Puerto Rico
 social:
   facebook: https://www.facebook.com/profile.php?id=61585825949562
-  instagram: ''
+  instagram: https://www.instagram.com/practicacolectivaelrefugio/
   tiktok: https://www.tiktok.com/@pcelrefugio
-  youtube: ''
+  youtube: https://www.youtube.com/@ElRefugioPracticaColectiva
   whatsapp: ''
 nav:
   - label: Inicio
