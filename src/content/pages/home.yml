@@ -16,12 +16,12 @@ sections:
     title: Nos reunimos alrededor del tambor.
     text: Grupo formado para práctica de ritmos afropuertorriqueños, y aprendizaje de forma recíproca, en búsqueda de información histórica que ha alineado el conocimiento y nuestro folklore.
     primaryCta:
-      label: Avísame del Próximo Toque
+      label: Próximo Toque
       url: /contacto
     secondaryCta:
       label: Conoce los Talleres
       url: /talleres
-    variant: dark
+    variant: light
   - type: areas
     title: Un refugio con muchas puertas
     text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
@@ -56,7 +56,7 @@ sections:
         imageAlt: Miembros de Práctica Colectiva El Refugio
         linkLabel: Conocer El Semillero
         linkUrl: /semillero
-      - title: Únete
+      - title: Únete a la Cultura
         text: ¿Quieres tocar, cantar, bailar o colaborar? Escríbenos y te contamos cómo sumarte.
         image: /img/area-une.jpg
         imageAlt: Miembros de Práctica Colectiva El Refugio
