@@ -1,28 +1,35 @@
 title: Contacto
 seo:
-  title: "Contacto | Práctica Colectiva El Refugio"
-  description: "Escríbenos para participar en talleres, eventos o actividades de Práctica Colectiva El Refugio en Vega Alta, Puerto Rico."
+  title: Contacto | Práctica Colectiva El Refugio
+  description: Escríbenos para participar en talleres, eventos o actividades de Práctica Colectiva El Refugio.
+  image: ''
+  noindex: false
 hero:
   image: /img/form-img.jpg
-  imageAlt: "Miembros de Práctica Colectiva El Refugio frente a un mural"
+  imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
   imagePosition: center
+  eyebrow: ''
+  title: ''
+  text: ''
 sections:
   - type: hero
-    title: "Hablemos del próximo toque."
-    text: "Déjanos tus datos, cuéntanos qué te interesa o escríbenos directamente. Te responderemos con la información del próximo encuentro."
+    title: Hablemos del próximo toque.
+    text: Déjanos tus datos, cuéntanos qué te interesa o escríbenos directamente. Te responderemos con la información del próximo encuentro.
+    primaryCta: null
+    secondaryCta: null
     variant: dark
   - type: contactForm
-    title: "Escríbenos"
-    text: "Completa el formulario y te contactaremos."
-    buttonLabel: "Enviar mensaje"
-    privacyNote: "Usaremos tus datos solo para responder a tu mensaje. No los compartiremos con terceros."
+    title: Escríbenos
+    text: Completa el formulario y te contactaremos.
     image: /img/form-img.jpg
-    imageAlt: "Miembros de Práctica Colectiva El Refugio frente a un mural"
-    imageCaption: "Cada encuentro empieza con una conversación."
+    imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+    buttonLabel: Enviar mensaje
+    privacyNote: Usaremos tus datos solo para responder a tu mensaje. No los compartiremos con terceros.
+    imageCaption: Cada encuentro empieza con una conversación.
     interestOptions:
-      - "Aprender a tocar"
-      - "Cantar / Escribir canciones"
-      - "Bailar"
-      - "Aprender de historia"
-      - "Participar en un evento"
-      - "Colaborar con el colectivo"
+      - Aprender a tocar
+      - Cantar / Escribir canciones
+      - Bailar
+      - Aprender de historia
+      - Participar en un evento
+      - Colaborar con el colectivo
