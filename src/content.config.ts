@@ -146,9 +146,17 @@ const pageHero = z.object({
   image: z.string().optional(),
   imageAlt: z.string().optional(),
   imagePosition: z.enum(['center', 'top', 'bottom']).default('center'),
+});
+
+const listingHeader = z.object({
   eyebrow: z.string().optional(),
-  title: z.string().optional(),
+  title: z.string(),
   text: z.string().optional(),
+});
+
+const listings = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/listings' }),
+  schema: listingHeader,
 });
 
 const pages = defineCollection({
@@ -295,4 +303,4 @@ const settings = defineCollection({
   }),
 });
 
-export const collections = { pages, posts, events, workshops, team, settings };
+export const collections = { pages, posts, events, workshops, team, settings, listings };

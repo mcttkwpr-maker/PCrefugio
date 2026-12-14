@@ -8,9 +8,6 @@ hero:
   image: /img/hero-bg.png
   imageAlt: Cinco tambores de bomba de distintos colores
   imagePosition: center
-  eyebrow: ''
-  title: ''
-  text: ''
 sections:
   - type: hero
     title: Nos reunimos alrededor del tambor.

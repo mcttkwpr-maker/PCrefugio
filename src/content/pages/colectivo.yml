@@ -8,9 +8,6 @@ hero:
   image: /img/tambores.jpg
   imageAlt: Tambores de bomba de distintos colores
   imagePosition: center
-  eyebrow: Texto Superior
-  title: Título Encabezado
-  text: Introducción del encabezado
 sections:
   - type: hero
     title: Detrás de cada toque, hay una familia.

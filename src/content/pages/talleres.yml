@@ -3,9 +3,6 @@ seo:
   title: "Talleres"
   description: "Talleres formativos de bomba, plena, canto y baile con Práctica Colectiva El Refugio."
 hero:
-  eyebrow: "Formación"
-  title: "Talleres del Refugio"
-  text: "Espacios de aprendizaje para todxs: desde los primeros toques hasta la investigación y la escritura de canciones."
   image: /img/tambores.jpg
   imageAlt: "Tambores de bomba de distintos colores"
   imagePosition: center

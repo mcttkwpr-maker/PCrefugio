@@ -37,7 +37,7 @@ const canonicalPath = canonical
     : normalizePath(canonical)
   : normalizePath(Astro.url.pathname);
 const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
-const favicon = branding?.favicon || '/favicon.svg';
+const favicon = branding?.favicon || '/favicon-32.png';
 const faviconType = favicon.endsWith('.svg')
   ? 'image/svg+xml'
   : favicon.endsWith('.png')

@@ -8,9 +8,6 @@ hero:
   image: /img/form-img.jpg
   imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
   imagePosition: center
-  eyebrow: ''
-  title: ''
-  text: ''
 sections:
   - type: hero
     title: Hablemos del próximo toque.

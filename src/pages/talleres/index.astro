@@ -5,6 +5,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import WorkshopCard from '../../components/cards/WorkshopCard.astro';
 
 const page = await getEntry('pages', 'talleres');
+const header = await getEntry('listings', 'talleres');
 const hero = page?.data.hero;
 
 const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).sort((a, b) => {
@@ -23,9 +24,9 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
   imageAlt={hero?.imageAlt}
 >
   <PageHeader
-    eyebrow={hero?.eyebrow ?? 'Formación'}
-    title={hero?.title ?? 'Talleres del Refugio'}
-    text={hero?.text ??
+    eyebrow={header?.data.eyebrow ?? 'Formación'}
+    title={header?.data.title ?? 'Talleres del Refugio'}
+    text={header?.data.text ??
       'Espacios de aprendizaje para todxs: desde los primeros toques hasta la investigación y la escritura de canciones.'}
     image={hero?.image}
     imageAlt={hero?.imageAlt}

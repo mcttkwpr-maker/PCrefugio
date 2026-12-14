@@ -6,6 +6,7 @@ import EventCard from '../../components/cards/EventCard.astro';
 import { isUpcoming } from '../../lib/site';
 
 const page = await getEntry('pages', 'eventos');
+const header = await getEntry('listings', 'eventos');
 const hero = page?.data.hero;
 
 const events = await getCollection('events', ({ data }) => !data.draft);
@@ -25,9 +26,9 @@ const past = events
   imageAlt={hero?.imageAlt}
 >
   <PageHeader
-    eyebrow={hero?.eyebrow ?? 'Agenda'}
-    title={hero?.title ?? 'Próximos encuentros'}
-    text={hero?.text ??
+    eyebrow={header?.data.eyebrow ?? 'Agenda'}
+    title={header?.data.title ?? 'Próximos encuentros'}
+    text={header?.data.text ??
       'Toques comunitarios, festivales y actividades alrededor del barril. Consulta las fechas y acompáñanos.'}
     image={hero?.image}
     imageAlt={hero?.imageAlt}

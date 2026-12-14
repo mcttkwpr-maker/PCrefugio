@@ -3,9 +3,6 @@ seo:
   title: "Eventos"
   description: "Próximos encuentros, toques y actividades culturales de Práctica Colectiva El Refugio en Vega Alta, Puerto Rico."
 hero:
-  eyebrow: "Agenda"
-  title: "Próximos encuentros"
-  text: "Toques comunitarios, festivales y actividades alrededor del barril. Consulta las fechas y acompáñanos."
   image: /img/hero-bg.png
   imageAlt: "Tambores de bomba preparados para un encuentro"
   imagePosition: center

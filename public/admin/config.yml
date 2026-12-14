@@ -10,7 +10,7 @@ backend:
 
 site_url: https://practicacolectivaelrefugio.com
 display_url: https://practicacolectivaelrefugio.com
-logo_url: /img/isotipo.svg
+logo_url: /img/isotipo-el-refugio.png
 publish_mode: simple
 
 media_folder: public/uploads
@@ -45,7 +45,7 @@ collections:
         widget: object
         collapsed: false
         required: false
-        hint: "Imagen de fondo del encabezado. En Inicio, El Colectivo y Contacto se usa en la sección Portada; en Eventos, Talleres y Blog controla el encabezado completo."
+        hint: "Imagen de fondo del encabezado. El título y el texto de Eventos, Talleres y Blog se editan en Encabezados de portada; en Inicio, El Colectivo y Contacto, en la sección Portada."
         fields:
           - { name: image, label: Imagen de portada, widget: image, required: false, hint: "Foto horizontal de al menos 1600 px de ancho. Se muestra detrás del título." }
           - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false, hint: "Para lectores de pantalla y buscadores." }
@@ -55,9 +55,6 @@ collections:
             options: [{ label: Centro, value: center }, { label: Arriba, value: top }, { label: Abajo, value: bottom }]
             default: center
             hint: "Ajusta qué parte de la foto se ve."
-          - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Solo se usa en Eventos, Talleres y Blog. Ejemplo: Agenda." }
-          - { name: title, label: Título del encabezado, widget: string, required: false, hint: "Solo se usa en Eventos, Talleres y Blog." }
-          - { name: text, label: Introducción del encabezado, widget: text, required: false, hint: "Solo se usa en Eventos, Talleres y Blog." }
       - name: sections
         label: Secciones de la página
         widget: list
@@ -202,6 +199,33 @@ collections:
                 label_singular: Opción
                 field: { name: option, label: Opción, widget: string }
                 required: false
+
+  - name: listings
+    label: Encabezados de portada
+    label_singular: Encabezado
+    description: Título, texto superior e introducción de Eventos, Talleres y Blog.
+    files:
+      - name: eventos
+        label: Eventos
+        file: src/content/listings/eventos.yml
+        fields:
+          - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Agenda." }
+          - { name: title, label: Título, widget: string, required: true }
+          - { name: text, label: Introducción, widget: text, required: false }
+      - name: talleres
+        label: Talleres
+        file: src/content/listings/talleres.yml
+        fields:
+          - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Formación." }
+          - { name: title, label: Título, widget: string, required: true }
+          - { name: text, label: Introducción, widget: text, required: false }
+      - name: blog
+        label: Blog
+        file: src/content/listings/blog.yml
+        fields:
+          - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Saberes del Refugio." }
+          - { name: title, label: Título, widget: string, required: true }
+          - { name: text, label: Introducción, widget: text, required: false }
 
   - name: posts
     label: Blog
@@ -384,7 +408,7 @@ collections:
                   - { name: text, label: Texto, widget: color, default: "#333333" }
                   - { name: brand, label: Color principal, widget: color, default: "#1A3A32" }
                   - { name: accent, label: Botones y acentos, widget: color, default: "#7B1C2E" }
-                  - { name: link, label: Enlaces, widget: color, default: "#007B85" }
+                  - { name: link, label: Enlaces, widget: color, default: "#007B85", hint: "Se usa en enlaces de texto y en el menú. El pie mantiene tonos claros por contraste." }
                   - { name: detail, label: Detalles, widget: color, default: "#C2903E" }
           - { name: email, label: Correo, widget: string, required: false }
           - name: phonePrimary
