@@ -8,6 +8,9 @@ hero:
   image: /img/hero-bg.png
   imageAlt: Cinco tambores de bomba de distintos colores
   imagePosition: center
+  eyebrow: ''
+  title: ''
+  text: ''
 sections:
   - type: hero
     title: Nos reunimos alrededor del tambor.
@@ -59,10 +62,6 @@ sections:
         imageAlt: Miembros de Práctica Colectiva El Refugio
         linkLabel: Escríbenos
         linkUrl: /contacto
-  - type: upcomingEvents
-    title: Encuentros y Talleres
-    text: Próximas actividades y momentos recientes alrededor del barril.
-    limit: 3
   - type: contactForm
     title: El próximo toque se está cocinando...
     text: Estamos afinando los tambores y preparando el próximo encuentro. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.
@@ -77,6 +76,10 @@ sections:
       - Bailar
       - Aprender de historia
       - Todo lo anterior
+  - type: upcomingEvents
+    title: Encuentros y Talleres
+    text: Próximas actividades y momentos recientes alrededor del barril.
+    limit: 3
   - type: recentPosts
     title: Saberes del Refugio
     text: Historias, noticias y apuntes sobre la bomba, la plena y nuestra comunidad.
