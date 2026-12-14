@@ -7,6 +7,33 @@ const link = z.object({
   url: z.string(),
 });
 
+const CMS_TZ_OFFSET = '-04:00';
+
+/**
+ * Sveltia saves datetimes without a timezone, e.g. "2026-12-19 09:00".
+ * Treat those values as Puerto Rico time so events and posts do not shift four hours.
+ */
+const normalizeCmsDate = (value: unknown): unknown => {
+  if (value === '' || value === null || value === undefined) return undefined;
+  if (value instanceof Date) return value;
+  if (typeof value !== 'string') return value;
+
+  const text = value.trim();
+  if (!text) return undefined;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return `${text}T00:00:00${CMS_TZ_OFFSET}`;
+  if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(text)) {
+    return `${text.replace(' ', 'T')}${CMS_TZ_OFFSET}`;
+  }
+  return text.replace(' ', 'T');
+};
+
+const cmsDate = z.preprocess(normalizeCmsDate, z.coerce.date());
+const cmsOptionalDate = z.preprocess(normalizeCmsDate, z.coerce.date().optional());
+const optionalCapacity = z.preprocess(
+  (value) => (value === '' || value === null || value === undefined ? undefined : value),
+  z.coerce.number().int().positive().optional(),
+);
+
 const seo = z.object({
   title: z.string().optional(),
   description: z.string().optional(),
@@ -36,8 +63,8 @@ const section = z.discriminatedUnion('type', [
     text: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
-    primaryCta: link.optional(),
-    secondaryCta: link.optional(),
+    primaryCta: link.nullish(),
+    secondaryCta: link.nullish(),
     variant: z.enum(['dark', 'light']).default('dark'),
   }),
   z.object({
@@ -129,7 +156,7 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     seo: seo.default({ noindex: false }),
-    hero: pageHero.optional(),
+    hero: pageHero.nullish(),
     sections: z.array(section).default([]),
   }),
 });
@@ -139,8 +166,8 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    publishDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
+    publishDate: cmsDate,
+    updatedDate: cmsOptionalDate,
     author: z.string().default('Práctica Colectiva El Refugio'),
     category: z.enum(['Historia', 'Noticias', 'Comunidad']).default('Noticias'),
     tags: z.array(z.string()).default([]),
@@ -157,8 +184,8 @@ const events = defineCollection({
     title: z.string(),
     summary: z.string(),
     description: z.string().optional(),
-    start: z.coerce.date(),
-    end: z.coerce.date().optional(),
+    start: cmsDate,
+    end: cmsOptionalDate,
     allDay: z.boolean().default(false),
     venue: z.string(),
     address: z.string().optional(),
@@ -168,7 +195,7 @@ const events = defineCollection({
     imageAlt: z.string().optional(),
     registration: z.enum(['none', 'internal', 'external']).default('none'),
     registrationUrl: z.string().optional(),
-    capacity: z.number().int().positive().optional(),
+    capacity: optionalCapacity,
     price: z.string().optional(),
     status: z.enum(['scheduled', 'cancelled', 'postponed']).default('scheduled'),
     featured: z.boolean().default(false),
@@ -183,14 +210,14 @@ const workshops = defineCollection({
     summary: z.string(),
     description: z.string().optional(),
     facilitator: z.string().optional(),
-    start: z.coerce.date().optional(),
-    end: z.coerce.date().optional(),
+    start: cmsOptionalDate,
+    end: cmsOptionalDate,
     duration: z.string().optional(),
     mode: z.enum(['presencial', 'virtual', 'hibrido']).default('presencial'),
     venue: z.string().optional(),
     address: z.string().optional(),
     requirements: z.string().optional(),
-    capacity: z.number().int().positive().optional(),
+    capacity: optionalCapacity,
     price: z.string().optional(),
     materials: z.string().optional(),
     registration: z.enum(['none', 'internal', 'external']).default('none'),

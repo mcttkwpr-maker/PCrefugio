@@ -71,7 +71,7 @@ const jsonLd = {
         <p class="event-when">
           {formatDate(data.start)}
           {!data.allDay && ` · ${formatTime(data.start)}`}
-          {data.end && ` – ${formatTime(data.end)}`}
+          {!data.allDay && data.end && ` – ${formatTime(data.end)}`}
         </p>
       </div>
     </header>
