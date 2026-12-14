@@ -8,7 +8,7 @@ category: Historia
 tags: []
 cover: https://picsum.photos/id/158/1920/1280.webp
 coverAlt: test
-featured: false
+featured: true
 draft: false
 ---
 
