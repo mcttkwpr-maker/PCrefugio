@@ -9,7 +9,7 @@ tags: []
 cover: https://picsum.photos/id/158/1920/1280.webp
 coverAlt: test
 featured: false
-draft: true
+draft: false
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
