@@ -1,18 +1,25 @@
-title: "Taller Bomba Llanera"
-summary: "Espacio de formación y práctica de la bomba puertorriqueña en Toa Baja."
-description: |
+title: Taller Bomba Llanera
+summary: Espacio de formación y práctica de la bomba puertorriqueña en Toa Baja.
+description: |-
   Taller Bomba Llanera es un espacio cultural en Toa Baja dedicado a la preservación, enseñanza y celebración de la bomba puertorriqueña.
 
   Su director, Joshua Otero, comparte la práctica del tambor, el canto y el baile con la comunidad. Para horarios, niveles disponibles y detalles de inscripción, consulta su página de Facebook.
-facilitator: "Joshua Otero"
+textAlign: left
+facilitator: Carlos Santana Báez
+start: ''
+end: ''
+duration: ''
 mode: presencial
-venue: "Taller Bomba Llanera"
-address: "Toa Baja, Puerto Rico"
-requirements: "Horarios, niveles y requisitos: consulta la página de Facebook."
+venue: Taller Bomba Llanera
+address: Toa Baja, Puerto Rico
+requirements: 'Horarios, niveles y requisitos: consulta la página de Facebook.'
+capacity: null
+price: ''
+materials: ''
 registration: external
-registrationUrl: "https://www.facebook.com/tallerbomballanera/"
+registrationUrl: https://www.facebook.com/tallerbomballanera/
 image: /img/area-talleres.jpg
-imageAlt: "Tambores de bomba"
+imageAlt: Tambores de bomba
 status: upcoming
 featured: false
 draft: false
