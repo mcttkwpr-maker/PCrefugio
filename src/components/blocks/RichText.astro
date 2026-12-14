@@ -9,7 +9,7 @@ interface Props {
 const { block } = Astro.props;
 ---
 
-<section class="section-manifiesto">
+<section class:list={['section-manifiesto', `align-${block.align}`]}>
   <div class="container prose">
     {block.title && <h2>{block.title}</h2>}
     <div set:html={renderMarkdown(block.body)} />

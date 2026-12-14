@@ -6,6 +6,7 @@ interface Props {
   image?: string;
   imageAlt?: string;
   imagePosition?: 'center' | 'top' | 'bottom';
+  align?: 'left' | 'center' | 'justify';
 }
 
 const {
@@ -15,11 +16,12 @@ const {
   image,
   imageAlt = '',
   imagePosition = 'center',
+  align = 'left',
 } = Astro.props;
 ---
 
 <section
-  class:list={['page-header', { 'page-header--with-image': Boolean(image) }]}
+  class:list={['page-header', `align-${align}`, { 'page-header--with-image': Boolean(image) }]}
   style={image ? `--page-header-position: ${imagePosition}` : undefined}
 >
   {

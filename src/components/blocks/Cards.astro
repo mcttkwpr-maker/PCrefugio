@@ -10,7 +10,7 @@ const { block } = Astro.props;
 
 {
   block.items.length > 0 && (
-    <section class="section-cards">
+    <section class:list={['section-cards', `align-${block.align}`]}>
       <div class="container">
         {block.title && <h2 class="section-title">{block.title}</h2>}
         {block.text && <p class="section-intro">{block.text}</p>}

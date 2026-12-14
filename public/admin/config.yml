@@ -85,6 +85,7 @@ collections:
                 widget: select
                 options: [{ label: Oscuro, value: dark }, { label: Claro, value: light }]
                 default: dark
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Justificada alinea los párrafos; los títulos se mantienen a la izquierda." }
           - name: areas
             label: Secciones del Refugio
             fields:
@@ -102,11 +103,13 @@ collections:
                   - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
                   - { name: linkLabel, label: Texto del enlace, widget: string, required: false }
                   - { name: linkUrl, label: Enlace, widget: string, required: false }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título y la introducción de la sección." }
           - name: richText
             label: Texto
             fields:
               - { name: title, label: Título, widget: string, required: false }
               - { name: body, label: Contenido, widget: markdown, required: true }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Justificada alinea los párrafos; los títulos se mantienen a la izquierda." }
           - name: imageText
             label: Imagen con texto
             fields:
@@ -119,6 +122,7 @@ collections:
                 widget: select
                 options: [{ label: Derecha, value: right }, { label: Izquierda, value: left }]
                 default: right
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el texto junto a la imagen." }
           - name: cards
             label: Tarjetas
             fields:
@@ -135,6 +139,7 @@ collections:
                   - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
                   - { name: linkLabel, label: Texto del enlace, widget: string, required: false }
                   - { name: linkUrl, label: Enlace, widget: string, required: false }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título y la introducción de la sección." }
           - name: gallery
             label: Galería
             fields:
@@ -148,12 +153,14 @@ collections:
                   - { name: src, label: Imagen, widget: image, required: true }
                   - { name: alt, label: Descripción de la imagen, widget: string, required: true }
                   - { name: caption, label: Pie de foto, widget: string, required: false }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título y la introducción de la galería." }
           - name: quote
             label: Cita
             fields:
               - { name: quote, label: Cita, widget: text, required: true }
               - { name: author, label: Autor, widget: string, required: false }
               - { name: role, label: Rol o descripción, widget: string, required: false }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea la cita." }
           - name: cta
             label: Llamado a la acción
             fields:
@@ -166,23 +173,27 @@ collections:
                 widget: select
                 options: [{ label: Oscuro, value: dark }, { label: Claro, value: light }]
                 default: dark
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título, el texto y el botón." }
           - name: upcomingEvents
             label: Próximos eventos (automático)
             fields:
               - { name: title, label: Título, widget: string, required: true }
               - { name: text, label: Introducción, widget: text, required: false }
               - { name: limit, label: Cantidad de eventos, widget: number, default: 3, min: 1, max: 12 }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título y la introducción." }
           - name: recentPosts
             label: Publicaciones recientes (automático)
             fields:
               - { name: title, label: Título, widget: string, required: true }
               - { name: text, label: Introducción, widget: text, required: false }
               - { name: limit, label: Cantidad de publicaciones, widget: number, default: 3, min: 1, max: 12 }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título y la introducción." }
           - name: teamGrid
             label: Equipo (automático)
             fields:
               - { name: title, label: Título, widget: string, required: true }
               - { name: text, label: Introducción, widget: text, required: false }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título, la introducción y los datos del equipo." }
           - name: contactForm
             label: Formulario de contacto
             fields:
@@ -212,6 +223,7 @@ collections:
           - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Agenda." }
           - { name: title, label: Título, widget: string, required: true }
           - { name: text, label: Introducción, widget: text, required: false }
+          - { name: align, label: Alineación del encabezado, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el título y la introducción de la portada." }
       - name: talleres
         label: Talleres
         file: src/content/listings/talleres.yml
@@ -219,6 +231,7 @@ collections:
           - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Formación." }
           - { name: title, label: Título, widget: string, required: true }
           - { name: text, label: Introducción, widget: text, required: false }
+          - { name: align, label: Alineación del encabezado, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el título y la introducción de la portada." }
       - name: blog
         label: Blog
         file: src/content/listings/blog.yml
@@ -226,6 +239,7 @@ collections:
           - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Saberes del Refugio." }
           - { name: title, label: Título, widget: string, required: true }
           - { name: text, label: Introducción, widget: text, required: false }
+          - { name: align, label: Alineación del encabezado, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el título y la introducción de la portada." }
 
   - name: posts
     label: Blog
@@ -256,6 +270,7 @@ collections:
       - { name: coverAlt, label: Descripción de la portada, widget: string, required: false }
       - { name: featured, label: Destacado, widget: boolean, default: false }
       - { name: draft, label: Borrador, widget: boolean, default: true, hint: "Actívalo para no publicarlo todavía." }
+      - { name: textAlign, label: Alineación del contenido, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el cuerpo del artículo. Los títulos se mantienen a la izquierda." }
       - { name: body, label: Contenido, widget: markdown, required: true }
 
   - name: events
@@ -275,6 +290,7 @@ collections:
       - { name: title, label: Título, widget: string, required: true }
       - { name: summary, label: Resumen, widget: text, required: true }
       - { name: description, label: Descripción completa, widget: markdown, required: false }
+      - { name: textAlign, label: Alineación del contenido, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el cuerpo de la descripción. El resto del evento se mantiene a la izquierda." }
       - { name: start, label: Fecha y hora de inicio, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: true, hint: "Hora de Puerto Rico (AST)." }
       - { name: end, label: Fecha y hora de fin, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: false }
       - { name: allDay, label: Todo el día, widget: boolean, default: false }
@@ -321,6 +337,7 @@ collections:
       - { name: title, label: Nombre del taller, widget: string, required: true }
       - { name: summary, label: Resumen, widget: text, required: true }
       - { name: description, label: Descripción completa, widget: markdown, required: false }
+      - { name: textAlign, label: Alineación del contenido, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el cuerpo de la descripción. El resto del taller se mantiene a la izquierda." }
       - { name: facilitator, label: Facilitador/a, widget: string, required: false }
       - { name: start, label: Fecha y hora de inicio, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: false }
       - { name: end, label: Fecha y hora de fin, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", required: false }

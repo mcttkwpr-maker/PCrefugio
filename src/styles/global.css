@@ -2166,3 +2166,222 @@ ol {
 .admin-embed .admin-heading p:not(.eyebrow) {
   display: none;
 }
+
+/* =========================================
+   ALINEACIÓN EDITABLE DESDE EL CMS
+   ========================================= */
+
+.align-left .section-title,
+.align-left .section-intro {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+.align-center .section-title,
+.align-center .section-intro {
+  text-align: center;
+}
+
+.align-justify .section-title {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+.align-justify .section-intro {
+  text-align: justify;
+}
+
+.hero.align-left .hero-content {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+.hero.align-left .hero-actions {
+  justify-content: flex-start;
+}
+
+.hero.align-center .hero-content {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.hero.align-justify .hero-content {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: justify;
+}
+
+.hero.align-justify .hero-content h1 {
+  text-align: left;
+}
+
+.section-manifiesto.align-left {
+  text-align: left;
+}
+
+.section-manifiesto.align-center {
+  text-align: center;
+}
+
+.section-manifiesto.align-justify {
+  text-align: justify;
+}
+
+.section-manifiesto.align-justify h2,
+.section-manifiesto.align-justify h3 {
+  text-align: left;
+}
+
+.section-image-text.align-left .image-text__body {
+  text-align: left;
+}
+
+.section-image-text.align-center .image-text__body {
+  text-align: center;
+}
+
+.section-image-text.align-justify .image-text__body {
+  text-align: justify;
+}
+
+.section-image-text.align-justify .image-text__body h2 {
+  text-align: left;
+}
+
+.section-quote.align-left {
+  text-align: left;
+}
+
+.section-quote.align-left blockquote {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.section-quote.align-center {
+  text-align: center;
+}
+
+.section-quote.align-justify {
+  text-align: justify;
+}
+
+.section-quote.align-justify blockquote {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.section-quote.align-justify blockquote p {
+  text-align: justify;
+}
+
+.section-cta.align-left {
+  text-align: left;
+}
+
+.section-cta.align-left p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.section-cta.align-center {
+  text-align: center;
+}
+
+.section-cta.align-justify {
+  text-align: justify;
+}
+
+.section-cta.align-justify h2 {
+  text-align: left;
+}
+
+.section-cta.align-justify p {
+  text-align: justify;
+}
+
+.section-team.align-left .team-member {
+  text-align: left;
+}
+
+.section-team.align-center .team-member {
+  text-align: center;
+}
+
+.section-team.align-justify .team-member {
+  text-align: justify;
+}
+
+.section-team.align-justify .member-name {
+  text-align: left;
+}
+
+.page-header.align-left {
+  text-align: left;
+}
+
+.page-header.align-center {
+  text-align: center;
+}
+
+.page-header.align-center .page-intro {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header.align-justify {
+  text-align: justify;
+}
+
+.page-header.align-justify h1 {
+  text-align: left;
+}
+
+.post.align-left .post-header,
+.post.align-left .prose,
+.post.align-left .post-intro {
+  text-align: left;
+}
+
+.post.align-center .post-header,
+.post.align-center .prose,
+.post.align-center .post-intro {
+  text-align: center;
+}
+
+.post.align-justify .post-header {
+  text-align: left;
+}
+
+.post.align-justify .prose {
+  text-align: justify;
+}
+
+.post.align-justify .prose h2,
+.post.align-justify .prose h3 {
+  text-align: left;
+}
+
+.post.align-justify .post-intro {
+  text-align: justify;
+}
+
+.detail-body.align-left .prose {
+  text-align: left;
+}
+
+.detail-body.align-center .prose {
+  text-align: center;
+}
+
+.detail-body.align-justify .prose {
+  text-align: justify;
+}
+
+.detail-body.align-justify .prose h2,
+.detail-body.align-justify .prose h3 {
+  text-align: left;
+}

@@ -14,7 +14,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .slice(0, block.limit);
 ---
 
-<section class="section-blog">
+<section class:list={['section-blog', `align-${block.align}`]}>
   <div class="container">
     <h2 class="section-title">{block.title}</h2>
     {block.text && <p class="section-intro">{block.text}</p>}

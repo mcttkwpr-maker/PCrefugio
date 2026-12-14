@@ -9,7 +9,7 @@ interface Props {
 const { block } = Astro.props;
 ---
 
-<section class="section-image-text">
+<section class:list={['section-image-text', `align-${block.align}`]}>
   <div class:list={['container', 'image-text', { 'image-text--reverse': block.imagePosition === 'left' }]}>
     <div class="image-text__media">
       <img src={block.image} alt={block.imageAlt} loading="lazy" decoding="async" />

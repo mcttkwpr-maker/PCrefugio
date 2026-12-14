@@ -20,7 +20,7 @@ const { Content } = await render(post);
   description={post.data.description}
   image={post.data.cover}
 >
-  <article class="post">
+  <article class:list={['post', `align-${post.data.textAlign}`]}>
     <header class="post-header">
       <div class="container">
         <p class="eyebrow">{post.data.category}</p>

@@ -8,7 +8,7 @@ interface Props {
 const { block } = Astro.props;
 ---
 
-<section class:list={['section-cta', `section-cta--${block.variant}`]}>
+<section class:list={['section-cta', `section-cta--${block.variant}`, `align-${block.align}`]}>
   <div class="container">
     <h2>{block.title}</h2>
     {block.text && <p>{block.text}</p>}

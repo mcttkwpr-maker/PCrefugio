@@ -7,6 +7,8 @@ const link = z.object({
   url: z.string(),
 });
 
+const alignment = z.enum(['left', 'center', 'justify']);
+
 const CMS_TZ_OFFSET = '-04:00';
 
 /**
@@ -66,11 +68,13 @@ const section = z.discriminatedUnion('type', [
     primaryCta: link.nullish(),
     secondaryCta: link.nullish(),
     variant: z.enum(['dark', 'light']).default('dark'),
+    align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('richText'),
     title: z.string().optional(),
     body: z.string(),
+    align: alignment.default('left'),
   }),
   z.object({
     type: z.literal('imageText'),
@@ -79,24 +83,28 @@ const section = z.discriminatedUnion('type', [
     image: z.string(),
     imageAlt: z.string(),
     imagePosition: z.enum(['left', 'right']).default('right'),
+    align: alignment.default('left'),
   }),
   z.object({
     type: z.literal('cards'),
     title: z.string().optional(),
     text: z.string().optional(),
     items: z.array(card).default([]),
+    align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('gallery'),
     title: z.string(),
     text: z.string().optional(),
     images: z.array(galleryImage).default([]),
+    align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('quote'),
     quote: z.string(),
     author: z.string().optional(),
     role: z.string().optional(),
+    align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('cta'),
@@ -105,23 +113,27 @@ const section = z.discriminatedUnion('type', [
     ctaLabel: z.string(),
     ctaUrl: z.string(),
     variant: z.enum(['dark', 'light']).default('dark'),
+    align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('upcomingEvents'),
     title: z.string(),
     text: z.string().optional(),
     limit: z.number().int().min(1).max(12).default(3),
+    align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('recentPosts'),
     title: z.string(),
     text: z.string().optional(),
     limit: z.number().int().min(1).max(12).default(3),
+    align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('teamGrid'),
     title: z.string(),
     text: z.string().optional(),
+    align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('contactForm'),
@@ -139,6 +151,7 @@ const section = z.discriminatedUnion('type', [
     title: z.string(),
     text: z.string().optional(),
     items: z.array(card).default([]),
+    align: alignment.default('center'),
   }),
 ]);
 
@@ -152,6 +165,7 @@ const listingHeader = z.object({
   eyebrow: z.string().optional(),
   title: z.string(),
   text: z.string().optional(),
+  align: alignment.default('left'),
 });
 
 const listings = defineCollection({
@@ -183,6 +197,7 @@ const posts = defineCollection({
     coverAlt: z.string().optional(),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
+    textAlign: alignment.default('left'),
   }),
 });
 
@@ -205,6 +220,7 @@ const events = defineCollection({
     registrationUrl: z.string().optional(),
     capacity: optionalCapacity,
     price: z.string().optional(),
+    textAlign: alignment.default('left'),
     status: z.enum(['scheduled', 'cancelled', 'postponed']).default('scheduled'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
@@ -232,6 +248,7 @@ const workshops = defineCollection({
     registrationUrl: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    textAlign: alignment.default('left'),
     status: z.enum(['open', 'closed', 'cancelled', 'upcoming']).default('upcoming'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),

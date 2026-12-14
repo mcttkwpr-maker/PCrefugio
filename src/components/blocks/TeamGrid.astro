@@ -14,7 +14,7 @@ const members = (await getCollection('team', ({ data }) => !data.draft)).sort(
 
 {
   members.length > 0 && (
-    <section class="section-team">
+    <section class:list={['section-team', `align-${block.align}`]}>
       <div class="container">
         <h2 class="section-title">{block.title}</h2>
         {block.text && <p class="section-intro">{block.text}</p>}

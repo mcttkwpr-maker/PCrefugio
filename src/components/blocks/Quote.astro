@@ -8,7 +8,7 @@ interface Props {
 const { block } = Astro.props;
 ---
 
-<section class="section-quote">
+<section class:list={['section-quote', `align-${block.align}`]}>
   <div class="container">
     <blockquote>
       <p>{block.quote}</p>

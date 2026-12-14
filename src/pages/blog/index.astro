@@ -28,6 +28,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
     image={hero?.image}
     imageAlt={hero?.imageAlt}
     imagePosition={hero?.imagePosition}
+    align={header?.data.align}
   />
 
   <section class="section-blog">

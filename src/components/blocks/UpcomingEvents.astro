@@ -22,7 +22,7 @@ const showingPast = upcoming.length === 0;
 const events = (showingPast ? recent : upcoming).slice(0, block.limit);
 ---
 
-<section class="section-eventos" id="eventos">
+<section class:list={['section-eventos', `align-${block.align}`]} id="eventos">
   <div class="container">
     <h2 class="section-title">{block.title}</h2>
     {block.text && <p class="section-intro">{block.text}</p>}

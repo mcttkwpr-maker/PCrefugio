@@ -10,7 +10,7 @@ const { block } = Astro.props;
 
 {
   block.images.length > 0 && (
-    <section class="section-galeria">
+    <section class:list={['section-galeria', `align-${block.align}`]}>
       <div class="container">
         <h2 class="section-title">{block.title}</h2>
         {block.text && <p class="section-intro">{block.text}</p>}

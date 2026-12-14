@@ -36,7 +36,7 @@ const registrationOpen =
       </div>
     </header>
 
-    <div class="container detail-body">
+    <div class:list={['container', 'detail-body', `align-${data.textAlign}`]}>
       {data.image && <img class="detail-image" src={data.image} alt={data.imageAlt ?? ''} loading="eager" />}
 
       <dl class="detail-list">

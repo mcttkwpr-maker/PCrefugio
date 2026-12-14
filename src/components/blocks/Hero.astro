@@ -13,7 +13,7 @@ const safeImage = image?.replaceAll("'", '%27');
 ---
 
 <section
-  class:list={['hero', `hero--${block.variant}`, { 'hero--with-image': Boolean(image) }]}
+  class:list={['hero', `hero--${block.variant}`, `align-${block.align}`, { 'hero--with-image': Boolean(image) }]}
   style={safeImage ? `--hero-image: url('${safeImage}'); --hero-position: ${imagePosition}` : undefined}
 >
   <div class="hero-content">
