@@ -9,8 +9,8 @@ hero:
   imageAlt: Cinco tambores de bomba de distintos colores
   imagePosition: center
   eyebrow: ''
-  title: ''
   text: ''
+  title: ''
 sections:
   - type: hero
     title: Nos reunimos alrededor del tambor.
@@ -21,10 +21,12 @@ sections:
     secondaryCta:
       label: Conoce los Talleres
       url: /talleres
-    variant: light
+    variant: dark
+    align: center
   - type: areas
     title: Un refugio con muchas puertas
     text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
+    align: center
     items:
       - title: Talleres
         text: Bomba, plena, canto y baile. Aprende desde los primeros toques hasta la investigación y la composición.
@@ -79,14 +81,17 @@ sections:
   - type: upcomingEvents
     title: Encuentros y Talleres
     text: Próximas actividades y momentos recientes alrededor del barril.
+    align: center
     limit: 3
   - type: recentPosts
     title: Saberes del Refugio
     text: Historias, noticias y apuntes sobre la bomba, la plena y nuestra comunidad.
+    align: center
     limit: 3
   - type: cta
     title: No somos solo un taller, somos un refugio.
     text: Un espacio para mantener viva la fórmula original de nuestros ritmos afropuertorriqueños, uniendo el conocimiento histórico con nuestro folclore.
     variant: dark
+    align: center
     ctaLabel: Conoce al Colectivo
     ctaUrl: /colectivo
