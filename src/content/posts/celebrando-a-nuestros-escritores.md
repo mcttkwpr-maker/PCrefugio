@@ -12,7 +12,8 @@ tags:
 cover: /img/escritores.png
 coverAlt: Cartel del Día del Escritor Puertorriqueño con motivo de El Semillero
 featured: true
-draft: false
+draft: true
+textAlign: left
 ---
 
 Cada **12 de noviembre** Puerto Rico celebra el Día del Escritor Puertorriqueño, fecha del natalicio de Alejandro Tapia y Rivera. La conmemoración fue establecida por la Ley Núm. 136 de 2001 para reconocer a quienes, con su palabra, sostienen y transforman nuestra cultura.
