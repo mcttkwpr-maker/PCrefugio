@@ -22,7 +22,7 @@ sections:
       label: Conoce los Talleres
       url: /talleres
     variant: dark
-    align: left
+    align: justify
   - type: areas
     title: Un refugio con muchas puertas
     text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
