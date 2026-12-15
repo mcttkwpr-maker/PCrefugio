@@ -11,12 +11,12 @@ branding:
   brandName: El Refugio
   brandKicker: Práctica Colectiva
   colors:
-    background: '#F9F6F0'
-    text: '#333333'
+    background: '#faf7f0'
+    text: '#292929'
     brand: '#7b1c2e'
     accent: '#6d1c1c'
-    link: '#1b1d1d'
-    detail: '#C2903E'
+    link: '#272929'
+    detail: '#c69c55'
 email: elrefugiopracticacolectiva@gmail.com
 phonePrimary:
   name: Karen M. Rosado
