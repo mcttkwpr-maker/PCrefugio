@@ -14,7 +14,7 @@ hero:
 sections:
   - type: hero
     title: Nos reunimos alrededor del tambor.
-    text: Somos un grupo formado para la práctica de ritmos afropuertorriqueños, y aprendizaje de forma recíproca, en búsqueda de información histórica que ha alineado el conocimiento y nuestro folklore.
+    text: En el Refugio aprendemos unos de otros y compatimos historias de la bomba y la plena a través del toque, el canto, baile y la composición.
     primaryCta:
       label: Agenda Cultural
       url: /eventos
@@ -24,8 +24,8 @@ sections:
     variant: dark
     align: center
   - type: areas
-    title: Un refugio con muchas puertas
-    text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
+    title: ¿Quiénes Somos?
+    text: Práctica Colectiva El Refugio somos un grupo formado para la práctica de ritmos afropuertorriqueños, y aprendizaje de forma recíproca, en búsqueda de información histórica que ha alineado el conocimiento y nuestro folklore.
     align: center
     items:
       - title: Talleres
