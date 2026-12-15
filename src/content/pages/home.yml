@@ -64,6 +64,47 @@ sections:
         imageAlt: Miembros de Práctica Colectiva El Refugio
         linkLabel: Escríbenos
         linkUrl: /contacto
+  - type: areas
+    title: Un refugio con muchas puertas
+    text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
+    align: center
+    items:
+      - title: Talleres
+        text: Bomba, plena, canto y baile. Aprende desde los primeros toques hasta la investigación y la composición.
+        image: /img/area-talleres.jpg
+        imageAlt: Tambores de bomba de distintos colores
+        linkLabel: Ver talleres
+        linkUrl: /talleres
+      - title: Eventos
+        text: Toques comunitarios, festivales y micrófonos abiertos en Vega Alta y alrededor de la isla.
+        image: /img/area-eventos.jpg
+        imageAlt: Tambores de bomba preparados para un encuentro
+        linkLabel: Ver la agenda
+        linkUrl: /eventos
+      - title: El Colectivo
+        text: Músicos, bailadores y gestores culturales que sostienen el barril y mantienen viva la tradición.
+        image: /img/area-colectivo.jpg
+        imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+        linkLabel: Conoce al colectivo
+        linkUrl: /colectivo
+      - title: Saberes del Refugio
+        text: Historias, apuntes e investigaciones sobre nuestros ritmos, nuestra memoria y nuestra gente.
+        image: /img/area-saberes.jpg
+        imageAlt: Ilustración de un libro, montañas y un tambor
+        linkLabel: Leer el blog
+        linkUrl: /blog
+      - title: El Semillero
+        text: El Semillero reúne a todos los integrantes del Refugio, desde los fundadores hasta personas de 15 a 56 años. Juntos desarrollan bailes, presentaciones y otras actividades, con aprendizaje recíproco entre generaciones.
+        image: /img/area-colectivo.jpg
+        imageAlt: Miembros de Práctica Colectiva El Refugio
+        linkLabel: Conocer El Semillero
+        linkUrl: /semillero
+      - title: Únete a la Cultura
+        text: ¿Quieres tocar, cantar, bailar o colaborar? Escríbenos y te contamos cómo sumarte.
+        image: /img/area-une.jpg
+        imageAlt: Miembros de Práctica Colectiva El Refugio
+        linkLabel: Escríbenos
+        linkUrl: /contacto
   - type: contactForm
     title: El próximo toque se está cocinando...
     text: Estamos afinando los tambores y preparando el próximo encuentro. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.
