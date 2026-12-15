@@ -1,4 +1,4 @@
-title: El Colectivo
+title: Sobre Nosotros
 seo:
   title: El Colectivo | Práctica Colectiva El Refugio
   description: 'Somos un grupo dedicado a la práctica de los ritmos afropuertorriqueños: bomba, plena, canto y baile. Conoce nuestro manifiesto y nuestro equipo.'
@@ -15,8 +15,10 @@ sections:
     primaryCta: null
     secondaryCta: null
     variant: dark
+    align: center
   - type: richText
     title: Aprendizaje Recíproco
+    align: left
     body: |-
       En Práctica Colectiva El Refugio, buscamos la información histórica que ha alineado el conocimiento y nuestro folclore. Aquí, las manos que construyen el tambor y las manos que lo tocan se encuentran.
 
@@ -24,9 +26,11 @@ sections:
   - type: teamGrid
     title: Las Caras del Refugio
     text: Músicos, bailadores y gestores culturales que sostienen el barril.
+    align: center
   - type: gallery
     title: Nuestra Comunidad en Acción
     text: Momentos que capturan la energía de nuestros encuentros alrededor del barril.
+    align: center
     images:
       - src: /uploads/Tronco.jpg
         alt: Tambores
@@ -35,5 +39,6 @@ sections:
     title: ¿Quieres sumarte?
     text: Escríbenos y te contamos cómo participar en los próximos encuentros, talleres y toques.
     variant: light
+    align: center
     ctaLabel: Escríbenos
     ctaUrl: /contacto
