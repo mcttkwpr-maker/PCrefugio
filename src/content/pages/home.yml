@@ -14,10 +14,10 @@ hero:
 sections:
   - type: hero
     title: Nos reunimos alrededor del tambor.
-    text: Grupo formado para práctica de ritmos afropuertorriqueños, y aprendizaje de forma recíproca, en búsqueda de información histórica que ha alineado el conocimiento y nuestro folklore.
+    text: Somos un grupo formado para la práctica de ritmos afropuertorriqueños, y aprendizaje de forma recíproca, en búsqueda de información histórica que ha alineado el conocimiento y nuestro folklore.
     primaryCta:
-      label: Próximo Toque
-      url: /contacto
+      label: Agenda Cultural
+      url: /eventos
     secondaryCta:
       label: Conoce los Talleres
       url: /talleres
