@@ -5,7 +5,7 @@ seo:
   image: ''
   noindex: false
 hero:
-  image: /img/hero-bg.png
+  image: /uploads/Bomba dancers in a sunlit plaza.png
   imageAlt: Cinco tambores de bomba de distintos colores
   imagePosition: center
   eyebrow: ''
@@ -22,7 +22,7 @@ sections:
       label: Conoce los Talleres
       url: /talleres
     variant: dark
-    align: center
+    align: left
   - type: areas
     title: Un refugio con muchas puertas
     text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
