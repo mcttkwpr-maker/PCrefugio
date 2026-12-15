@@ -26,7 +26,7 @@ sections:
   - type: areas
     title: ¿Quiénes Somos?
     text: Práctica Colectiva El Refugio somos un grupo formado para la práctica de ritmos afropuertorriqueños, y aprendizaje de forma recíproca, en búsqueda de información histórica que ha alineado el conocimiento y nuestro folklore.
-    align: center
+    align: left
     items:
       - title: Talleres
         text: Bomba, plena, canto y baile. Aprende desde los primeros toques hasta la investigación y la composición.
@@ -34,36 +34,18 @@ sections:
         imageAlt: Tambores de bomba de distintos colores
         linkLabel: Ver talleres
         linkUrl: /talleres
-      - title: Eventos
-        text: Toques comunitarios, festivales y micrófonos abiertos en Vega Alta y alrededor de la isla.
-        image: /img/area-eventos.jpg
-        imageAlt: Tambores de bomba preparados para un encuentro
-        linkLabel: Ver la agenda
-        linkUrl: /eventos
-      - title: El Colectivo
-        text: Músicos, bailadores y gestores culturales que sostienen el barril y mantienen viva la tradición.
-        image: /img/area-colectivo.jpg
-        imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
-        linkLabel: Conoce al colectivo
-        linkUrl: /colectivo
       - title: Saberes del Refugio
         text: Historias, apuntes e investigaciones sobre nuestros ritmos, nuestra memoria y nuestra gente.
         image: /img/area-saberes.jpg
         imageAlt: Ilustración de un libro, montañas y un tambor
         linkLabel: Leer el blog
         linkUrl: /blog
-      - title: El Semillero
-        text: El Semillero reúne a todos los integrantes del Refugio, desde los fundadores hasta personas de 15 a 56 años. Juntos desarrollan bailes, presentaciones y otras actividades, con aprendizaje recíproco entre generaciones.
+      - title: Agenda Cultural
+        text: Conoce las fechas y lugares donde estaremos presentando nuestra música y canciones originales
         image: /img/area-colectivo.jpg
         imageAlt: Miembros de Práctica Colectiva El Refugio
         linkLabel: Conocer El Semillero
-        linkUrl: /semillero
-      - title: Únete a la Cultura
-        text: ¿Quieres tocar, cantar, bailar o colaborar? Escríbenos y te contamos cómo sumarte.
-        image: /img/area-une.jpg
-        imageAlt: Miembros de Práctica Colectiva El Refugio
-        linkLabel: Escríbenos
-        linkUrl: /contacto
+        linkUrl: /eventos
   - type: areas
     title: Un refugio con muchas puertas
     text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
