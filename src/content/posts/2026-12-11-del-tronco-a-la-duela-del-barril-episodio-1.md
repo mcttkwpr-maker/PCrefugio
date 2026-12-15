@@ -8,7 +8,7 @@ description: |-
 publishDate: 2026-12-11 08:00
 updatedDate: ''
 author: Práctica Colectiva El Refugio
-category: Comunidad
+category: Historia
 tags:
   - Saberes del Refugio
   - Tambor
@@ -17,6 +17,7 @@ cover: /uploads/Tronco.jpg
 coverAlt: Del Tronco a la Duela
 featured: true
 draft: false
+textAlign: left
 ---
 
 El alcance a los barriles, como materia prima para la elaboracion de tambores, puede relacionarse a las primeras industrias de rones en la isla a partir de 1860. Antes de esa fecha, los tambores podían ser elaborados de troncos ahuecados de maderas del país.
