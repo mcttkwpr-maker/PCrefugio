@@ -35,6 +35,14 @@ const optionalCapacity = z.preprocess(
   (value) => (value === '' || value === null || value === undefined ? undefined : value),
   z.coerce.number().int().positive().optional(),
 );
+const optionalMenuOrder = z.preprocess(
+  (value) => (value === '' || value === null || value === undefined ? undefined : value),
+  z.coerce.number().int().min(0).optional(),
+);
+const optionalText = z.preprocess(
+  (value) => (value === null || value === undefined ? undefined : value),
+  z.string().optional(),
+);
 
 const seo = z.object({
   title: z.string().optional(),
@@ -177,6 +185,12 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.yml', base: './src/content/pages' }),
   schema: z.object({
     title: z.string(),
+    showInNav: z.preprocess(
+      (value) => (value === null || value === undefined ? undefined : value),
+      z.boolean().default(false),
+    ),
+    navLabel: optionalText,
+    navOrder: optionalMenuOrder,
     seo: seo.default({ noindex: false }),
     hero: pageHero.nullish(),
     sections: z.array(section).default([]),
@@ -313,7 +327,6 @@ const settings = defineCollection({
         whatsapp: z.string().optional(),
       })
       .default({}),
-    nav: z.array(link).default([]),
     footerText: z.string().optional(),
     ctaLabel: z.string().optional(),
     ctaUrl: z.string().optional(),

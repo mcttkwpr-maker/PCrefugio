@@ -1,4 +1,7 @@
 title: Talleres
+showInNav: true
+navLabel: Talleres
+navOrder: 50
 seo:
   title: "Talleres"
   description: "Talleres formativos de bomba, plena, canto y baile con Práctica Colectiva El Refugio."

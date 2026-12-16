@@ -1,4 +1,7 @@
 title: Blog
+showInNav: true
+navLabel: Saberes del Refugio
+navOrder: 60
 seo:
   title: "Blog"
   description: "Historias, noticias y apuntes sobre la bomba, la plena y la comunidad de Práctica Colectiva El Refugio."

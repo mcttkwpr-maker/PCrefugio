@@ -3,21 +3,23 @@ import type { Settings } from '../lib/site';
 
 interface Props {
   settings?: Settings;
+  nav?: { label: string; url: string }[];
 }
 
-const { settings } = Astro.props;
+const { settings, nav: navProp } = Astro.props;
 const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
 const branding = settings?.branding;
 const logo = branding?.logo ?? '/img/isotipo-el-refugio.png';
 const logoAlt = branding?.logoAlt ?? '';
 const brandName = branding?.brandName ?? 'El Refugio';
 const brandKicker = branding?.brandKicker ?? 'Práctica Colectiva';
-const nav = settings?.nav ?? [
+const nav = navProp ?? [
   { label: 'Inicio', url: '/' },
-  { label: 'El Colectivo', url: '/colectivo' },
-  { label: 'Eventos', url: '/eventos' },
+  { label: 'Nosotros', url: '/colectivo' },
+  { label: 'El Semillero', url: '/semillero' },
+  { label: 'Agenda cultural', url: '/eventos' },
   { label: 'Talleres', url: '/talleres' },
-  { label: 'Blog', url: '/blog' },
+  { label: 'Saberes del Refugio', url: '/blog' },
   { label: 'Contacto', url: '/contacto' },
 ];
 const ctaLabel = settings?.ctaLabel ?? 'Únete al Refugio';

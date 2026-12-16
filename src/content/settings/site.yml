@@ -31,21 +31,6 @@ social:
   tiktok: https://www.tiktok.com/@pcelrefugio
   youtube: https://www.youtube.com/@ElRefugioPracticaColectiva
   whatsapp: ''
-nav:
-  - label: Inicio
-    url: /
-  - label: El Colectivo
-    url: /colectivo
-  - label: El Semillero
-    url: /semillero
-  - label: Eventos
-    url: /eventos
-  - label: Talleres
-    url: /talleres
-  - label: Blog
-    url: /blog
-  - label: Contacto
-    url: /contacto
 footerText: Práctica Colectiva El Refugio. Todos los derechos reservados.
 ctaLabel: Únete al Refugio
 ctaUrl: /contacto

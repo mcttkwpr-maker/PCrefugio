@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { absoluteUrl, normalizePath } from '../lib/site';
@@ -18,6 +18,13 @@ const { title, description, image, imageAlt, canonical, noindex = false } = Astr
 
 const settingsEntry = await getEntry('settings', 'site');
 const settings = settingsEntry?.data;
+const navPages = (await getCollection('pages'))
+  .filter((page) => page.data.showInNav)
+  .sort((a, b) => (a.data.navOrder ?? 100) - (b.data.navOrder ?? 100));
+const nav = navPages.map((page) => ({
+  label: page.data.navLabel?.trim() || page.data.title,
+  url: page.id === 'home' ? '/' : `/${page.id}`,
+}));
 const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
 const branding = settings?.branding;
 const colors = branding?.colors ?? {};
@@ -126,7 +133,7 @@ const organization = {
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <Header settings={settings} />
+  <Header settings={settings} nav={nav} />
     <main id="contenido">
       <slot />
     </main>

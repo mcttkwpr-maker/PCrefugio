@@ -1,6 +1,9 @@
 title: Sobre Nosotros
+showInNav: true
+navLabel: Nosotros
+navOrder: 20
 seo:
-  title: El Colectivo | Práctica Colectiva El Refugio
+  title: Sobre Nosotros | Práctica Colectiva El Refugio
   description: 'Somos un grupo dedicado a la práctica de los ritmos afropuertorriqueños: bomba, plena, canto y baile. Conoce nuestro manifiesto y nuestro equipo.'
   image: ''
   noindex: false

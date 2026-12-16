@@ -20,7 +20,7 @@ collections:
   - name: pages
     label: Páginas
     label_singular: Página
-    description: Páginas armadas por secciones. Puedes agregar, quitar y reordenar bloques.
+    description: Páginas armadas por secciones. Para agregar una página al menú, activa "Mostrar en el menú principal" y define su "Texto en el menú".
     folder: src/content/pages
     create: true
     delete: false
@@ -30,6 +30,9 @@ collections:
     summary: "{{title}}"
     fields:
       - { name: title, label: Título de la página, widget: string, required: true }
+      - { name: showInNav, label: Mostrar en el menú principal, widget: boolean, default: false }
+      - { name: navLabel, label: Texto en el menú, widget: string, required: false, hint: "Si lo dejas vacío se usa el título de la página. Ejemplo: Nosotros." }
+      - { name: navOrder, label: Orden en el menú, widget: number, required: false, default: 100, min: 0, hint: "Menor número aparece primero. Ejemplo: 10, 20, 30." }
       - name: seo
         label: SEO y redes
         widget: object
@@ -392,7 +395,7 @@ collections:
   - name: settings
     label: Configuración
     label_singular: Ajuste
-    description: Datos generales, contacto, redes y menú del sitio.
+    description: Datos generales, contacto, redes y botones. El menú principal se edita desde cada página.
     files:
       - name: site
         label: Datos del sitio
@@ -453,13 +456,6 @@ collections:
               - { name: tiktok, label: TikTok, widget: string, required: false }
               - { name: youtube, label: YouTube, widget: string, required: false }
               - { name: whatsapp, label: WhatsApp, widget: string, required: false }
-          - name: nav
-            label: Menú principal
-            widget: list
-            label_singular: Enlace
-            fields:
-              - { name: label, label: Texto, widget: string }
-              - { name: url, label: Enlace, widget: string }
           - { name: footerText, label: Texto del pie, widget: string, required: false }
           - { name: ctaLabel, label: Texto del botón de cabecera, widget: string, required: false }
           - { name: ctaUrl, label: Enlace del botón de cabecera, widget: string, required: false }

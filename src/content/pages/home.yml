@@ -1,4 +1,7 @@
 title: Inicio
+showInNav: true
+navLabel: Inicio
+navOrder: 10
 seo:
   title: Práctica Colectiva El Refugio
   description: Bomba, plena y comunidad en Vega Alta, Puerto Rico. Talleres, encuentros y actividades culturales alrededor del tambor.
