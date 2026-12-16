@@ -14,36 +14,66 @@ const interests = block.interestOptions.length > 0 ? block.interestOptions : ['I
 const image = block.image ?? '/img/form-img.jpg';
 const imageAlt = block.imageAlt ?? 'Miembros de Práctica Colectiva El Refugio frente a un mural';
 const imageCaption = block.imageCaption ?? 'Un refugio para aprender, compartir y sostener la tradición.';
+const isContact = block.layout === 'contact';
+const heading = block.heading ?? block.title;
+const eyebrow = block.eyebrow ?? 'Contacto / Vega Alta, Puerto Rico';
 ---
 
-<section class="section-form" id="formulario">
-  <div class="form-shell">
-    <div class="form-image">
-      <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
-      <div class="form-image-caption">
-        <div>
-          <p class="eyebrow">{settings?.branding?.brandKicker ?? 'Bomba · Plena · Comunidad'}</p>
-          <p class="form-image-quote">{imageCaption}</p>
-        </div>
-        <div class="form-image-contact">
-          {settings?.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
-          {settings?.phonePrimary && (
-            <a href={`tel:${settings.phonePrimary.number.replace(/[^+\d]/g, '')}`}>
-              {settings.phonePrimary.name}: {settings.phonePrimary.number}
-            </a>
+<section class:list={['section-form', { 'section-contact': isContact }]} id="formulario">
+  <div class:list={['form-shell', { 'form-shell--contact': isContact }]}>
+    {
+      isContact ? (
+        <div class="contact-split">
+          <p class="eyebrow">{eyebrow}</p>
+          <h1>{heading}</h1>
+          {block.text && <p class="contact-split__text">{block.text}</p>}
+          {settings?.email && (
+            <a class="contact-split__email" href={`mailto:${settings.email}`}>{settings.email}</a>
           )}
-          {settings?.phoneSecondary && (
-            <a href={`tel:${settings.phoneSecondary.number.replace(/[^+\d]/g, '')}`}>
-              {settings.phoneSecondary.name}: {settings.phoneSecondary.number}
-            </a>
-          )}
+          <div class="contact-split__phones">
+            {settings?.phonePrimary && (
+              <p>
+                <span>{settings.phonePrimary.name}</span>
+                <a href={`tel:${settings.phonePrimary.number.replace(/[^+\d]/g, '')}`}>{settings.phonePrimary.number}</a>
+              </p>
+            )}
+            {settings?.phoneSecondary && (
+              <p>
+                <span>{settings.phoneSecondary.name}</span>
+                <a href={`tel:${settings.phoneSecondary.number.replace(/[^+\d]/g, '')}`}>{settings.phoneSecondary.number}</a>
+              </p>
+            )}
+          </div>
         </div>
-        <p class="form-image-place">Vega Alta, Puerto Rico</p>
-      </div>
-    </div>
-    <div class="form-content">
+      ) : (
+        <div class="form-image">
+          <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+          <div class="form-image-caption">
+            <div>
+              <p class="eyebrow">{settings?.branding?.brandKicker ?? 'Bomba · Plena · Comunidad'}</p>
+              <p class="form-image-quote">{imageCaption}</p>
+            </div>
+            <div class="form-image-contact">
+              {settings?.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
+              {settings?.phonePrimary && (
+                <a href={`tel:${settings.phonePrimary.number.replace(/[^+\d]/g, '')}`}>
+                  {settings.phonePrimary.name}: {settings.phonePrimary.number}
+                </a>
+              )}
+              {settings?.phoneSecondary && (
+                <a href={`tel:${settings.phoneSecondary.number.replace(/[^+\d]/g, '')}`}>
+                  {settings.phoneSecondary.name}: {settings.phoneSecondary.number}
+                </a>
+              )}
+            </div>
+            <p class="form-image-place">Vega Alta, Puerto Rico</p>
+          </div>
+        </div>
+      )
+    }
+    <div class:list={['form-content', { 'form-content--contact': isContact }]}>
       <h2>{block.title}</h2>
-      {block.text && <p class="form-intro">{block.text}</p>}
+      {!isContact && block.text && <p class="form-intro">{block.text}</p>}
 
       <form
         action="/api/contacto"
@@ -54,7 +84,7 @@ const imageCaption = block.imageCaption ?? 'Un refugio para aprender, compartir 
       >
         <div class="form-row">
           <div class="form-group">
-            <label for="contacto-nombre">Tu nombre</label>
+            <label for="contacto-nombre">{isContact ? 'Nombre' : 'Tu nombre'}</label>
             <input
               id="contacto-nombre"
               name="nombre"
@@ -67,7 +97,7 @@ const imageCaption = block.imageCaption ?? 'Un refugio para aprender, compartir 
           </div>
 
           <div class="form-group">
-            <label for="contacto-email">Tu correo electrónico</label>
+            <label for="contacto-email">{isContact ? 'Correo electrónico' : 'Tu correo electrónico'}</label>
             <input
               id="contacto-email"
               name="email"
@@ -80,26 +110,37 @@ const imageCaption = block.imageCaption ?? 'Un refugio para aprender, compartir 
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="contacto-telefono">Teléfono <span class="optional">(opcional)</span></label>
-            <input
-              id="contacto-telefono"
-              name="telefono"
-              type="tel"
-              autocomplete="tel"
-              placeholder="787-000-0000"
-              maxlength="40"
-            />
-          </div>
+        {
+          isContact ? (
+            <div class="form-group">
+              <label for="contacto-interes">¿Qué te interesa?</label>
+              <select id="contacto-interes" name="interes">
+                {interests.map((interest) => <option value={interest}>{interest}</option>)}
+              </select>
+            </div>
+          ) : (
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contacto-telefono">Teléfono <span class="optional">(opcional)</span></label>
+                <input
+                  id="contacto-telefono"
+                  name="telefono"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="787-000-0000"
+                  maxlength="40"
+                />
+              </div>
 
-          <div class="form-group">
-            <label for="contacto-interes">¿Qué te interesa más?</label>
-            <select id="contacto-interes" name="interes">
-              {interests.map((interest) => <option value={interest}>{interest}</option>)}
-            </select>
-          </div>
-        </div>
+              <div class="form-group">
+                <label for="contacto-interes">¿Qué te interesa más?</label>
+                <select id="contacto-interes" name="interes">
+                  {interests.map((interest) => <option value={interest}>{interest}</option>)}
+                </select>
+              </div>
+            </div>
+          )
+        }
 
         <div class="form-group">
           <label for="contacto-mensaje">Mensaje</label>
@@ -115,7 +156,7 @@ const imageCaption = block.imageCaption ?? 'Un refugio para aprender, compartir 
         <div class="form-group form-group--check">
           <input id="contacto-privacidad" name="privacidad" type="checkbox" required />
           <label for="contacto-privacidad">
-            Autorizo que me contacten con información sobre actividades del colectivo.
+            {isContact ? 'Autorizo que me contacten sobre mi consulta.' : 'Autorizo que me contacten con información sobre actividades del colectivo.'}
           </label>
         </div>
 
@@ -131,7 +172,7 @@ const imageCaption = block.imageCaption ?? 'Un refugio para aprender, compartir 
         <Turnstile />
 
         <button type="submit" class="btn-primary btn-form">{block.buttonLabel}</button>
-        {block.privacyNote && <p class="micro-copy" id="contacto-privacidad-nota">{block.privacyNote}</p>}
+        {!isContact && block.privacyNote && <p class="micro-copy" id="contacto-privacidad-nota">{block.privacyNote}</p>}
         <p class="form-status" data-form-status role="status" hidden></p>
       </form>
     </div>

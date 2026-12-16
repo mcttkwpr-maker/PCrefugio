@@ -48,7 +48,7 @@ collections:
         widget: object
         collapsed: false
         required: false
-        hint: "Imagen de fondo del encabezado. El título y el texto de Eventos, Talleres y Blog se editan en Encabezados de portada; en Inicio, El Colectivo y Contacto, en la sección Portada."
+        hint: "Imagen de fondo del encabezado. El título y el texto de Eventos y Blog se editan en Encabezados de portada; en Inicio, El Colectivo y Contacto, en la sección Portada."
         fields:
           - { name: image, label: Imagen de portada, widget: image, required: false, hint: "Foto horizontal de al menos 1600 px de ancho. Se muestra detrás del título." }
           - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false, hint: "Para lectores de pantalla y buscadores." }
@@ -197,11 +197,58 @@ collections:
               - { name: title, label: Título, widget: string, required: true }
               - { name: text, label: Introducción, widget: text, required: false }
               - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título, la introducción y los datos del equipo." }
+          - name: splitFeature
+            label: Dos columnas con imagen
+            fields:
+              - { name: eyebrow, label: Texto superior, widget: string, required: false }
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: body, label: Texto, widget: markdown, required: false }
+              - { name: image, label: Imagen, widget: image, required: false }
+              - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
+              - name: imagePosition
+                label: Posición de la imagen
+                widget: select
+                options: [{ label: Derecha, value: right }, { label: Izquierda, value: left }]
+                default: right
+              - name: variant
+                label: Fondo
+                widget: select
+                options: [{ label: Claro, value: light }, { label: Oscuro, value: dark }]
+                default: light
+              - { name: listTitle, label: Título de la lista, widget: string, required: false, hint: "Ejemplo: Lo que nos une." }
+              - name: items
+                label: Puntos de la lista
+                widget: list
+                label_singular: Punto
+                required: false
+                field: { name: text, label: Texto, widget: string }
+              - name: primaryCta
+                label: Botón principal
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Texto del botón, widget: string }
+                  - { name: url, label: Enlace, widget: string }
+              - name: secondaryCta
+                label: Botón secundario
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Texto del botón, widget: string }
+                  - { name: url, label: Enlace, widget: string }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el texto de esta sección." }
           - name: contactForm
             label: Formulario de contacto
             fields:
               - { name: title, label: Título, widget: string, required: true }
               - { name: text, label: Texto, widget: text, required: false }
+              - name: layout
+                label: Diseño
+                widget: select
+                options: [{ label: Foto y formulario, value: photo }, { label: Datos de contacto y formulario, value: contact }]
+                default: photo
+              - { name: eyebrow, label: Texto superior (diseño de contacto), widget: string, required: false, hint: "Ejemplo: Contacto / Vega Alta, Puerto Rico." }
+              - { name: heading, label: Título izquierdo (diseño de contacto), widget: string, required: false, hint: "Ejemplo: Únete al Refugio." }
               - { name: buttonLabel, label: Texto del botón, widget: string, default: Enviar }
               - { name: privacyNote, label: Nota de privacidad, widget: text, required: false }
               - { name: image, label: Foto del formulario, widget: image, required: false, hint: "Se muestra a la izquierda del formulario en escritorio. Si la dejas vacía se usa la foto actual." }
@@ -217,21 +264,13 @@ collections:
   - name: listings
     label: Encabezados de portada
     label_singular: Encabezado
-    description: Título, texto superior e introducción de Eventos, Talleres y Blog.
+    description: Título, texto superior e introducción de Eventos y Blog.
     files:
       - name: eventos
         label: Eventos
         file: src/content/listings/eventos.yml
         fields:
           - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Agenda." }
-          - { name: title, label: Título, widget: string, required: true }
-          - { name: text, label: Introducción, widget: text, required: false }
-          - { name: align, label: Alineación del encabezado, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el título y la introducción de la portada." }
-      - name: talleres
-        label: Talleres
-        file: src/content/listings/talleres.yml
-        fields:
-          - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Formación." }
           - { name: title, label: Título, widget: string, required: true }
           - { name: text, label: Introducción, widget: text, required: false }
           - { name: align, label: Alineación del encabezado, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el título y la introducción de la portada." }
@@ -364,6 +403,8 @@ collections:
       - { name: registrationUrl, label: Enlace de inscripción, widget: string, required: false }
       - { name: image, label: Imagen, widget: image, required: false }
       - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
+      - { name: noteTitle, label: Título de la nota bajo la imagen, widget: string, required: false, hint: "Si lo dejas vacío se usa: ¿Es tu primera vez?" }
+      - { name: noteText, label: Texto de la nota bajo la imagen, widget: text, required: false }
       - name: status
         label: Estado
         widget: select

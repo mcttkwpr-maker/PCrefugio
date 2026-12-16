@@ -1,12 +1,12 @@
-title: Eventos
+title: Agenda cultural
 showInNav: true
 navLabel: Agenda cultural
 navOrder: 40
 seo:
-  title: "Eventos"
+  title: "Agenda cultural"
   description: "Próximos encuentros, toques y actividades culturales de Práctica Colectiva El Refugio en Vega Alta, Puerto Rico."
 hero:
-  image: /img/hero-bg.png
+  image: ''
   imageAlt: "Tambores de bomba preparados para un encuentro"
   imagePosition: center
 sections: []

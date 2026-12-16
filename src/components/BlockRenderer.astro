@@ -9,6 +9,7 @@ import Cta from './blocks/Cta.astro';
 import UpcomingEvents from './blocks/UpcomingEvents.astro';
 import RecentPosts from './blocks/RecentPosts.astro';
 import TeamGrid from './blocks/TeamGrid.astro';
+import SplitFeature from './blocks/SplitFeature.astro';
 import ContactForm from './blocks/ContactForm.astro';
 import Areas from './blocks/Areas.astro';
 import type { CollectionEntry } from 'astro:content';
@@ -25,7 +26,7 @@ const { sections, heroImage, heroImagePosition } = Astro.props;
 ---
 
 {
-  sections.map((section) => (
+  sections.map((section, index) => (
     <>
       {section.type === 'hero' && (
         <Hero
@@ -43,6 +44,7 @@ const { sections, heroImage, heroImagePosition } = Astro.props;
       {section.type === 'upcomingEvents' && <UpcomingEvents block={section} />}
       {section.type === 'recentPosts' && <RecentPosts block={section} />}
       {section.type === 'teamGrid' && <TeamGrid block={section} />}
+      {section.type === 'splitFeature' && <SplitFeature block={section} headingLevel={index === 0 ? 'h1' : 'h2'} />}
       {section.type === 'contactForm' && <ContactForm block={section} />}
       {section.type === 'areas' && <Areas block={section} />}
     </>

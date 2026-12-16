@@ -12,12 +12,26 @@ hero:
   imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
   imagePosition: center
 sections:
-  - type: hero
+  - type: splitFeature
+    eyebrow: La gente del Refugio
     title: El Semillero
-    text: 'Todos los integrantes del Refugio: fundadores, jóvenes y adultos de 15 a 56 años.'
-    primaryCta: null
-    secondaryCta: null
+    body: |
+      En El Semillero nos reunimos quienes fundamos El Refugio y quienes llegan por primera vez. Cada generación aporta su manera de tocar, cantar y bailar.
+
+      ## ¿Dónde nos vemos?
+
+      En las prácticas, en las plazas y en las actividades que organizamos junto a la comunidad.
+    image: /img/area-colectivo.jpg
+    imageAlt: Miembros de Práctica Colectiva El Refugio
+    imagePosition: left
     variant: dark
+    primaryCta:
+      label: Ver próxima presentación
+      url: /eventos
+    secondaryCta:
+      label: Participar
+      url: /contacto
+    align: left
   - type: richText
     title: Una generación que se siembra
     body: |-

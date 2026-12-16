@@ -12,15 +12,12 @@ hero:
   imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
   imagePosition: center
 sections:
-  - type: hero
-    title: Hablemos del próximo toque.
-    text: Déjanos tus datos, cuéntanos qué te interesa o escríbenos directamente. Te responderemos con la información del próximo encuentro.
-    primaryCta: null
-    secondaryCta: null
-    variant: dark
   - type: contactForm
+    layout: contact
+    eyebrow: Contacto / Vega Alta, Puerto Rico
+    heading: Únete al Refugio
     title: Escríbenos
-    text: Completa el formulario y te contactaremos.
+    text: "¿Quieres aprender a tocar, cantar o bailar? ¿Te gustaría invitar a El Semillero a una actividad? Cuéntanos qué tienes en mente."
     image: /img/form-img.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
     buttonLabel: Enviar mensaje

@@ -2,7 +2,8 @@
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import EventCard from '../../components/cards/EventCard.astro';
+import EventFeature from '../../components/cards/EventFeature.astro';
+import EventRow from '../../components/cards/EventRow.astro';
 import { isUpcoming } from '../../lib/site';
 
 const page = await getEntry('pages', 'eventos');
@@ -36,13 +37,12 @@ const past = events
     align={header?.data.align}
   />
 
-  <section class="section-eventos">
+  <section class="section-agenda">
     <div class="container">
-      <h2 class="section-title">Eventos próximos</h2>
       {
         upcoming.length > 0 ? (
-          <div class="eventos-grid">
-            {upcoming.map((event) => <EventCard event={event} />)}
+          <div class="agenda-features">
+            {upcoming.map((event) => <EventFeature event={event} />)}
           </div>
         ) : (
           <div class="empty-state">
@@ -56,11 +56,11 @@ const past = events
 
   {
     past.length > 0 && (
-      <section class="section-eventos section-eventos--past">
+      <section class="section-agenda-past">
         <div class="container">
-          <h2 class="section-title">Ediciones anteriores</h2>
-          <div class="eventos-grid">
-            {past.map((event) => <EventCard event={event} past />)}
+          <h2 class="agenda-past-title">Encuentros anteriores</h2>
+          <div class="agenda-rows">
+            {past.map((event) => <EventRow event={event} />)}
           </div>
         </div>
       </section>

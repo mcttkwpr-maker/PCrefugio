@@ -9,96 +9,52 @@ const { settings } = Astro.props;
 const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
 const social = settings?.social ?? {};
 const year = new Date().getFullYear();
-
-type SocialKey = 'facebook' | 'instagram' | 'tiktok' | 'youtube' | 'whatsapp';
+const ctaUrl = settings?.ctaUrl ?? '/contacto';
 
 const socialLinks = [
-  social.facebook ? { key: 'facebook' as const, label: 'Facebook', url: social.facebook } : null,
-  social.instagram ? { key: 'instagram' as const, label: 'Instagram', url: social.instagram } : null,
-  social.tiktok ? { key: 'tiktok' as const, label: 'TikTok', url: social.tiktok } : null,
-  social.youtube ? { key: 'youtube' as const, label: 'YouTube', url: social.youtube } : null,
-  social.whatsapp ? { key: 'whatsapp' as const, label: 'WhatsApp', url: social.whatsapp } : null,
-].filter((link): link is { key: SocialKey; label: string; url: string } => Boolean(link));
-
-const links = [
-  { label: 'El Semillero', url: '/semillero' },
-  { label: 'Contacto', url: '/contacto' },
-  { label: 'Privacidad', url: '/privacidad' },
-  { label: 'Términos', url: '/terminos' },
-];
+  social.facebook ? { label: 'Facebook', url: social.facebook } : null,
+  social.instagram ? { label: 'Instagram', url: social.instagram } : null,
+  social.youtube ? { label: 'YouTube', url: social.youtube } : null,
+  social.tiktok ? { label: 'TikTok', url: social.tiktok } : null,
+  social.whatsapp ? { label: 'WhatsApp', url: social.whatsapp } : null,
+].filter((link): link is { label: string; url: string } => Boolean(link));
 ---
 
 <footer class="site-footer">
   <div class="container footer-content">
-    <div class="footer-brand">
-      <span class="footer-title">{siteName}</span>
-      <span class="footer-subtitle">Bomba · Plena · Comunidad</span>
+    <div class="footer-top">
+      <div>
+        <p class="footer-eyebrow">Vega Alta / Puerto Rico</p>
+        <h2 class="footer-heading">¿Te unes al próximo encuentro?</h2>
+      </div>
+      <a class="btn-primary footer-cta" href={ctaUrl}>Escríbenos</a>
     </div>
 
-    <div class="footer-right">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="footer-title">{siteName}</span>
+        {settings?.email && <a class="footer-email" href={`mailto:${settings.email}`}>{settings.email}</a>}
+      </div>
+
       {
         socialLinks.length > 0 && (
           <nav class="footer-social" aria-label="Redes sociales">
             {socialLinks.map((link) => (
-              <a
-                class={`social-link social-link--${link.key}`}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.label}
-                title={link.label}
-              >
-                {link.key === 'facebook' && (
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path
-                      fill="currentColor"
-                      d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"
-                    />
-                  </svg>
-                )}
-                {link.key === 'instagram' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
-                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                )}
-                {link.key === 'tiktok' && (
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path
-                      fill="currentColor"
-                      d="M16.6 2c.1 1.8.7 3.2 1.8 4.2 1 1 2.4 1.6 4 1.8v3.9c-1.4 0-2.7-.3-3.9-.8-.5-.2-1-.5-1.5-.8v7.2c0 3.6-2.3 5.8-5.2 5.8-2.7 0-4.9-1.9-4.9-4.7 0-2.6 1.9-4.5 4.6-4.5.4 0 .8 0 1.2.1v4c-.4-.2-.8-.3-1.2-.3-1 0-1.7.7-1.7 1.7 0 .9.7 1.6 1.6 1.6 1 0 1.7-.7 1.7-2V2h3.5Z"
-                    />
-                  </svg>
-                )}
-                {link.key === 'youtube' && (
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" />
-                    <path d="M10 9l6 3-6 3V9Z" fill="#0F2A24" />
-                  </svg>
-                )}
-                {link.key === 'whatsapp' && (
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path
-                      fill="currentColor"
-                      d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.7 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.2-3.5-8.4Zm-8.4 18.1c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.7 9.8Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.5-1.7-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4-.3.4-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"
-                    />
-                  </svg>
-                )}
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label}
               </a>
             ))}
           </nav>
         )
       }
-
-      <div class="footer-links">
-        {links.map((link) => <a href={link.url}>{link.label}</a>)}
-        {settings?.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
-      </div>
     </div>
 
-    <p class="footer-copy">
-      © {year} {siteName}. Todos los derechos reservados.
-    </p>
+    <div class="footer-bottom">
+      <p class="footer-copy">© {year} {siteName}</p>
+      <div class="footer-links">
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos</a>
+      </div>
+    </div>
   </div>
 </footer>

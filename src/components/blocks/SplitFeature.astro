@@ -1,0 +1,73 @@
+---
+import type { SplitFeatureBlock } from '../../lib/types';
+import { renderMarkdown } from '../../lib/site';
+
+interface Props {
+  block: SplitFeatureBlock;
+  headingLevel?: 'h1' | 'h2';
+}
+
+const { block, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+const imagePosition = block.imagePosition ?? 'right';
+---
+
+<section class:list={['section-split-feature', `split-feature--${block.variant}`, `split-feature--image-${imagePosition}`, `align-${block.align}`]}>
+  <div class="container split-feature">
+    <div class="split-feature__media">
+      {
+        block.image && (
+          <img
+            class="split-feature__image"
+            src={block.image}
+            alt={block.imageAlt ?? ''}
+            loading={headingLevel === 'h1' ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        )
+      }
+
+      {
+        (block.listTitle || block.items.length > 0) && (
+          <div class="split-feature__list-block">
+            {block.listTitle && <h2 class="split-feature__list-title">{block.listTitle}</h2>}
+            {block.items.length > 0 && (
+              <ol class="split-feature__list">
+                {block.items.map((item, index) => (
+                  <li>
+                    <span class="split-feature__list-number" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span>{item.text}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="split-feature__content">
+      {block.eyebrow && <p class="eyebrow split-feature__eyebrow">{block.eyebrow}</p>}
+      <Heading>{block.title}</Heading>
+      {block.body && <div class="split-feature__body" set:html={renderMarkdown(block.body)} />}
+      {
+        (block.primaryCta || block.secondaryCta) && (
+          <div class="split-feature__actions">
+            {block.primaryCta && (
+              <a class="btn-primary" href={block.primaryCta.url}>
+                {block.primaryCta.label}
+              </a>
+            )}
+            {block.secondaryCta && (
+              <a class="btn-secondary" href={block.secondaryCta.url}>
+                {block.secondaryCta.label}
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

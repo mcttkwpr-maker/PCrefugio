@@ -1,12 +1,12 @@
-title: Blog
+title: Saberes del Refugio
 showInNav: true
 navLabel: Saberes del Refugio
 navOrder: 60
 seo:
-  title: "Blog"
+  title: "Saberes del Refugio"
   description: "Historias, noticias y apuntes sobre la bomba, la plena y la comunidad de Práctica Colectiva El Refugio."
 hero:
-  image: /img/hero-bg.png
+  image: ''
   imageAlt: "Tambores de bomba de distintos colores"
   imagePosition: center
 sections: []

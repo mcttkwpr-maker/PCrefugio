@@ -12,13 +12,27 @@ hero:
   imageAlt: Tambores de bomba de distintos colores
   imagePosition: center
 sections:
-  - type: hero
-    title: Detrás de cada toque, hay una familia.
-    text: No somos solo un taller, somos un refugio. Un grupo formado para la práctica de los ritmos afropuertorriqueños, celoso de mantener viva su fórmula original.
-    primaryCta: null
+  - type: splitFeature
+    eyebrow: El Colectivo / Vega Alta
+    title: Aprendemos en comunidad
+    body: |
+      En cada práctica alguien comparte un toque, recuerda un canto o trae una pregunta sobre nuestra historia.
+
+      De esos intercambios nacen nuestros talleres, investigaciones y encuentros culturales.
+    image: /img/area-colectivo.jpg
+    imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+    imagePosition: right
+    variant: light
+    listTitle: Lo que nos une
+    items:
+      - text: Práctica de la bomba y la plena
+      - text: Investigación y memoria oral
+      - text: Encuentros entre generaciones
+    primaryCta:
+      label: Conoce El Semillero
+      url: /semillero
     secondaryCta: null
-    variant: dark
-    align: center
+    align: left
   - type: richText
     title: Aprendizaje Recíproco
     align: left

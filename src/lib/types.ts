@@ -12,6 +12,7 @@ export type CtaBlock = Extract<Section, { type: 'cta' }>;
 export type UpcomingEventsBlock = Extract<Section, { type: 'upcomingEvents' }>;
 export type RecentPostsBlock = Extract<Section, { type: 'recentPosts' }>;
 export type TeamGridBlock = Extract<Section, { type: 'teamGrid' }>;
+export type SplitFeatureBlock = Extract<Section, { type: 'splitFeature' }>;
 export type ContactFormBlock = Extract<Section, { type: 'contactForm' }>;
 export type AreasBlock = Extract<Section, { type: 'areas' }>;
 

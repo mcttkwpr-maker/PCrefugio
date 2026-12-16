@@ -1,11 +1,9 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import WorkshopCard from '../../components/cards/WorkshopCard.astro';
+import WorkshopFeature from '../../components/cards/WorkshopFeature.astro';
 
 const page = await getEntry('pages', 'talleres');
-const header = await getEntry('listings', 'talleres');
 const hero = page?.data.hero;
 
 const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).sort((a, b) => {
@@ -23,32 +21,22 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
   image={page?.data.seo.image ?? hero?.image}
   imageAlt={hero?.imageAlt}
 >
-  <PageHeader
-    eyebrow={header?.data.eyebrow ?? 'Formación'}
-    title={header?.data.title ?? 'Talleres del Refugio'}
-    text={header?.data.text ??
-      'Espacios de aprendizaje para todxs: desde los primeros toques hasta la investigación y la escritura de canciones.'}
-    image={hero?.image}
-    imageAlt={hero?.imageAlt}
-    imagePosition={hero?.imagePosition}
-    align={header?.data.align}
-  />
-
-  <section class="section-eventos">
-    <div class="container">
-      <h2 class="section-title">Talleres disponibles</h2>
-      {
-        workshops.length > 0 ? (
-          <div class="workshops-grid">
-            {workshops.map((workshop) => <WorkshopCard workshop={workshop} />)}
-          </div>
-        ) : (
+  {
+    workshops.length > 0 ? (
+      <div class="workshop-features-list">
+        {workshops.map((workshop, index) => (
+          <WorkshopFeature workshop={workshop} headingLevel={index === 0 ? 'h1' : 'h2'} />
+        ))}
+      </div>
+    ) : (
+      <section class="section-workshop-list">
+        <div class="container">
           <div class="empty-state">
             <p>Estamos preparando el calendario de talleres. Escríbenos para recibir información cuando abramos inscripciones.</p>
             <a class="btn-primary" href="/contacto">Quiero información</a>
           </div>
-        )
-      }
-    </div>
-  </section>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

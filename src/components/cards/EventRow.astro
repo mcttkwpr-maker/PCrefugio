@@ -1,0 +1,28 @@
+---
+import type { Event } from '../../lib/types';
+import { formatDay, formatMonth } from '../../lib/site';
+
+interface Props {
+  event: Event;
+}
+
+const { event } = Astro.props;
+const { data } = event;
+const href = `/eventos/${event.id}`;
+---
+
+<a class="agenda-row" href={href}>
+  <span class="agenda-row__date" aria-hidden="true">
+    <strong>{formatDay(data.start)}</strong>
+    <span>{formatMonth(data.start)}</span>
+  </span>
+  <span class="agenda-row__title">{data.title}</span>
+  <span class="agenda-row__place">
+    {data.venue}
+    {data.municipality
+      ? ` / ${data.municipality.replace(/,\s*Puerto Rico$/i, '')}`
+      : data.address
+        ? ` / ${data.address}`
+        : ''}
+  </span>
+</a>

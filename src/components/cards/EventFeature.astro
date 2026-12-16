@@ -1,0 +1,34 @@
+---
+import type { Event } from '../../lib/types';
+import { formatDate } from '../../lib/site';
+
+interface Props {
+  event: Event;
+}
+
+const { event } = Astro.props;
+const { data } = event;
+const href = `/eventos/${event.id}`;
+const dateLabel = formatDate(data.start, {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).replace(',', '');
+---
+
+<article class="agenda-feature">
+  <a class="agenda-feature__media" href={href} tabindex="-1" aria-hidden="true">
+    {data.image ? <img src={data.image} alt={data.imageAlt ?? ''} loading="eager" decoding="async" /> : <span class="agenda-feature__placeholder">Agenda cultural</span>}
+  </a>
+  <div class="agenda-feature__body">
+    <p class="agenda-feature__date">{dateLabel}</p>
+    <h2><a href={href}>{data.title}</a></h2>
+    <p class="agenda-feature__summary">{data.summary}</p>
+    <address class="agenda-feature__place">
+      <span>{data.venue}</span>
+      <span>{data.address ?? data.municipality}</span>
+    </address>
+    <a class="btn-primary" href={href}>Consultar sobre el evento</a>
+  </div>
+</article>
