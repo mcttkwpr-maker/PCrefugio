@@ -1,0 +1,31 @@
+title: Versos del Refugio
+seo:
+  title: Versos del Refugio
+  description: Versos del Refugio es un evento de micrófono abierto para que los participantes lean sus escritos, poemas, versos.
+  image: ''
+  noindex: true
+hero:
+  image: /uploads/Tropical watercolor open mic poster.png
+  imageAlt: Versos del Refugio
+  imagePosition: top
+sections:
+  - type: gallery
+    title: Pasada Edición
+    text: La pasada edición de Versos del Refugio fue una memorable donde el arte de la escritura, sencibilidad y disfrute por la letra unió a un grupo de personas de diferentes partes de la isla.
+    align: center
+    images:
+      - src: /uploads/20261018_182038.jpg
+        alt: Grupo de Practica Colectiva
+        caption: Grupo Práctica Colectiva El Refugio
+      - src: /uploads/20261018_165048.jpg
+        alt: Participantes
+        caption: Karla Cintrón de El Semillero
+      - src: /uploads/20261018_171521.jpg
+        alt: Participante de Cataño
+        caption: José Rodríguez de Nuevo Taller Bomba Llanera
+      - src: /uploads/20261018_164422.jpg
+        alt: Participante de Toa Baja
+        caption: Ana García de Nuevo Taller Bomba Llanera
+      - src: /uploads/20261018_164217.jpg
+        alt: Participante de Vega Alta
+        caption: Migna Morán, Directora de Ballet Folklorico Batey Boricua
