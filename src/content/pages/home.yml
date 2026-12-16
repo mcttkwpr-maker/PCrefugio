@@ -24,7 +24,7 @@ sections:
     secondaryCta:
       label: Conoce los Talleres
       url: /talleres
-    variant: dark
+    variant: light
     align: left
   - type: areas
     title: ¿Quiénes Somos?
