@@ -3,10 +3,19 @@ showInNav: true
 navLabel: Talleres
 navOrder: 50
 seo:
-  title: "Talleres"
-  description: "Talleres formativos de bomba, plena, canto y baile con Práctica Colectiva El Refugio."
+  title: Talleres
+  description: Talleres formativos de bomba, plena, canto y baile con Práctica Colectiva El Refugio.
+  image: ''
+  noindex: false
 hero:
-  image: /img/tambores.jpg
-  imageAlt: "Tambores de bomba de distintos colores"
+  image: /uploads/Puerto Rican bomba drums in morning light.png
+  imageAlt: Tambores de bomba de distintos colores
   imagePosition: center
-sections: []
+sections:
+  - type: cta
+    title: Contáctanos
+    text: ''
+    variant: dark
+    align: center
+    ctaLabel: Matricúlate
+    ctaUrl: https://forms.gle/2AVwvKin8eVeizB78
