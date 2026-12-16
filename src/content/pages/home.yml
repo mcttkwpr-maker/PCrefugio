@@ -20,10 +20,10 @@ sections:
     title: Nos reunimos alrededor del tambor.
     text: En El Refugio aprendemos unos de otros y compartimos la historia de la bomba y la plena a través del toque, el canto y el baile.
     primaryCta:
-      label: Conoce los talleres
+      label: Conoce los Talleres
       url: /talleres
     secondaryCta:
-      label: Agenda cultural
+      label: Agenda Cultural
       url: /eventos
     variant: fade
     align: left
