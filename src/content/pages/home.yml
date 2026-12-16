@@ -45,7 +45,7 @@ sections:
         imageAlt: Tambores de bomba de distintos colores
         linkLabel: Ver talleres
         linkUrl: /talleres
-      - title: Agenda cultural
+      - title: Agenda Cultural
         text: Encuentra el próximo toque, festival o encuentro comunitario.
         image: /uploads/Bomba dancers in a sunlit plaza.png
         imageAlt: Bailadores de bomba en una plaza
@@ -64,7 +64,7 @@ sections:
     items:
       - title: Práctica Colectiva El Refugio
         text: Músicos, bailadores y gestores culturales que sostienen el barril y mantienen viva la tradición.
-        image: /img/area-colectivo.jpg
+        image: /uploads/Grupo_El_Refugio_8 (1).png
         imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
         linkLabel: Conoce al colectivo
         linkUrl: /colectivo
