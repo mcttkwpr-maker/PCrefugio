@@ -1,12 +1,18 @@
 title: Saberes del Refugio
-showInNav: true
+seo:
+  title: Saberes del Refugio
+  description: Historias, noticias y apuntes sobre la bomba, la plena y la comunidad de Práctica Colectiva El Refugio.
+  image: ''
+  noindex: false
+hero:
+  image: /uploads/Bomba drum and Puerto Rico map.png
+  imageAlt: Mapa tambor de bomba
+  imagePosition: center
+sections:
+  - type: richText
+    title: Temas para discusión.
+    align: center
+    body: Síguenos en Facebook para que dejes tu comentario.
 navLabel: Saberes del Refugio
 navOrder: 60
-seo:
-  title: "Saberes del Refugio"
-  description: "Historias, noticias y apuntes sobre la bomba, la plena y la comunidad de Práctica Colectiva El Refugio."
-hero:
-  image: ''
-  imageAlt: "Tambores de bomba de distintos colores"
-  imagePosition: center
-sections: []
+showInNav: true
