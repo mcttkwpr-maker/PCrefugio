@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlockRenderer from '../components/BlockRenderer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getPageHeaderEyebrow } from '../lib/site';
 
 export async function getStaticPaths() {
   const reserved = new Set(['home', 'colectivo', 'contacto', 'eventos', 'talleres', 'blog']);
@@ -25,9 +27,18 @@ const { title, seo, hero, sections } = page.data;
   imageAlt={hero?.imageAlt}
   noindex={seo.noindex}
 >
+  <PageHeader
+    eyebrow={getPageHeaderEyebrow(page.id)}
+    title={seo.title ?? title}
+    text={seo.description}
+    image={hero?.image ?? '/img/hero-bg.png'}
+    imageAlt={hero?.imageAlt ?? title}
+    imagePosition={hero?.imagePosition}
+  />
   <BlockRenderer
     sections={sections}
     heroImage={hero?.image}
     heroImagePosition={hero?.imagePosition}
+    headingLevel="h2"
   />
 </BaseLayout>

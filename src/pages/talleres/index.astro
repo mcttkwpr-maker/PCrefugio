@@ -1,9 +1,11 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import WorkshopFeature from '../../components/cards/WorkshopFeature.astro';
 
 const page = await getEntry('pages', 'talleres');
+const header = await getEntry('listings', 'talleres');
 const hero = page?.data.hero;
 
 const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).sort((a, b) => {
@@ -21,11 +23,21 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
   image={page?.data.seo.image ?? hero?.image}
   imageAlt={hero?.imageAlt}
 >
+  <PageHeader
+    eyebrow={header?.data.eyebrow ?? 'Formación'}
+    title={header?.data.title ?? 'Talleres'}
+    text={header?.data.text ?? page?.data.seo.description}
+    image={hero?.image}
+    imageAlt={hero?.imageAlt}
+    imagePosition={hero?.imagePosition}
+    align={header?.data.align}
+  />
+
   {
     workshops.length > 0 ? (
       <div class="workshop-features-list">
         {workshops.map((workshop, index) => (
-          <WorkshopFeature workshop={workshop} headingLevel={index === 0 ? 'h1' : 'h2'} />
+          <WorkshopFeature workshop={workshop} headingLevel="h2" />
         ))}
       </div>
     ) : (

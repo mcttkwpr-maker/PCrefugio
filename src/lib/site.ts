@@ -3,6 +3,16 @@ import type { CollectionEntry } from 'astro:content';
 
 export const TIME_ZONE = 'America/Puerto_Rico';
 
+export const PAGE_HEADER_EYEBROWS: Record<string, string> = {
+  colectivo: 'El Colectivo / Vega Alta',
+  semillero: 'Práctica Colectiva El Refugio',
+  contacto: 'Contacto / Vega Alta, Puerto Rico',
+};
+
+export function getPageHeaderEyebrow(pageId: string, fallback = 'Práctica Colectiva El Refugio'): string {
+  return PAGE_HEADER_EYEBROWS[pageId] ?? fallback;
+}
+
 export type Settings = CollectionEntry<'settings'>['data'];
 
 export function renderMarkdown(markdown?: string): string {

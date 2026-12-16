@@ -3,10 +3,6 @@ seo:
   title: "Política de privacidad"
   description: "Cómo Práctica Colectiva El Refugio recoge, usa y protege los datos de las personas que usan este sitio."
 sections:
-  - type: hero
-    title: "Política de privacidad"
-    text: "Última actualización: diciembre de 2026."
-    variant: light
   - type: richText
     body: |
       ## Quiénes somos

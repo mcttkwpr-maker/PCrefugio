@@ -3,10 +3,6 @@ seo:
   title: "Términos de uso"
   description: "Términos de uso del sitio de Práctica Colectiva El Refugio."
 sections:
-  - type: hero
-    title: "Términos de uso"
-    text: "Última actualización: diciembre de 2026."
-    variant: light
   - type: richText
     body: |
       ## Aceptación

@@ -48,7 +48,7 @@ collections:
         widget: object
         collapsed: false
         required: false
-        hint: "Imagen de fondo del encabezado. El título y el texto de Eventos y Blog se editan en Encabezados de portada; en Inicio, El Colectivo y Contacto, en la sección Portada."
+        hint: "Imagen de fondo del encabezado. En Eventos, Talleres y Blog el título y el texto se editan en Encabezados de portada; en las demás páginas se usan el Título y la Descripción SEO. En Inicio la portada completa es la sección Portada."
         fields:
           - { name: image, label: Imagen de portada, widget: image, required: false, hint: "Foto horizontal de al menos 1600 px de ancho. Se muestra detrás del título." }
           - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false, hint: "Para lectores de pantalla y buscadores." }
@@ -274,13 +274,21 @@ collections:
   - name: listings
     label: Encabezados de portada
     label_singular: Encabezado
-    description: Título, texto superior e introducción de Eventos y Blog.
+    description: Título, texto superior e introducción de Eventos, Talleres y Blog.
     files:
       - name: eventos
         label: Eventos
         file: src/content/listings/eventos.yml
         fields:
           - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Agenda." }
+          - { name: title, label: Título, widget: string, required: true }
+          - { name: text, label: Introducción, widget: text, required: false }
+          - { name: align, label: Alineación del encabezado, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el título y la introducción de la portada." }
+      - name: talleres
+        label: Talleres
+        file: src/content/listings/talleres.yml
+        fields:
+          - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Formación." }
           - { name: title, label: Título, widget: string, required: true }
           - { name: text, label: Introducción, widget: text, required: false }
           - { name: align, label: Alineación del encabezado, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el título y la introducción de la portada." }

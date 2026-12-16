@@ -2,6 +2,8 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlockRenderer from '../components/BlockRenderer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getPageHeaderEyebrow } from '../lib/site';
 
 const page = await getEntry('pages', 'colectivo');
 if (!page) throw new Error('No se encontró la página El Colectivo');
@@ -16,9 +18,18 @@ const { title, seo, hero, sections } = page.data;
   imageAlt={hero?.imageAlt}
   noindex={seo.noindex}
 >
+  <PageHeader
+    eyebrow={getPageHeaderEyebrow('colectivo')}
+    title={title}
+    text={seo.description}
+    image={hero?.image ?? '/img/hero-bg.png'}
+    imageAlt={hero?.imageAlt ?? title}
+    imagePosition={hero?.imagePosition}
+  />
   <BlockRenderer
     sections={sections}
     heroImage={hero?.image}
     heroImagePosition={hero?.imagePosition}
+    headingLevel="h2"
   />
 </BaseLayout>

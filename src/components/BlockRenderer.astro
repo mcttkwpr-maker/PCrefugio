@@ -21,9 +21,10 @@ interface Props {
   sections: Section[];
   heroImage?: string;
   heroImagePosition?: 'center' | 'top' | 'bottom';
+  headingLevel?: 'h1' | 'h2';
 }
 
-const { sections, heroImage, heroImagePosition } = Astro.props;
+const { sections, heroImage, heroImagePosition, headingLevel = 'h1' } = Astro.props;
 ---
 
 {
@@ -45,7 +46,7 @@ const { sections, heroImage, heroImagePosition } = Astro.props;
       {section.type === 'upcomingEvents' && <UpcomingEvents block={section} />}
       {section.type === 'recentPosts' && <RecentPosts block={section} />}
       {section.type === 'teamGrid' && <TeamGrid block={section} />}
-      {section.type === 'splitFeature' && <SplitFeature block={section} headingLevel={index === 0 ? 'h1' : 'h2'} />}
+      {section.type === 'splitFeature' && <SplitFeature block={section} headingLevel={index === 0 ? headingLevel : 'h2'} />}
       {section.type === 'aboutSplit' && <AboutSplit block={section} />}
       {section.type === 'contactForm' && <ContactForm block={section} />}
       {section.type === 'areas' && <Areas block={section} />}

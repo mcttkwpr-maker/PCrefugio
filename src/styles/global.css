@@ -3020,7 +3020,7 @@ ol {
   color: var(--madera);
 }
 
-.contact-split h1 {
+.contact-split h2 {
   margin-bottom: 20px;
   color: var(--verde-selva);
   font-size: clamp(2.5rem, 4vw, 3.7rem);
