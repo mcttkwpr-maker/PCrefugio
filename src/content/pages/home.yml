@@ -1,4 +1,7 @@
 title: Inicio
+showInNav: true
+navLabel: Inicio
+navOrder: 10
 seo:
   title: Práctica Colectiva El Refugio
   description: Bomba, plena y comunidad en Vega Alta, Puerto Rico. Talleres, encuentros y actividades culturales alrededor del tambor.
@@ -22,7 +25,7 @@ sections:
       label: Conoce los Talleres
       url: /talleres
     variant: dark
-    align: center
+    align: left
   - type: areas
     title: ¿Quiénes Somos?
     text: Práctica Colectiva El Refugio somos un grupo formado para la práctica de ritmos afropuertorriqueños, y aprendizaje de forma recíproca, en búsqueda de información histórica que ha alineado el conocimiento y nuestro folklore.
@@ -74,6 +77,9 @@ sections:
     text: Estamos afinando los tambores y preparando el próximo evento. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.
     image: /img/form-img.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+    eyebrow: ''
+    layout: photo
+    heading: ''
     buttonLabel: Quiero que me avisen
     privacyNote: No hacemos spam. Sólo te escribiremos cuando el tambor esté listo.
     imageCaption: Un refugio para aprender, compartir y sostener la tradición.
@@ -101,6 +107,3 @@ sections:
     align: center
     ctaLabel: Conoce al Colectivo
     ctaUrl: /colectivo
-navLabel: Inicio
-navOrder: 10
-showInNav: true
