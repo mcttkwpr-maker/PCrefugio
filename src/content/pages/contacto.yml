@@ -1,7 +1,7 @@
 title: Contacto
 showInNav: true
 navLabel: Contacto
-navOrder: 70
+navOrder: 80
 seo:
   title: Contacto | Práctica Colectiva El Refugio
   description: Escríbenos para participar en talleres, eventos o actividades de Práctica Colectiva El Refugio.
@@ -13,13 +13,13 @@ hero:
   imagePosition: center
 sections:
   - type: contactForm
-    layout: contact
     eyebrow: Contacto / Vega Alta, Puerto Rico
-    heading: Únete al Refugio
     title: Escríbenos
-    text: "¿Quieres aprender a tocar, cantar o bailar? ¿Te gustaría invitar a El Semillero a una actividad? Cuéntanos qué tienes en mente."
+    text: ¿Quieres aprender a tocar, cantar o bailar? ¿Te gustaría invitar a El Semillero a una actividad? Cuéntanos qué tienes en mente.
     image: /img/form-img.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+    layout: contact
+    heading: Únete al Refugio
     buttonLabel: Enviar mensaje
     privacyNote: Usaremos tus datos solo para responder a tu mensaje. No los compartiremos con terceros.
     imageCaption: Cada encuentro empieza con una conversación.
