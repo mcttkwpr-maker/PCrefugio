@@ -67,6 +67,7 @@ collections:
           - name: hero
             label: Portada
             fields:
+              - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Vega Alta / Puerto Rico." }
               - { name: title, label: Título, widget: string, required: true }
               - { name: text, label: Texto, widget: text, required: false }
               - name: primaryCta
@@ -86,7 +87,7 @@ collections:
               - name: variant
                 label: Fondo
                 widget: select
-                options: [{ label: Oscuro, value: dark }, { label: Claro, value: light }]
+                options: [{ label: Oscuro, value: dark }, { label: Claro, value: light }, { label: Degradado, value: fade }]
                 default: dark
               - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Justificada alinea los párrafos; los títulos se mantienen a la izquierda." }
           - name: areas
@@ -237,6 +238,15 @@ collections:
                   - { name: label, label: Texto del botón, widget: string }
                   - { name: url, label: Enlace, widget: string }
               - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el texto de esta sección." }
+          - name: aboutSplit
+            label: Quiénes somos (texto y enlace)
+            fields:
+              - { name: eyebrow, label: Texto superior, widget: string, required: false, hint: "Ejemplo: Quiénes somos." }
+              - { name: title, label: Título, widget: string, required: true }
+              - { name: text, label: Texto, widget: text, required: true }
+              - { name: linkLabel, label: Texto del enlace, widget: string, required: false, hint: "Ejemplo: Conoce al colectivo." }
+              - { name: linkUrl, label: Enlace, widget: string, required: false }
+              - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left }
           - name: contactForm
             label: Formulario de contacto
             fields:

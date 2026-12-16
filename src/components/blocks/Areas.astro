@@ -34,7 +34,7 @@ const { block } = Astro.props;
               {item.text && <p>{item.text}</p>}
               {item.linkLabel && item.linkUrl && (
                 <a class="card-link" href={item.linkUrl}>
-                  {item.linkLabel}
+                  {item.linkLabel} <span aria-hidden="true">→</span>
                 </a>
               )}
             </div>

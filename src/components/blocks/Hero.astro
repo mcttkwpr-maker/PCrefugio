@@ -17,6 +17,7 @@ const safeImage = image?.replaceAll("'", '%27');
   style={safeImage ? `--hero-image: url('${safeImage}'); --hero-position: ${imagePosition}` : undefined}
 >
   <div class="hero-content">
+    {block.eyebrow && <p class="eyebrow hero-eyebrow">{block.eyebrow}</p>}
     <h1>{block.title}</h1>
     {block.text && <p>{block.text}</p>}
     {

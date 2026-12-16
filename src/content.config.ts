@@ -69,13 +69,14 @@ const card = z.object({
 const section = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('hero'),
+    eyebrow: optionalText,
     title: z.string(),
     text: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     primaryCta: link.nullish(),
     secondaryCta: link.nullish(),
-    variant: z.enum(['dark', 'light']).default('dark'),
+    variant: z.enum(['dark', 'light', 'fade']).default('dark'),
     align: alignment.default('center'),
   }),
   z.object({
@@ -156,6 +157,15 @@ const section = z.discriminatedUnion('type', [
     items: z.array(z.object({ text: z.string() })).default([]),
     primaryCta: link.nullish(),
     secondaryCta: link.nullish(),
+    align: alignment.default('left'),
+  }),
+  z.object({
+    type: z.literal('aboutSplit'),
+    eyebrow: optionalText,
+    title: z.string(),
+    text: z.string(),
+    linkLabel: optionalText,
+    linkUrl: optionalText,
     align: alignment.default('left'),
   }),
   z.object({

@@ -16,35 +16,42 @@ hero:
   title: ''
 sections:
   - type: hero
+    eyebrow: Vega Alta / Puerto Rico
     title: Nos reunimos alrededor del tambor.
-    text: En el Refugio aprendemos unos de otros y compatimos historias de la bomba y la plena a través del toque, el canto, baile y la composición.
+    text: En El Refugio aprendemos unos de otros y compartimos la historia de la bomba y la plena a través del toque, el canto y el baile.
     primaryCta:
-      label: Agenda Cultural
-      url: /eventos
-    secondaryCta:
-      label: Conoce los Talleres
+      label: Conoce los talleres
       url: /talleres
-    variant: dark
+    secondaryCta:
+      label: Agenda cultural
+      url: /eventos
+    variant: fade
+    align: left
+  - type: aboutSplit
+    eyebrow: Quiénes somos
+    title: Práctica Colectiva El Refugio
+    text: Nos encontramos en Vega Alta para practicar los ritmos afropuertorriqueños, investigar sus raíces y compartir lo aprendido con nuestra comunidad.
+    linkLabel: Conoce al colectivo
+    linkUrl: /colectivo
     align: left
   - type: areas
-    title: ¿Quiénes Somos?
-    text: Práctica Colectiva El Refugio somos un grupo formado para la práctica de ritmos afropuertorriqueños, y aprendizaje de forma recíproca, en búsqueda de información histórica que ha alineado el conocimiento y nuestro folklore.
-    align: center
+    title: Descubre El Refugio
+    align: left
     items:
       - title: Talleres
-        text: Bomba, plena, canto y baile. Aprende desde los primeros toques hasta la investigación y la composición.
+        text: Explora el toque, el canto y el baile en una práctica compartida.
         image: /uploads/Puerto Rican bomba drums in morning light.png
         imageAlt: Tambores de bomba de distintos colores
         linkLabel: Ver talleres
         linkUrl: /talleres
-      - title: Agenda Cultural
-        text: Conoce las fechas y lugares donde estaremos presentando nuestra música y canciones originales
-        image: /img/area-colectivo.jpg
-        imageAlt: Miembros de Práctica Colectiva El Refugio
+      - title: Agenda cultural
+        text: Encuentra el próximo toque, festival o encuentro comunitario.
+        image: /uploads/Bomba dancers in a sunlit plaza.png
+        imageAlt: Bailadores de bomba en una plaza
         linkLabel: Ver fechas
         linkUrl: /eventos
       - title: Saberes del Refugio
-        text: Historias, apuntes e investigaciones sobre nuestros ritmos, nuestra memoria y nuestra gente.
+        text: Descubre la historia de los ritmos y los instrumentos que nos reúnen.
         image: /img/area-saberes.jpg
         imageAlt: Ilustración de un libro, montañas y un tambor
         linkLabel: Explorar artículos
@@ -73,13 +80,13 @@ sections:
         linkLabel: Escríbenos
         linkUrl: /contacto
   - type: contactForm
-    title: El próximo toque se está cocinando...
+    layout: contact
+    eyebrow: Contacto / Vega Alta, Puerto Rico
+    heading: El próximo toque se está cocinando...
+    title: Escríbenos
     text: Estamos afinando los tambores y preparando el próximo evento. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.
     image: /img/form-img.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
-    eyebrow: ''
-    layout: photo
-    heading: ''
     buttonLabel: Quiero que me avisen
     privacyNote: No hacemos spam. Sólo te escribiremos cuando el tambor esté listo.
     imageCaption: Un refugio para aprender, compartir y sostener la tradición.

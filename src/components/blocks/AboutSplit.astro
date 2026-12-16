@@ -1,0 +1,22 @@
+---
+import type { AboutSplitBlock } from '../../lib/types';
+
+interface Props {
+  block: AboutSplitBlock;
+}
+
+const { block } = Astro.props;
+---
+
+<section class:list={['section-about-split', `align-${block.align}`]}>
+  <div class="container about-split">
+    <div class="about-split__intro">
+      {block.eyebrow && <p class="eyebrow about-split__eyebrow">{block.eyebrow}</p>}
+      <h2>{block.title}</h2>
+      {block.linkLabel && block.linkUrl && (
+        <a class="about-split__link" href={block.linkUrl}>{block.linkLabel} <span aria-hidden="true">→</span></a>
+      )}
+    </div>
+    <p class="about-split__text">{block.text}</p>
+  </div>
+</section>

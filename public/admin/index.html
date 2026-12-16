@@ -7,6 +7,29 @@
     <title>Administración · El Refugio</title>
   </head>
   <body>
+    <script>
+      /*
+       * Por defecto, Sveltia cierra el editor al guardar. Para que el equipo pueda
+       * seguir trabajando en la misma página, guardamos una sola vez la preferencia
+       * "no cerrar al guardar". Si alguien la cambia desde Preferencias, respetamos
+       * su elección gracias a la marca __refugioKeepOpen.
+       */
+      (() => {
+        try {
+          const key = 'sveltia-cms.prefs';
+          const raw = window.localStorage.getItem(key);
+          const prefs = raw ? JSON.parse(raw) : {};
+
+          if (!prefs || typeof prefs !== 'object' || prefs.__refugioKeepOpen) return;
+
+          prefs.__refugioKeepOpen = true;
+          prefs.closeOnSave = false;
+          window.localStorage.setItem(key, JSON.stringify(prefs));
+        } catch {
+          // Si el navegador bloquea el almacenamiento, Sveltia usará su valor por defecto.
+        }
+      })();
+    </script>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script>
       (() => {
