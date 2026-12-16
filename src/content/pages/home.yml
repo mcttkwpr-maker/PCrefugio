@@ -51,7 +51,7 @@ sections:
     text: Cada espacio tiene su propio ritmo. Encuentra por dónde entrar.
     align: center
     items:
-      - title: El Colectivo
+      - title: Práctica Colectiva El Refugio
         text: Músicos, bailadores y gestores culturales que sostienen el barril y mantienen viva la tradición.
         image: /img/area-colectivo.jpg
         imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
@@ -71,16 +71,17 @@ sections:
         linkUrl: /contacto
   - type: contactForm
     title: El próximo toque se está cocinando...
-    text: Estamos afinando los tambores y preparando el próximo encuentro. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.
+    text: Estamos afinando los tambores y preparando el próximo evento. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.
     image: /img/form-img.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
     buttonLabel: Quiero que me avisen
-    privacyNote: No hacemos spam. Solo te escribiremos cuando el barril esté listo.
+    privacyNote: No hacemos spam. Sólo te escribiremos cuando el tambor esté listo.
     imageCaption: Un refugio para aprender, compartir y sostener la tradición.
     interestOptions:
       - Aprender a tocar
-      - Cantar / Escribir canciones
+      - Cantar
       - Bailar
+      - Escribir canciones
       - Aprender de historia
       - Todo lo anterior
   - type: upcomingEvents
