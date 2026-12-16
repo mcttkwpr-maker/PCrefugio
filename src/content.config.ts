@@ -191,6 +191,11 @@ const section = z.discriminatedUnion('type', [
   }),
 ]);
 
+const pageSections = z.preprocess(
+  (value) => (value === null || value === undefined ? [] : value),
+  z.array(section),
+);
+
 const pageHero = z.object({
   image: z.string().optional(),
   imageAlt: z.string().optional(),
@@ -221,7 +226,7 @@ const pages = defineCollection({
     navOrder: optionalMenuOrder,
     seo: seo.default({ noindex: false }),
     hero: pageHero.nullish(),
-    sections: z.array(section).default([]),
+    sections: pageSections,
   }),
 });
 
