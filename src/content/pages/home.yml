@@ -31,11 +31,12 @@ sections:
     eyebrow: Quiénes somos
     title: Práctica Colectiva El Refugio
     text: Nos encontramos en Vega Alta para practicar los ritmos afropuertorriqueños, investigar sus raíces y compartir lo aprendido con nuestra comunidad.
+    align: left
     linkLabel: Conoce al colectivo
     linkUrl: /colectivo
-    align: left
   - type: areas
     title: Descubre El Refugio
+    text: ''
     align: left
     items:
       - title: Talleres
@@ -52,7 +53,7 @@ sections:
         linkUrl: /eventos
       - title: Saberes del Refugio
         text: Descubre la historia de los ritmos y los instrumentos que nos reúnen.
-        image: /img/area-saberes.jpg
+        image: /uploads/Puerto Rico Map on a Historian’s Desk (1).png
         imageAlt: Ilustración de un libro, montañas y un tambor
         linkLabel: Explorar artículos
         linkUrl: /blog
@@ -80,13 +81,13 @@ sections:
         linkLabel: Escríbenos
         linkUrl: /contacto
   - type: contactForm
-    layout: contact
     eyebrow: Contacto / Vega Alta, Puerto Rico
-    heading: El próximo toque se está cocinando...
     title: Escríbenos
     text: Estamos afinando los tambores y preparando el próximo evento. Déjanos tus datos y serás el primero en enterarte de la fecha, el lugar y los talleres disponibles.
     image: /img/form-img.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+    layout: contact
+    heading: El próximo toque se está cocinando...
     buttonLabel: Quiero que me avisen
     privacyNote: No hacemos spam. Sólo te escribiremos cuando el tambor esté listo.
     imageCaption: Un refugio para aprender, compartir y sostener la tradición.
