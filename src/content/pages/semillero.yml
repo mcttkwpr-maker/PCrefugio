@@ -15,7 +15,16 @@ sections:
   - type: splitFeature
     eyebrow: La gente del Refugio
     title: El Semillero
-    body: |
+    primaryCta:
+      label: Ver próxima presentación
+      url: /eventos
+    secondaryCta:
+      label: Participar
+      url: /contacto
+    variant: dark
+    align: left
+    items: []
+    body: |-
       En El Semillero nos reunimos quienes fundamos El Refugio y quienes llegan por primera vez. Cada generación aporta su manera de tocar, cantar y bailar.
 
       ## ¿Dónde nos vemos?
@@ -24,18 +33,12 @@ sections:
     image: /img/area-colectivo.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio
     imagePosition: left
-    variant: dark
-    primaryCta:
-      label: Ver próxima presentación
-      url: /eventos
-    secondaryCta:
-      label: Participar
-      url: /contacto
-    align: left
+    listTitle: ''
   - type: richText
     title: Una generación que se siembra
+    align: left
     body: |-
-      El Semillero reúne a todos los integrantes de Práctica Colectiva El Refugio, desde sus fundadores hasta personas de 15 a 56 años. No es un grupo aparte: es la comunidad que sostiene el barril y hace posible cada encuentro.
+      El Semillero reúne a todos los integrantes de Práctica Colectiva El Refugio, desde sus fundadores hasta personas de 15 a 56 años. No es un grupo aparte: es la comunidad que sostiene el tambor y hace posible cada encuentro.
 
       Allí se desarrollan los bailes, las presentaciones y otras actividades del colectivo. Cada generación aporta lo suyo: quienes fundaron El Refugio, quienes llevan años sosteníéndolo y quienes llegan por primera vez.
 
@@ -47,7 +50,7 @@ sections:
 
       Bailes y presentaciones de bomba y plena.
 
-      Encuentros comunitarios y toques en Vega Alta y otros municipios.
+      Encuentros comunitarios y toques en diferentes municipios.
 
       Talleres y espacios de aprendizaje entre generaciones.
 
@@ -58,5 +61,6 @@ sections:
     title: ¿Quieres ser parte del próximo encuentro?
     text: Escríbenos y te contamos cómo participar en las presentaciones y actividades del Refugio.
     variant: light
+    align: center
     ctaLabel: Escríbenos
     ctaUrl: /contacto
