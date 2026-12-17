@@ -13,8 +13,15 @@ hero:
   imagePosition: top
 sections:
   - type: gallery
-    title: Pasada Edición
-    text: La pasada edición de Versos del Refugio fue una memorable donde el arte de la escritura, sencibilidad y disfrute por la letra unió a un grupo de personas de diferentes partes de la isla.
+    title: Cuarta Edición de Versos del Refugio
+    text: |-
+      El domingo 18 de octubre de 2026 nos encontramos en Vega Alta Park para una nueva edición de Versos del Refugio, nuestro espacio de micrófono abierto.
+
+      Durante tres horas, personas de distintas edades compartieron poemas, versos y pensamientos originales en un ambiente familiar y participativo. La actividad busca apoyar a los nuevos escritores, estimular la lectura, fortalecer la identidad cultural y acercar el arte a la comunidad.
+
+      Gracias a quienes se atrevieron a leer, a quienes escucharon y a quienes hicieron posible el encuentro. Versos del Refugio sigue creciendo porque la palabra se comparte.
+
+      Si quieres participar en la próxima edición, síguenos en todas las redes sociales.
     align: center
     images:
       - src: /uploads/20261018_182038.jpg
