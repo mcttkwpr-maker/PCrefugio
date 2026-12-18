@@ -15,24 +15,24 @@ sections:
   - type: splitFeature
     eyebrow: El Colectivo / Vega Alta
     title: Aprendemos en comunidad
-    body: |
-      En cada práctica alguien comparte un toque, recuerda un canto o trae una pregunta sobre nuestra historia.
-
-      De esos intercambios nacen nuestros talleres, investigaciones y encuentros culturales.
-    image: /img/area-colectivo.jpg
-    imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
-    imagePosition: right
-    variant: light
-    listTitle: Lo que nos une
-    items:
-      - text: Práctica de la bomba y la plena
-      - text: Investigación y memoria oral
-      - text: Encuentros entre generaciones
     primaryCta:
       label: Conoce El Semillero
       url: /semillero
     secondaryCta: null
+    variant: light
     align: left
+    body: |-
+      En cada práctica alguien comparte un toque, recuerda un canto o trae una pregunta sobre nuestra historia.
+
+      De esos intercambios nacen nuestros talleres, investigaciones y encuentros culturales.
+    image: /uploads/El Semillero.jpg
+    imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
+    imagePosition: right
+    listTitle: Lo que nos une
+    items:
+      - 01 Práctica de la bomba y la plena
+      - 02 Investigación y memoria oral
+      - 03 Encuentros entre generaciones
   - type: richText
     title: Aprendizaje Recíproco
     align: left
