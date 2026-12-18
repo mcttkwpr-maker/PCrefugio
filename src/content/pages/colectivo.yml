@@ -13,7 +13,7 @@ hero:
   imagePosition: center
 sections:
   - type: splitFeature
-    eyebrow: El Colectivo / Vega Alta
+    eyebrow: El Colectivo / Puerto Rico
     title: Aprendemos en comunidad
     primaryCta:
       label: Conoce El Semillero
