@@ -40,30 +40,49 @@ const optionalMenuOrder = z.preprocess(
   z.coerce.number().int().min(0).optional(),
 );
 const optionalText = z.preprocess(
-  (value) => (value === null || value === undefined ? undefined : value),
+  (value) => (value === null || value === undefined || value === '' ? undefined : value),
   z.string().optional(),
 );
+const optionalColor = z.preprocess(
+  (value) => (value === null || value === undefined || value === '' ? undefined : value),
+  z.string().regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/).optional(),
+);
+
+const nullishArray = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess((value) => (value === null || value === undefined ? [] : value), z.array(schema));
+
+const booleanDefault = (fallback: boolean) =>
+  z.preprocess(
+    (value) => (value === null || value === undefined || value === '' ? undefined : value),
+    z.boolean().default(fallback),
+  );
+
 
 const seo = z.object({
-  title: z.string().optional(),
-  description: z.string().optional(),
-  image: z.string().optional(),
-  noindex: z.boolean().default(false),
+  title: optionalText,
+  description: optionalText,
+  image: optionalText,
+  noindex: booleanDefault(false),
 });
+
+const pageSeo = z.preprocess(
+  (value) => (value === null || value === undefined ? { noindex: false } : value),
+  seo,
+);
 
 const galleryImage = z.object({
   src: z.string(),
   alt: z.string(),
-  caption: z.string().optional(),
+  caption: optionalText,
 });
 
 const card = z.object({
   title: z.string(),
-  text: z.string().optional(),
-  image: z.string().optional(),
-  imageAlt: z.string().optional(),
-  linkLabel: z.string().optional(),
-  linkUrl: z.string().optional(),
+  text: optionalText,
+  image: optionalText,
+  imageAlt: optionalText,
+  linkLabel: optionalText,
+  linkUrl: optionalText,
 });
 
 const listText = z.preprocess(
@@ -82,9 +101,9 @@ const section = z.discriminatedUnion('type', [
     type: z.literal('hero'),
     eyebrow: optionalText,
     title: z.string(),
-    text: z.string().optional(),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
+    text: optionalText,
+    image: optionalText,
+    imageAlt: optionalText,
     primaryCta: link.nullish(),
     secondaryCta: link.nullish(),
     variant: z.enum(['dark', 'light', 'fade']).default('dark'),
@@ -92,7 +111,7 @@ const section = z.discriminatedUnion('type', [
   }),
   z.object({
     type: z.literal('richText'),
-    title: z.string().optional(),
+    title: optionalText,
     body: z.string(),
     align: alignment.default('left'),
   }),
@@ -107,29 +126,29 @@ const section = z.discriminatedUnion('type', [
   }),
   z.object({
     type: z.literal('cards'),
-    title: z.string().optional(),
-    text: z.string().optional(),
-    items: z.array(card).default([]),
+    title: optionalText,
+    text: optionalText,
+    items: nullishArray(card),
     align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('gallery'),
     title: z.string(),
-    text: z.string().optional(),
-    images: z.array(galleryImage).default([]),
+    text: optionalText,
+    images: nullishArray(galleryImage),
     align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('quote'),
     quote: z.string(),
-    author: z.string().optional(),
-    role: z.string().optional(),
+    author: optionalText,
+    role: optionalText,
     align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('cta'),
     title: z.string(),
-    text: z.string().optional(),
+    text: optionalText,
     ctaLabel: z.string(),
     ctaUrl: z.string(),
     variant: z.enum(['dark', 'light']).default('dark'),
@@ -138,21 +157,21 @@ const section = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('upcomingEvents'),
     title: z.string(),
-    text: z.string().optional(),
-    limit: z.number().int().min(1).max(12).default(3),
+    text: optionalText,
+    limit: z.preprocess((value) => (value === null || value === '' || value === undefined ? undefined : value), z.coerce.number().int().min(1).max(12).default(3)),
     align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('recentPosts'),
     title: z.string(),
-    text: z.string().optional(),
-    limit: z.number().int().min(1).max(12).default(3),
+    text: optionalText,
+    limit: z.preprocess((value) => (value === null || value === '' || value === undefined ? undefined : value), z.coerce.number().int().min(1).max(12).default(3)),
     align: alignment.default('center'),
   }),
   z.object({
     type: z.literal('teamGrid'),
     title: z.string(),
-    text: z.string().optional(),
+    text: optionalText,
     align: alignment.default('center'),
   }),
   z.object({
@@ -165,7 +184,7 @@ const section = z.discriminatedUnion('type', [
     imagePosition: z.enum(['left', 'right']).default('right'),
     variant: z.enum(['light', 'dark']).default('light'),
     listTitle: optionalText,
-    items: z.array(listText).default([]),
+    items: nullishArray(listText),
     primaryCta: link.nullish(),
     secondaryCta: link.nullish(),
     align: alignment.default('left'),
@@ -182,22 +201,22 @@ const section = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('contactForm'),
     title: z.string(),
-    text: z.string().optional(),
+    text: optionalText,
     layout: z.enum(['photo', 'contact']).default('photo'),
     eyebrow: optionalText,
     heading: optionalText,
     buttonLabel: z.string().default('Enviar'),
-    privacyNote: z.string().optional(),
-    interestOptions: z.array(z.string()).default([]),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-    imageCaption: z.string().optional(),
+    privacyNote: optionalText,
+    interestOptions: nullishArray(z.string()),
+    image: optionalText,
+    imageAlt: optionalText,
+    imageCaption: optionalText,
   }),
   z.object({
     type: z.literal('areas'),
     title: z.string(),
-    text: z.string().optional(),
-    items: z.array(card).default([]),
+    text: optionalText,
+    items: nullishArray(card),
     align: alignment.default('center'),
   }),
 ]);
@@ -208,15 +227,15 @@ const pageSections = z.preprocess(
 );
 
 const pageHero = z.object({
-  image: z.string().optional(),
-  imageAlt: z.string().optional(),
+  image: optionalText,
+  imageAlt: optionalText,
   imagePosition: z.enum(['center', 'top', 'bottom']).default('center'),
 });
 
 const listingHeader = z.object({
-  eyebrow: z.string().optional(),
+  eyebrow: optionalText,
   title: z.string(),
-  text: z.string().optional(),
+  text: optionalText,
   align: alignment.default('left'),
 });
 
@@ -231,11 +250,11 @@ const pages = defineCollection({
     title: z.string(),
     showInNav: z.preprocess(
       (value) => (value === null || value === undefined ? undefined : value),
-      z.boolean().default(false),
+      booleanDefault(false),
     ),
     navLabel: optionalText,
     navOrder: optionalMenuOrder,
-    seo: seo.default({ noindex: false }),
+    seo: pageSeo,
     hero: pageHero.nullish(),
     sections: pageSections,
   }),
@@ -250,11 +269,11 @@ const posts = defineCollection({
     updatedDate: cmsOptionalDate,
     author: z.string().default('Práctica Colectiva El Refugio'),
     category: z.enum(['Historia', 'Noticias', 'Comunidad']).default('Noticias'),
-    tags: z.array(z.string()).default([]),
-    cover: z.string().optional(),
-    coverAlt: z.string().optional(),
-    draft: z.boolean().default(false),
-    featured: z.boolean().default(false),
+    tags: nullishArray(z.string()),
+    cover: optionalText,
+    coverAlt: optionalText,
+    draft: booleanDefault(false),
+    featured: booleanDefault(false),
     textAlign: alignment.default('left'),
   }),
 });
@@ -264,24 +283,24 @@ const events = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    description: z.string().optional(),
+    description: optionalText,
     start: cmsDate,
     end: cmsOptionalDate,
-    allDay: z.boolean().default(false),
+    allDay: booleanDefault(false),
     venue: z.string(),
-    address: z.string().optional(),
+    address: optionalText,
     municipality: z.string().default('Vega Alta, Puerto Rico'),
     mode: z.enum(['presencial', 'virtual', 'hibrido']).default('presencial'),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
+    image: optionalText,
+    imageAlt: optionalText,
     registration: z.enum(['none', 'internal', 'external']).default('none'),
-    registrationUrl: z.string().optional(),
+    registrationUrl: optionalText,
     capacity: optionalCapacity,
-    price: z.string().optional(),
+    price: optionalText,
     textAlign: alignment.default('left'),
     status: z.enum(['scheduled', 'cancelled', 'postponed']).default('scheduled'),
-    featured: z.boolean().default(false),
-    draft: z.boolean().default(false),
+    featured: booleanDefault(false),
+    draft: booleanDefault(false),
   }),
 });
 
@@ -290,28 +309,28 @@ const workshops = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    description: z.string().optional(),
-    facilitator: z.string().optional(),
+    description: optionalText,
+    facilitator: optionalText,
     start: cmsOptionalDate,
     end: cmsOptionalDate,
-    duration: z.string().optional(),
+    duration: optionalText,
     mode: z.enum(['presencial', 'virtual', 'hibrido']).default('presencial'),
-    venue: z.string().optional(),
-    address: z.string().optional(),
-    requirements: z.string().optional(),
+    venue: optionalText,
+    address: optionalText,
+    requirements: optionalText,
     capacity: optionalCapacity,
-    price: z.string().optional(),
-    materials: z.string().optional(),
+    price: optionalText,
+    materials: optionalText,
     registration: z.enum(['none', 'internal', 'external']).default('none'),
-    registrationUrl: z.string().optional(),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
+    registrationUrl: optionalText,
+    image: optionalText,
+    imageAlt: optionalText,
     noteTitle: optionalText,
     noteText: optionalText,
     textAlign: alignment.default('left'),
     status: z.enum(['open', 'closed', 'cancelled', 'upcoming']).default('upcoming'),
-    featured: z.boolean().default(false),
-    draft: z.boolean().default(false),
+    featured: booleanDefault(false),
+    draft: booleanDefault(false),
   }),
 });
 
@@ -320,11 +339,11 @@ const team = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
-    bio: z.string().optional(),
-    photo: z.string().optional(),
-    photoAlt: z.string().optional(),
-    order: z.number().int().default(0),
-    draft: z.boolean().default(false),
+    bio: optionalText,
+    photo: optionalText,
+    photoAlt: optionalText,
+    order: z.preprocess((value) => (value === null || value === '' || value === undefined ? undefined : value), z.coerce.number().int().default(0)),
+    draft: booleanDefault(false),
   }),
 });
 
@@ -334,48 +353,49 @@ const settings = defineCollection({
     siteName: z.string(),
     shortName: z.string(),
     description: z.string(),
-    email: z.string().optional(),
+    email: optionalText,
     phonePrimary: z
       .object({ name: z.string(), number: z.string() })
-      .optional(),
+      .nullish(),
     phoneSecondary: z
       .object({ name: z.string(), number: z.string() })
-      .optional(),
-    address: z.string().optional(),
+      .nullish(),
+    address: optionalText,
     branding: z
       .object({
-        logo: z.string().optional(),
-        logoAlt: z.string().optional(),
-        brandName: z.string().optional(),
-        brandKicker: z.string().optional(),
-        favicon: z.string().optional(),
-        appleTouchIcon: z.string().optional(),
-        ogImage: z.string().optional(),
-        ogImageAlt: z.string().optional(),
+        logo: optionalText,
+        logoAlt: optionalText,
+        brandName: optionalText,
+        brandKicker: optionalText,
+        favicon: optionalText,
+        appleTouchIcon: optionalText,
+        ogImage: optionalText,
+        ogImageAlt: optionalText,
         colors: z
           .object({
-            background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-            text: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-            brand: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-            accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-            link: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-            detail: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+            background: optionalColor,
+            text: optionalColor,
+            brand: optionalColor,
+            accent: optionalColor,
+            link: optionalColor,
+            detail: optionalColor,
           })
-          .optional(),
+          .nullish(),
       })
-      .optional(),
-    social: z
-      .object({
-        facebook: z.string().optional(),
-        instagram: z.string().optional(),
-        tiktok: z.string().optional(),
-        youtube: z.string().optional(),
-        whatsapp: z.string().optional(),
-      })
-      .default({}),
-    footerText: z.string().optional(),
-    ctaLabel: z.string().optional(),
-    ctaUrl: z.string().optional(),
+      .nullish(),
+    social: z.preprocess(
+      (value) => (value === null || value === undefined ? {} : value),
+      z.object({
+        facebook: optionalText,
+        instagram: optionalText,
+        tiktok: optionalText,
+        youtube: optionalText,
+        whatsapp: optionalText,
+      }),
+    ),
+    footerText: optionalText,
+    ctaLabel: optionalText,
+    ctaUrl: optionalText,
   }),
 });
 

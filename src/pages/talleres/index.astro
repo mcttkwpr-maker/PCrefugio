@@ -27,7 +27,7 @@ const workshops = (await getCollection('workshops', ({ data }) => !data.draft)).
     eyebrow={header?.data.eyebrow ?? 'Formación'}
     title={header?.data.title ?? 'Talleres'}
     text={header?.data.text ?? page?.data.seo.description}
-    image={hero?.image}
+    image={hero?.image ?? '/img/hero-bg.png'}
     imageAlt={hero?.imageAlt}
     imagePosition={hero?.imagePosition}
     align={header?.data.align}

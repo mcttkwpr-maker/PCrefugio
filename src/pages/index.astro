@@ -18,7 +18,7 @@ const { title, seo, hero, sections } = page.data;
 >
   <BlockRenderer
     sections={sections}
-    heroImage={hero?.image}
+    heroImage={hero?.image ?? '/img/hero-bg.png'}
     heroImagePosition={hero?.imagePosition}
   />
 </BaseLayout>

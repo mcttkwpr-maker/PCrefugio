@@ -26,7 +26,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
     title={header?.data.title ?? 'Historias, noticias y apuntes'}
     text={header?.data.text ??
       'Un espacio para compartir lo que aprendemos alrededor del barril: la historia de nuestros ritmos, los procesos de la agrupación y las voces de la comunidad.'}
-    image={hero?.image}
+    image={hero?.image ?? '/img/hero-bg.png'}
     imageAlt={hero?.imageAlt}
     imagePosition={hero?.imagePosition}
     align={header?.data.align}
