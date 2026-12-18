@@ -56,7 +56,7 @@ sections:
   - type: cta
     title: ¿Quieres ser parte del próximo encuentro?
     text: Escríbenos y te contamos cómo participar en las presentaciones y actividades del Refugio.
-    variant: light
+    variant: dark
     align: center
     ctaLabel: Escríbenos
     ctaUrl: /contacto
