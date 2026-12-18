@@ -15,11 +15,14 @@ sections:
   - type: contactForm
     eyebrow: Contacto /  Puerto Rico
     title: Escríbenos
-    text: ¿Quieres aprender a tocar, cantar o bailar? ¿Te gustaría invitar a El Semillero a una actividad? Cuéntanos qué tienes en mente.
+    text: |-
+      ¿Te gustaría invitar a El Semillero a una actividad? Cuéntanos qué tienes en mente.
+
+      ¿Quieres aprender a tocar, cantar, componer o bailar? Escríbenos.
     image: /img/form-img.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
     layout: contact
-    heading: Únete al Refugio
+    heading: Únete a la Cultura
     buttonLabel: Enviar mensaje
     privacyNote: Usaremos tus datos sólo para responder a tu mensaje. No los compartiremos con terceros.
     imageCaption: Cada encuentro empieza con una conversación.
