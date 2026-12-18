@@ -8,7 +8,7 @@ seo:
   image: ''
   noindex: false
 hero:
-  image: /uploads/Bomba dancers in a sunlit plaza.png
+  image: /uploads/Youthful Drummer Beside the Dancer.png
   imageAlt: Cinco tambores de bomba de distintos colores
   imagePosition: center
   eyebrow: ''
@@ -30,7 +30,7 @@ sections:
   - type: aboutSplit
     eyebrow: Quiénes somos
     title: Práctica Colectiva El Refugio
-    text: Nos encontramos en Vega Alta para practicar los ritmos afropuertorriqueños, investigar sus raíces y compartir lo aprendido con nuestra comunidad.
+    text: Nos encontramos en Dorado para practicar los ritmos afropuertorriqueños, investigar sus raíces y compartir lo aprendido con nuestra comunidad.
     align: left
     linkLabel: Conoce al colectivo
     linkUrl: /colectivo
@@ -47,7 +47,7 @@ sections:
         linkUrl: /talleres
       - title: Agenda Cultural
         text: Encuentra el próximo toque, festival o encuentro comunitario.
-        image: /uploads/Bomba dancers in a sunlit plaza.png
+        image: /uploads/Youthful Drummer Beside the Dancer.png
         imageAlt: Bailadores de bomba en una plaza
         linkLabel: Ver fechas
         linkUrl: /eventos
