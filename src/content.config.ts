@@ -66,6 +66,17 @@ const card = z.object({
   linkUrl: z.string().optional(),
 });
 
+const listText = z.preprocess(
+  (value) => {
+    if (typeof value === 'string') return value.replace(/^\s*\d+\s+/, '');
+    if (value && typeof value === 'object' && 'text' in value) {
+      return String((value as { text: unknown }).text).replace(/^\s*\d+\s+/, '');
+    }
+    return value;
+  },
+  z.string(),
+);
+
 const section = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('hero'),
@@ -154,7 +165,7 @@ const section = z.discriminatedUnion('type', [
     imagePosition: z.enum(['left', 'right']).default('right'),
     variant: z.enum(['light', 'dark']).default('light'),
     listTitle: optionalText,
-    items: z.array(z.object({ text: z.string() })).default([]),
+    items: z.array(listText).default([]),
     primaryCta: link.nullish(),
     secondaryCta: link.nullish(),
     align: alignment.default('left'),

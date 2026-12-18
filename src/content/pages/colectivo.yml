@@ -30,9 +30,9 @@ sections:
     imagePosition: right
     listTitle: Lo que nos une
     items:
-      - 01 Práctica de la bomba y la plena
-      - 02 Investigación y memoria oral
-      - 03 Encuentros entre generaciones
+      - Práctica de la bomba y la plena
+      - Investigación y memoria oral
+      - Encuentros entre generaciones
   - type: richText
     title: Aprendizaje Recíproco
     align: left
