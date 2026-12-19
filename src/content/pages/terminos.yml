@@ -1,10 +1,18 @@
-title: "Términos"
+title: Términos
+showInNav: false
+navLabel: ''
+navOrder: 100
 seo:
-  title: "Términos de uso"
-  description: "Términos de uso del sitio de Práctica Colectiva El Refugio."
+  title: Términos de uso
+  description: Términos de uso del sitio de Práctica Colectiva El Refugio.
+  image: ''
+  noindex: false
+hero: null
 sections:
   - type: richText
-    body: |
+    title: ''
+    align: left
+    body: |-
       ## Aceptación
 
       Al usar este sitio aceptas estos términos. Si no estás de acuerdo, te pedimos no utilizar los formularios ni los servicios que ofrece.
@@ -56,6 +64,6 @@ sections:
       ## Contacto
 
       **Práctica Colectiva El Refugio**  
-      Vega Alta, Puerto Rico  
+      Dorado, Puerto Rico  
       elrefugiopracticacolectiva@gmail.com  
       787-944-1164
