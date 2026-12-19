@@ -43,17 +43,26 @@ sections:
 
       Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena. Un espacio donde cada persona aporta su grano de arena para mantener viva la tradición.
   - type: teamGrid
-    title: Las Caras del Refugio
-    text: Músicos, bailadores y gestores culturales que sostienen el barril.
+    title: Las Caras de El Refugio
+    text: Músicos, bailadores y gestores culturales que sostienen el tambor.
     align: center
   - type: gallery
     title: Nuestra Comunidad en Acción
     text: Momentos que capturan la energía de nuestros encuentros alrededor del barril.
     align: center
     images:
-      - src: /uploads/Tronco.jpg
-        alt: Tambores
-        caption: ''
+      - src: /uploads/Screenshot 2026-12-18 at 12.44.05 AM.png
+        alt: FLCT Caribe
+        caption: '5to Festival Letra, Canto y Tambor: Caribe dedicado a Ángel Alomar Concepción'
+      - src: /uploads/Screenshot_20260526_221238_Gallery.jpg
+        alt: 2da Edicion FLCT
+        caption: 2do Festival Letra, Canto y Tambor
+      - src: /uploads/lv_0_20260606002412.jpg
+        alt: FLCT El Tour
+        caption: '4to Festival Letra, Canto y Tambor: El Tour'
+      - src: /uploads/Screenshot_20260623_072308_Gallery.jpg
+        alt: FLCT El Tour 1
+        caption: '2do Festival Letra, Canto y Tambor: El Tour'
   - type: cta
     title: ¿Quieres disfrutar nuestras actividades?
     text: Escríbenos y te contamos cómo participar en los próximos encuentros, talleres y toques.
