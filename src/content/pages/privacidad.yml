@@ -1,10 +1,18 @@
-title: "Privacidad"
+title: Privacidad
+showInNav: false
+navLabel: ''
+navOrder: 100
 seo:
-  title: "Política de privacidad"
-  description: "Cómo Práctica Colectiva El Refugio recoge, usa y protege los datos de las personas que usan este sitio."
+  title: Política de privacidad
+  description: Cómo Práctica Colectiva El Refugio recoge, usa y protege los datos de las personas que usan este sitio.
+  image: ''
+  noindex: false
+hero: null
 sections:
   - type: richText
-    body: |
+    title: ''
+    align: left
+    body: |-
       ## Quiénes somos
 
       Práctica Colectiva El Refugio es un colectivo cultural con base en Vega Alta, Puerto Rico. Para asuntos de privacidad puedes escribir a **elrefugiopracticacolectiva@gmail.com**.
@@ -67,6 +75,6 @@ sections:
       ## Contacto
 
       **Práctica Colectiva El Refugio**  
-      Vega Alta, Puerto Rico  
+      Dorado, Puerto Rico  
       elrefugiopracticacolectiva@gmail.com  
       787-944-1164
