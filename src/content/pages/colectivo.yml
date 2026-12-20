@@ -43,12 +43,12 @@ sections:
 
       Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena. Un espacio donde cada persona aporta su grano de arena para mantener viva la tradición.
   - type: teamGrid
-    title: Las Caras de El Refugio
+    title: Las Caras de El Semillero
     text: Músicos, bailadores y gestores culturales que sostienen el tambor.
     align: center
   - type: gallery
-    title: Nuestra Comunidad en Acción
-    text: Momentos que capturan la energía de nuestros encuentros alrededor del barril.
+    title: Nuestro Colectivo en Acción
+    text: Momentos que capturan la energía de nuestros encuentros alrededor del tambor.
     align: center
     images:
       - src: /uploads/Screenshot 2026-12-18 at 12.44.05 AM.png
