@@ -8,7 +8,7 @@ seo:
   image: ''
   noindex: false
 hero:
-  image: /img/tambores.jpg
+  image: /uploads/Four drums on a rustic porch.png
   imageAlt: Tambores de bomba de distintos colores
   imagePosition: center
 sections:
