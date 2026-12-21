@@ -501,6 +501,10 @@ ol {
   padding-top: 0;
 }
 
+.section-team + .section-team {
+  padding-top: 0;
+}
+
 .page-header {
   padding: 72px 0 48px;
   background: var(--crema);

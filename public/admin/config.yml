@@ -194,10 +194,20 @@ collections:
               - { name: limit, label: Cantidad de publicaciones, widget: number, default: 3, min: 1, max: 12 }
               - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título y la introducción." }
           - name: teamGrid
-            label: Equipo (automático)
+            label: Equipo (por grupo)
             fields:
               - { name: title, label: Título, widget: string, required: true }
               - { name: text, label: Introducción, widget: text, required: false }
+              - name: group
+                label: Equipo a mostrar
+                widget: select
+                required: false
+                default: all
+                options:
+                  - { label: Todos los equipos, value: all }
+                  - { label: Equipo de los Fundadores, value: fundadores }
+                  - { label: Equipo de El Semillero, value: semillero }
+                hint: "Elige qué grupo mostrar. Para mostrar los dos equipos, agrega dos secciones de Equipo y selecciona un grupo diferente en cada una."
               - { name: align, label: Alineación, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: center, hint: "Alinea el título, la introducción y los datos del equipo." }
           - name: splitFeature
             label: Dos columnas con imagen
@@ -442,10 +452,30 @@ collections:
     format: yaml
     identifier_field: name
     summary: "{{name}} — {{role}}"
-    sortable_fields: [order, name]
+    sortable_fields: [group, order, name]
+    view_groups:
+      groups:
+        - name: fundadores
+          label: Equipo de los Fundadores
+          field: group
+          pattern: '^fundadores$'
+        - name: semillero
+          label: Equipo de El Semillero
+          field: group
+          pattern: '^semillero$'
+      default: fundadores
     fields:
       - { name: name, label: Nombre, widget: string, required: true }
       - { name: role, label: Rol, widget: string, required: true }
+      - name: group
+        label: Grupo de equipo
+        widget: select
+        required: true
+        default: semillero
+        options:
+          - { label: Equipo de los Fundadores, value: fundadores }
+          - { label: Equipo de El Semillero, value: semillero }
+        hint: "Se usa para mostrar a la persona en la sección de Equipo de los Fundadores o de El Semillero."
       - { name: bio, label: Biografía breve, widget: text, required: false }
       - { name: photo, label: Foto, widget: image, required: false }
       - { name: photoAlt, label: Descripción de la foto, widget: string, required: false }

@@ -172,6 +172,7 @@ const section = z.discriminatedUnion('type', [
     type: z.literal('teamGrid'),
     title: z.string(),
     text: optionalText,
+    group: z.enum(['all', 'fundadores', 'semillero']).default('all'),
     align: alignment.default('center'),
   }),
   z.object({
@@ -339,6 +340,7 @@ const team = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
+    group: z.enum(['fundadores', 'semillero']).default('semillero'),
     bio: optionalText,
     photo: optionalText,
     photoAlt: optionalText,

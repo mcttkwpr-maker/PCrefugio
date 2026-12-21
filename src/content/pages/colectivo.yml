@@ -43,8 +43,14 @@ sections:
 
       Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena. Un espacio donde cada persona aporta su grano de arena para mantener viva la tradición.
   - type: teamGrid
-    title: Las Caras de El Semillero
+    title: Equipo de los Fundadores
+    text: Personas que fundaron Práctica Colectiva El Refugio y sostienen su práctica, su memoria y su comunidad.
+    group: fundadores
+    align: center
+  - type: teamGrid
+    title: Equipo de El Semillero
     text: Músicos, bailadores y gestores culturales que sostienen el tambor.
+    group: semillero
     align: center
   - type: gallery
     title: Nuestro Colectivo en Acción
