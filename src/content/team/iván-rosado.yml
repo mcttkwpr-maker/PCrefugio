@@ -1,7 +1,12 @@
-name: Iván Rosado
+name: Iván Rosado Figueroa
 role: Equipo Fundador | Práctica Colectiva El Refugio
-bio: ''
+bio: |-
+  Artesanos de tambores de bomba en la región norte de Puerto Rico. Inició su trayectoria sin experiencia previa, pero con un gran entusiasmo y deseo de aprender.
+
+  Además de confeccionar tambores, se dedica a la construcción de cuatros y guitarras. Como gestor cultural, facilita la organización de eventos, fomenta el trabajo colectivo y promueve el consenso entre los participantes.
+
+  Se desempeña como trabajador social. Su labor artesanal y cultural contribuye a la preservación y difusión de las tradiciones musicales puertorriqueñas.
 photo: /uploads/Screenshot 2026-12-20 at 8.42.25 PM.png
 photoAlt: Ivan
 order: 7
-draft: true
+draft: false
