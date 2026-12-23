@@ -72,3 +72,19 @@ sections:
         imageAlt: mirna
         linkLabel: Bio en Link
         linkUrl: www.gmail.com
+  - type: splitFeature
+    eyebrow: Una Generación que Siembra
+    title: Un Colectivo que Deja Huellas
+    primaryCta: null
+    secondaryCta: null
+    variant: light
+    align: left
+    body: El Semillero representa el valor del trabajo en equipo, donde convergen distintas generaciones, talentos y energías que, al unirse, dan vida a una propuesta musical auténtica y diferente, sin perder la esencia de nuestra tradición.
+    image: ''
+    imageAlt: ''
+    imagePosition: right
+    listTitle: ¿Qué hacemos?
+    items:
+      - Presentaciones de bomba y plena.
+      - Encuentros comunitarios y toques en diferentes municipios.
+      - Apoyo a actividades culturales y a la vida del colectivo.
