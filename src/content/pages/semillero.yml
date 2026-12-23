@@ -36,19 +36,22 @@ sections:
     imageAlt: Miembros de Práctica Colectiva El Refugio
     imagePosition: left
     listTitle: ''
-  - type: richText
-    title: Una generación que se siembra
+  - type: splitFeature
+    eyebrow: Una Generación que Deja Huellas
+    title: Un Colectivo que Siembra
+    primaryCta: null
+    secondaryCta: null
+    variant: light
     align: left
-    body: |-
-      El Semillero representa el valor del trabajo en equipo, donde convergen distintas generaciones, talentos y energías que, al unirse, dan vida a una propuesta musical auténtica y diferente, sin perder la esencia de nuestra tradición.
-
-      ## ¿Qué hacemos?
-
-      Presentaciones de bomba y plena.
-
-      Encuentros comunitarios y toques en diferentes municipios.
-
-      Apoyo a actividades culturales y a la vida del colectivo.
+    body: El Semillero representa el valor del trabajo en equipo, donde convergen distintas generaciones, talentos y energías que, al unirse, dan vida a una propuesta musical auténtica y diferente, sin perder la esencia de nuestra tradición.
+    image: ''
+    imageAlt: ''
+    imagePosition: right
+    listTitle: ¿Qué hacemos?
+    items:
+      - Presentaciones de bomba y plena.
+      - Encuentros comunitarios y toques en diferentes municipios.
+      - Apoyo a actividades culturales y a la vida del colectivo.
   - type: teamGrid
     title: Equipo de El Semillero
     text: Músicos, bailadores y gestores culturales que sostienen nuestra cultura.
@@ -66,25 +69,9 @@ sections:
     text: Pueba de tarjeta
     align: center
     items:
-      - title: TArjeta Semillero
-        text: SEmillero Tarjeta
-        image: /uploads/20261018_164217.jpg
-        imageAlt: mirna
-        linkLabel: Bio en Link
-        linkUrl: www.gmail.com
-  - type: splitFeature
-    eyebrow: Una Generación que Siembra
-    title: Un Colectivo que Deja Huellas
-    primaryCta: null
-    secondaryCta: null
-    variant: light
-    align: left
-    body: El Semillero representa el valor del trabajo en equipo, donde convergen distintas generaciones, talentos y energías que, al unirse, dan vida a una propuesta musical auténtica y diferente, sin perder la esencia de nuestra tradición.
-    image: ''
-    imageAlt: ''
-    imagePosition: right
-    listTitle: ¿Qué hacemos?
-    items:
-      - Presentaciones de bomba y plena.
-      - Encuentros comunitarios y toques en diferentes municipios.
-      - Apoyo a actividades culturales y a la vida del colectivo.
+      - title: Mariyandá (Yubá Eñangotao)
+        text: Canción Mariyandá, composición de Carlos Santana e interpretada por José David Rodríguez. Ritmo creado por nosotros en Vega Alta, el cual le llamamos Yubá Eñangotao.
+        image: ''
+        imageAlt: Video YouTube
+        linkLabel: Ver Completo
+        linkUrl: https://youtu.be/W1S9U0PXmns?si=OPAmgb6yq8Y4EvEs
