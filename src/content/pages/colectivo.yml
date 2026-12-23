@@ -41,11 +41,9 @@ sections:
     align: center
     group: fundadores
   - type: richText
-    title: Aprendizaje Recíproco
-    align: justify
+    title: Aprendizaje Colectivo
+    align: center
     body: |-
-      [![Logo El Refugio](/uploads/favicon.png "Logo El Refugio")](https://www.youtube.com/@ElRefugioPracticaColectiva)
-
       En Práctica Colectiva El Refugio, investigamos la historia de nuestras raíces para profundizar en el conocimiento de la bomba y la plena puertorriqueñas. Aquí, la investigación, la música y la creatividad se encuentran.
 
       Compartimos la composición de canciones, los arreglos musicales y la práctica de los toques en un espacio de aprendizaje colectivo, donde cada integrante aporta sus conocimientos y experiencias para mantener viva nuestra tradición y transmitirla a las futuras generaciones.
