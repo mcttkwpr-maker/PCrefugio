@@ -1,9 +1,6 @@
 title: Taller Bomba Llanera
-summary: Ven a conocer cómo se relacionan el toque del barril, el canto y los movimientos del baile en la bomba puertorriqueña.
-description: |-
-  Taller Bomba Llanera es un espacio cultural en Toa Baja dedicado a la preservación, enseñanza y celebración de la bomba puertorriqueña.
-
-  Su director, Joshua Otero, comparte la práctica del tambor, el canto y el baile con la comunidad. Para horarios, niveles disponibles y detalles de inscripción, consulta su página de Facebook.
+summary: Ven a conocer cómo se relacionan el toque del tambor, el canto y los movimientos del baile en la bomba puertorriqueña.
+description: ''
 textAlign: left
 facilitator: Carlos Santana Báez
 start: ''
@@ -20,6 +17,8 @@ registration: external
 registrationUrl: https://forms.gle/2AVwvKin8eVeizB78
 image: /img/area-talleres.jpg
 imageAlt: Tambores de bomba
+noteTitle: ''
+noteText: ''
 status: upcoming
 featured: false
 draft: false
