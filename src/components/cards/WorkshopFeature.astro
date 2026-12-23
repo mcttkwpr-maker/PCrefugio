@@ -30,7 +30,9 @@ const actionHref =
   <div class="container workshop-feature">
     <div class="workshop-feature__content">
       <p class="eyebrow workshop-feature__eyebrow">Formación / {modeLabel}</p>
-      <Heading>{data.title}</Heading>
+      <Heading>
+        <a class="workshop-feature__title-link" href={href}>{data.title}</a>
+      </Heading>
       <p class="workshop-feature__summary">{data.summary}</p>
 
       <dl class="workshop-feature__meta">
@@ -61,7 +63,11 @@ const actionHref =
     </div>
 
     <div class="workshop-feature__media">
-      {data.image && <img class="workshop-feature__image" src={data.image} alt={data.imageAlt ?? ''} loading="eager" decoding="async" />}
+      {data.image && (
+        <a class="workshop-feature__image-link" href={href}>
+          <img class="workshop-feature__image" src={data.image} alt={data.imageAlt ?? ''} loading="eager" decoding="async" />
+        </a>
+      )}
       <div class="workshop-feature__note">
         <h2>{data.noteTitle ?? '¿Es tu primera vez?'}</h2>
         <p>{data.noteText ?? 'Cuéntanos qué te interesa aprender. Te orientamos sobre los niveles y qué llevar a la práctica.'}</p>

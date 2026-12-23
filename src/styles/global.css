@@ -2968,6 +2968,20 @@ ol {
   object-fit: cover;
 }
 
+.workshop-feature__image-link {
+  display: block;
+}
+
+.workshop-feature__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.workshop-feature__title-link:hover,
+.workshop-feature__title-link:focus-visible {
+  color: var(--rojo-vino);
+}
+
 .workshop-feature__note {
   padding-top: 22px;
 }

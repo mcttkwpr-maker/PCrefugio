@@ -17,8 +17,8 @@ registration: external
 registrationUrl: https://forms.gle/2AVwvKin8eVeizB78
 image: /img/area-talleres.jpg
 imageAlt: Tambores de bomba
-noteTitle: ''
-noteText: ''
+noteTitle: "¿Es tu primera vez?"
+noteText: "Cuéntanos qué te interesa aprender. Te orientamos sobre los niveles y qué llevar a la práctica."
 status: upcoming
 featured: false
 draft: false

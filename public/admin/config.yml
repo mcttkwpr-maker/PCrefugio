@@ -340,7 +340,7 @@ collections:
       - { name: cover, label: Imagen de portada, widget: image, required: false }
       - { name: coverAlt, label: Descripción de la portada, widget: string, required: false }
       - { name: featured, label: Destacado, widget: boolean, default: false }
-      - { name: draft, label: Borrador, widget: boolean, default: true, hint: "Actívalo para no publicarlo todavía." }
+      - { name: draft, label: "Borrador (no publicar)", widget: boolean, default: false, hint: "Déjalo desactivado para publicar. Actívalo si aún no está listo." }
       - { name: textAlign, label: Alineación del contenido, widget: select, options: [{ label: Izquierda, value: left }, { label: Centrada, value: center }, { label: Justificada, value: justify }], default: left, hint: "Alinea el cuerpo del artículo. Los títulos se mantienen a la izquierda." }
       - { name: body, label: Contenido, widget: markdown, required: true }
 
@@ -389,7 +389,7 @@ collections:
         options: [{ label: Programado, value: scheduled }, { label: Aplazado, value: postponed }, { label: Cancelado, value: cancelled }]
         default: scheduled
       - { name: featured, label: Destacado, widget: boolean, default: false }
-      - { name: draft, label: Borrador, widget: boolean, default: true }
+      - { name: draft, label: "Borrador (no publicar)", widget: boolean, default: false, hint: "Déjalo desactivado para publicar. Actívalo si aún no está listo." }
 
   - name: workshops
     label: Talleres
@@ -432,15 +432,15 @@ collections:
       - { name: registrationUrl, label: Enlace de inscripción, widget: string, required: false }
       - { name: image, label: Imagen, widget: image, required: false }
       - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
-      - { name: noteTitle, label: Título de la nota bajo la imagen, widget: string, required: false, hint: "Si lo dejas vacío se usa: ¿Es tu primera vez?" }
-      - { name: noteText, label: Texto de la nota bajo la imagen, widget: text, required: false }
+      - { name: noteTitle, label: "Título debajo de la imagen", widget: string, required: false, hint: "Aparece debajo de la foto del taller. Si lo dejas vacío se usa: ¿Es tu primera vez?" }
+      - { name: noteText, label: "Texto debajo de la imagen", widget: text, required: false, hint: "Aparece debajo del título y de la foto del taller." }
       - name: status
         label: Estado
         widget: select
         options: [{ label: Próximamente, value: upcoming }, { label: Abierto, value: open }, { label: Cerrado, value: closed }, { label: Cancelado, value: cancelled }]
         default: upcoming
       - { name: featured, label: Destacado, widget: boolean, default: false }
-      - { name: draft, label: Borrador, widget: boolean, default: true }
+      - { name: draft, label: "Borrador (no publicar)", widget: boolean, default: false, hint: "Déjalo desactivado para publicar. Actívalo si aún no está listo." }
 
   - name: team
     label: Equipo
@@ -480,7 +480,7 @@ collections:
       - { name: photo, label: Foto, widget: image, required: false }
       - { name: photoAlt, label: Descripción de la foto, widget: string, required: false }
       - { name: order, label: Orden, widget: number, default: 0 }
-      - { name: draft, label: Borrador, widget: boolean, default: true }
+      - { name: draft, label: "Borrador (no publicar)", widget: boolean, default: false, hint: "Déjalo desactivado para publicar. Actívalo si aún no está listo." }
 
   - name: settings
     label: Configuración
