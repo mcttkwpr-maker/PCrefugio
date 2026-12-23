@@ -57,13 +57,6 @@ sections:
     text: Músicos, bailadores y gestores culturales que sostienen nuestra cultura.
     align: center
     group: semillero
-  - type: cta
-    title: ¿Quieres ser parte del próximo encuentro?
-    text: Escríbenos y te contamos cómo participar en las presentaciones y actividades del Refugio.
-    variant: light
-    align: center
-    ctaLabel: Escríbenos
-    ctaUrl: /contacto
   - type: cards
     title: Propuesta Musical de El Semillero
     text: Nuestra propuesta musical auténtica y diferente, sin perder la esencia de nuestra tradición.
@@ -75,3 +68,22 @@ sections:
         imageAlt: Video YouTube
         linkLabel: Ver Video Completo
         linkUrl: https://youtu.be/W1S9U0PXmns?si=OPAmgb6yq8Y4EvEs
+      - title: Celestina (Sicá)
+        text: Composición e interpretación de Joshua Otero Valle.
+        image: /uploads/Riverside red skirt dance.png
+        imageAlt: Video YouTube
+        linkLabel: Ver Video Completo
+        linkUrl: https://youtu.be/DCj2NuCy7-E?si=0JZGeGbe4UhzgZ-q
+      - title: Querido Amigo (Yubá Masón)
+        text: Compuesta e interpretada por Karen Michelle Rosado.
+        image: /uploads/Puerto Rican Bomba at Golden Hour.png
+        imageAlt: Video YouTube
+        linkLabel: Ver Video Completo
+        linkUrl: https://youtu.be/FCTBV0xCU7Q?si=T8E5MHx3NePajeN-
+  - type: cta
+    title: ¿Quieres ser parte del próximo encuentro?
+    text: Escríbenos y te contamos cómo participar en las presentaciones y actividades del Refugio.
+    variant: light
+    align: center
+    ctaLabel: Escríbenos
+    ctaUrl: /contacto
