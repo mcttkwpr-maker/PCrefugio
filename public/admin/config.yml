@@ -546,6 +546,30 @@ collections:
               - { name: tiktok, label: TikTok, widget: string, required: false }
               - { name: youtube, label: YouTube, widget: string, required: false }
               - { name: whatsapp, label: WhatsApp, widget: string, required: false }
-          - { name: footerText, label: Texto del pie, widget: string, required: false }
+          - name: footer
+            label: Pie de página
+            widget: object
+            collapsed: false
+            required: false
+            hint: "Todo el contenido del pie: texto superior, título, botón, marca, correo, redes, copyright y enlaces legales. Puedes vaciar un campo o desactivar una opción para ocultarlo."
+            fields:
+              - { name: enabled, label: Mostrar pie de página, widget: boolean, default: true, hint: "Desactívalo para eliminar el pie de todas las páginas." }
+              - { name: eyebrow, label: Texto superior, widget: string, required: false }
+              - { name: heading, label: Título, widget: string, required: false }
+              - { name: ctaLabel, label: Texto del botón, widget: string, required: false, hint: "Si lo dejas vacío, no se muestra el botón." }
+              - { name: ctaUrl, label: Enlace del botón, widget: string, required: false }
+              - { name: showBrand, label: Mostrar nombre del sitio, widget: boolean, default: true }
+              - { name: showEmail, label: Mostrar correo, widget: boolean, default: true }
+              - { name: showSocial, label: Mostrar redes sociales, widget: boolean, default: true }
+              - { name: copyright, label: Texto de copyright, widget: string, required: false, hint: "Ejemplo: © 2026 Práctica Colectiva El Refugio." }
+              - name: legalLinks
+                label: Enlaces legales
+                widget: list
+                label_singular: Enlace
+                required: false
+                hint: "Vacía la lista para no mostrar enlaces legales."
+                fields:
+                  - { name: label, label: Texto, widget: string, required: true }
+                  - { name: url, label: Enlace, widget: string, required: true }
           - { name: ctaLabel, label: Texto del botón de cabecera, widget: string, required: false }
           - { name: ctaUrl, label: Enlace del botón de cabecera, widget: string, required: false }

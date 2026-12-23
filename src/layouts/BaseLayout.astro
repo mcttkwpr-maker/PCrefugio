@@ -139,6 +139,6 @@ const organization = {
     <main id="contenido">
       <slot />
     </main>
-    <Footer settings={settings} />
+    {settings?.footer?.enabled !== false && <Footer settings={settings} />}
   </body>
 </html>

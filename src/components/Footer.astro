@@ -9,7 +9,24 @@ const { settings } = Astro.props;
 const siteName = settings?.siteName ?? 'Práctica Colectiva El Refugio';
 const social = settings?.social ?? {};
 const year = new Date().getFullYear();
-const ctaUrl = settings?.ctaUrl ?? '/contacto';
+const fallbackCtaUrl = settings?.ctaUrl ?? '/contacto';
+const footer = settings?.footer;
+const hasFooterConfig = Boolean(footer);
+
+const footerEyebrow = hasFooterConfig ? footer?.eyebrow : 'Vega Alta / Puerto Rico';
+const footerHeading = hasFooterConfig ? footer?.heading : '¿Te unes al próximo encuentro?';
+const footerCtaLabel = hasFooterConfig ? footer?.ctaLabel : 'Escríbenos';
+const footerCtaUrl = footer?.ctaUrl ?? fallbackCtaUrl;
+const showBrand = footer?.showBrand ?? true;
+const showEmail = footer?.showEmail ?? true;
+const showSocial = footer?.showSocial ?? true;
+const footerCopyright = hasFooterConfig ? footer?.copyright : `© ${year} ${siteName}`;
+const legalLinks = hasFooterConfig
+  ? (footer?.legalLinks ?? [])
+  : [
+      { label: 'Privacidad', url: '/privacidad' },
+      { label: 'Términos', url: '/terminos' },
+    ];
 
 const socialLinks = [
   social.facebook ? { label: 'Facebook', url: social.facebook } : null,
@@ -18,43 +35,74 @@ const socialLinks = [
   social.tiktok ? { label: 'TikTok', url: social.tiktok } : null,
   social.whatsapp ? { label: 'WhatsApp', url: social.whatsapp } : null,
 ].filter((link): link is { label: string; url: string } => Boolean(link));
+
+const hasTopLeft = Boolean(footerEyebrow || footerHeading);
+const showTop = hasTopLeft || Boolean(footerCtaLabel);
+const showEmailLink = showEmail && Boolean(settings?.email);
+const showBrandBlock = showBrand || showEmailLink;
+const showSocialBlock = showSocial && socialLinks.length > 0;
+const showMain = showBrandBlock || showSocialBlock;
+const showBottom = Boolean(footerCopyright) || legalLinks.length > 0;
 ---
 
-<footer class="site-footer">
-  <div class="container footer-content">
-    <div class="footer-top">
-      <div>
-        <p class="footer-eyebrow">Vega Alta / Puerto Rico</p>
-        <h2 class="footer-heading">¿Te unes al próximo encuentro?</h2>
-      </div>
-      <a class="btn-primary footer-cta" href={ctaUrl}>Escríbenos</a>
-    </div>
-
-    <div class="footer-main">
-      <div class="footer-brand">
-        <span class="footer-title">{siteName}</span>
-        {settings?.email && <a class="footer-email" href={`mailto:${settings.email}`}>{settings.email}</a>}
-      </div>
-
-      {
-        socialLinks.length > 0 && (
-          <nav class="footer-social" aria-label="Redes sociales">
-            {socialLinks.map((link) => (
-              <a href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.label}
+{
+  (showTop || showMain || showBottom) && (
+    <footer class="site-footer">
+      <div class="container footer-content">
+        {showTop && (
+          <div class="footer-top">
+            {hasTopLeft && (
+              <div>
+                {footerEyebrow && <p class="footer-eyebrow">{footerEyebrow}</p>}
+                {footerHeading && <h2 class="footer-heading">{footerHeading}</h2>}
+              </div>
+            )}
+            {footerCtaLabel && (
+              <a class="btn-primary footer-cta" href={footerCtaUrl}>
+                {footerCtaLabel}
               </a>
-            ))}
-          </nav>
-        )
-      }
-    </div>
+            )}
+          </div>
+        )}
 
-    <div class="footer-bottom">
-      <p class="footer-copy">© {year} {siteName}</p>
-      <div class="footer-links">
-        <a href="/privacidad">Privacidad</a>
-        <a href="/terminos">Términos</a>
+        {showMain && (
+          <div class="footer-main">
+            {showBrandBlock && (
+              <div class="footer-brand">
+                {showBrand && <span class="footer-title">{siteName}</span>}
+                {showEmailLink && settings?.email && (
+                  <a class="footer-email" href={`mailto:${settings.email}`}>
+                    {settings.email}
+                  </a>
+                )}
+              </div>
+            )}
+
+            {showSocialBlock && (
+              <nav class="footer-social" aria-label="Redes sociales">
+                {socialLinks.map((link) => (
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            )}
+          </div>
+        )}
+
+        {showBottom && (
+          <div class="footer-bottom">
+            {footerCopyright && <p class="footer-copy">{footerCopyright}</p>}
+            {legalLinks.length > 0 && (
+              <div class="footer-links">
+                {legalLinks.map((link) => (
+                  <a href={link.url}>{link.label}</a>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
-    </div>
-  </div>
-</footer>
+    </footer>
+  )
+}

@@ -349,6 +349,19 @@ const team = defineCollection({
   }),
 });
 
+const footer = z.object({
+  enabled: booleanDefault(true),
+  eyebrow: optionalText,
+  heading: optionalText,
+  ctaLabel: optionalText,
+  ctaUrl: optionalText,
+  showBrand: booleanDefault(true),
+  showEmail: booleanDefault(true),
+  showSocial: booleanDefault(true),
+  copyright: optionalText,
+  legalLinks: nullishArray(link),
+}).nullish();
+
 const settings = defineCollection({
   loader: glob({ pattern: '**/*.yml', base: './src/content/settings' }),
   schema: z.object({
@@ -395,7 +408,7 @@ const settings = defineCollection({
         whatsapp: optionalText,
       }),
     ),
-    footerText: optionalText,
+    footer,
     ctaLabel: optionalText,
     ctaUrl: optionalText,
   }),
