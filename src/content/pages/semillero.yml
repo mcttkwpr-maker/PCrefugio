@@ -57,6 +57,7 @@ sections:
     title: Equipo de El Semillero
     text: Músicos, bailadores y gestores culturales que sostienen nuestra cultura.
     align: center
+    group: semillero
   - type: cta
     title: ¿Quieres ser parte del próximo encuentro?
     text: Escríbenos y te contamos cómo participar en las presentaciones y actividades del Refugio.
