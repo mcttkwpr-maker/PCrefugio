@@ -12,10 +12,6 @@ hero:
   imageAlt: Mapa tambor de bomba
   imagePosition: center
 sections:
-  - type: richText
-    title: Temas para discusión.
-    align: center
-    body: Síguenos en Facebook para que dejes tu comentario.
   - type: gallery
     title: Premios Corazón del Norte 2026
     text: |-
