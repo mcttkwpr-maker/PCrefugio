@@ -30,4 +30,4 @@ noteTitle: informacion
 noteText: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin malesuada nisi in dui dictum, sit amet molestie ante pulvinar. Morbi eu turpis eget purus dapibus sagittis.
 status: upcoming
 featured: false
-draft: true
+draft: false
