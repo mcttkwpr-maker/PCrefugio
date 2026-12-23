@@ -47,11 +47,6 @@ sections:
     text: Personas que fundaron Práctica Colectiva El Refugio y sostienen su práctica, su memoria y su comunidad.
     align: center
     group: fundadores
-  - type: teamGrid
-    title: Equipo de El Semillero
-    text: Músicos, bailadores y gestores culturales que sostienen el tambor.
-    align: center
-    group: semillero
   - type: gallery
     title: Nuestro Colectivo en Acción
     text: Momentos que capturan la energía de nuestros encuentros alrededor del tambor.
