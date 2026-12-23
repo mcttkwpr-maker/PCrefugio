@@ -1,4 +1,7 @@
 title: Saberes del Refugio
+showInNav: true
+navLabel: Saberes del Refugio
+navOrder: 60
 seo:
   title: Saberes del Refugio
   description: Historias, noticias y apuntes sobre la bomba, la plena y la comunidad de Práctica Colectiva El Refugio.
@@ -13,6 +16,34 @@ sections:
     title: Temas para discusión.
     align: center
     body: Síguenos en Facebook para que dejes tu comentario.
-navLabel: Saberes del Refugio
-navOrder: 60
-showInNav: true
+  - type: gallery
+    title: Premios Corazón del Norte 2026
+    text: |-
+      El pasado 25 de septiembre de 2026, se llevaron a cabo los premios Corazón del Norte 2026, reconocimiento que celebra el Municipio Autónomo de Vega Alta a destacadas personas en diferentes renglones.
+
+      El premio de Turismo fue otorgado a nuestro fundador y director musical, Carlos Santana Báez por su contribución al turismo cultural de Vega Alta, a través de sus proyectos, Práctica Colectiva El Refugio y El Semillero.
+
+      Junto al equipo ha desarrollado las actividades Festival Letra, Canto y Tambor y Versos del Refugio. Nos sentimos orgullosos de tu reconocimiento y del legado que construyes en preservación de nuestro folklore afropuertorriqueño.
+    align: center
+    images:
+      - src: /uploads/20260925_190237.jpg
+        alt: Premio Corazón del Norte 2026 Categoría Turismo
+        caption: Premio Corazón del Norte 2026 Categoría Turismo
+      - src: /uploads/pasted-image-1798005132732.png
+        alt: Anuncio Premio Categoría Turismo
+        caption: Anuncio Premio Categoría Turismo
+      - src: /uploads/pasted-image-1798005256693.png
+        alt: El Semillero
+        caption: Grupo El Semillero Junto a su Director Musical
+      - src: /uploads/pasted-image-1798005008765.png
+        alt: Premio
+        caption: Premio Corazón del Norte 2026 Categoría Turismo
+      - src: /uploads/20260925_213411.jpg
+        alt: Medallas
+        caption: Reconocimiento Premio Corazón del Norte 2026 Categoría Turismo
+      - src: /uploads/pasted-image-1798005320612.png
+        alt: Reconocimiento Senador Héctor "Gaby" González López
+        caption: Reconocimiento Senador Héctor "Gaby" González López
+      - src: /uploads/pasted-image-1798005406498.png
+        alt: Moción de Felicitaciones del Senado de Puerto Rico
+        caption: Moción de Felicitaciones del Senado de Puerto Rico
