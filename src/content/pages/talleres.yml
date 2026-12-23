@@ -19,3 +19,21 @@ sections:
     align: center
     ctaLabel: Matricúlate
     ctaUrl: https://forms.gle/2AVwvKin8eVeizB78
+  - type: splitFeature
+    eyebrow: Talleres
+    title: Nuevo Taller Bomba Llanera
+    primaryCta: null
+    secondaryCta: null
+    variant: light
+    align: left
+    body: Taller Bomba Llanera es la primera escuela de Bomba en Toa Baja fundada por Joshua Otero Valle. Ofrece clases de percusión, maraca, cuá, canto, baile, integra historia y composición de ritmos afroboricua bajo la dirección de Carlos Santana Báez quien cuenta con 25 años trayectoria.
+    image: /uploads/pasted-image-1798033130479.png
+    imageAlt: Logo TBLL
+    imagePosition: right
+    listTitle: ¿Qué ofrecemos?
+    items:
+      - Ritmos de Bomba
+      - Maraca
+      - Cuá
+      - Composición
+      - Canto
