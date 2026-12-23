@@ -40,8 +40,6 @@ sections:
     title: Una generación que se siembra
     align: left
     body: |-
-      ## Aprendizaje recíproco
-
       El Semillero representa el valor del trabajo en equipo, donde convergen distintas generaciones, talentos y energías que, al unirse, dan vida a una propuesta musical auténtica y diferente, sin perder la esencia de nuestra tradición.
 
       ## ¿Qué hacemos?
@@ -63,3 +61,14 @@ sections:
     align: center
     ctaLabel: Escríbenos
     ctaUrl: /contacto
+  - type: cards
+    title: Prueba
+    text: Pueba de tarjeta
+    align: center
+    items:
+      - title: TArjeta Semillero
+        text: SEmillero Tarjeta
+        image: /uploads/20261018_164217.jpg
+        imageAlt: mirna
+        linkLabel: Bio en Link
+        linkUrl: www.gmail.com
