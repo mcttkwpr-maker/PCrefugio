@@ -65,8 +65,8 @@ sections:
     ctaLabel: Escríbenos
     ctaUrl: /contacto
   - type: cards
-    title: Prueba
-    text: Pueba de tarjeta
+    title: Propuesta Musical de El Semillero
+    text: Nuestra propuesta musical auténtica y diferente, sin perder la esencia de nuestra tradición.
     align: center
     items:
       - title: Mariyandá (Yubá Eñangotao)
