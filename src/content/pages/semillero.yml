@@ -53,6 +53,10 @@ sections:
       Encuentros comunitarios y toques en diferentes municipios.
 
       Apoyo a actividades culturales y a la vida del colectivo.
+  - type: teamGrid
+    title: Equipo de El Semillero
+    text: Músicos, bailadores y gestores culturales que sostienen nuestra cultura.
+    align: center
   - type: cta
     title: ¿Quieres ser parte del próximo encuentro?
     text: Escríbenos y te contamos cómo participar en las presentaciones y actividades del Refugio.
