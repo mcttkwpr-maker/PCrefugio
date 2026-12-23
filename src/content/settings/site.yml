@@ -30,21 +30,22 @@ social:
   instagram: https://www.instagram.com/practicacolectivaelrefugio/
   tiktok: https://www.tiktok.com/@pcelrefugio
   youtube: https://www.youtube.com/@ElRefugioPracticaColectiva
-  whatsapp: ''
+  whatsapp: https://wa.me/17879441164
+footerText: ''
+ctaLabel: Invita a El Semillero
+ctaUrl: /contacto
 footer:
+  copyright: © 2026 Práctica Colectiva El Refugio
+  ctaLabel: Escríbenos
+  ctaUrl: /contacto
   enabled: true
   eyebrow: Vega Alta / Puerto Rico
   heading: ¿Te unes al próximo encuentro?
-  ctaLabel: Escríbenos
-  ctaUrl: /contacto
-  showBrand: true
-  showEmail: true
-  showSocial: true
-  copyright: "© 2026 Práctica Colectiva El Refugio"
   legalLinks:
     - label: Privacidad
       url: /privacidad
     - label: Términos
       url: /terminos
-ctaLabel: Invita a El Semillero
-ctaUrl: /contacto
+  showBrand: true
+  showEmail: true
+  showSocial: true
