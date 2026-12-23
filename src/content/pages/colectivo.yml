@@ -26,27 +26,29 @@ sections:
 
       Desde sus inicios, El Refugio se concibe como un espacio de encuentro, unión y aprendizaje recíproco, donde sus integrantes comparten saberes, practican toques, desarrollan escritos y componen canciones. Aquí, cada integrante aporta sus conocimientos y experiencias, fortaleciendo los lazos de comunidad y contribuyendo a la preservación y difusión de nuestras tradiciones musicales afropuertorriqueñas.
 
-      Con el propósito de ampliar la participación de los integrantes de Práctica Colectiva El Refugio interesados en compartir su talento a través de presentaciones públicas, nace El Semillero.
+      Con el propósito de ampliar la participación de los integrantes de Práctica Colectiva El Refugio interesados en compartir su talento a través de presentaciones públicas, nace **El Semillero**.
     image: /uploads/El Semillero.jpg
     imageAlt: Miembros de Práctica Colectiva El Refugio frente a un mural
     imagePosition: right
     listTitle: Lo que nos une
     items:
-      - Práctica de la bomba y la plena
+      - Práctica de bomba y plena
       - Investigación e historia
-      - Encuentros entre generaciones
+      - Encuentros culturales
   - type: teamGrid
-    title: Equipo de los Fundadores
-    text: Conoce a las personas que fundaron Práctica Colectiva El Refugio y sostienen su práctica, su memoria y su comunidad.
+    title: Conoce a los Fundadores
+    text: Estas son las personas que fundaron Práctica Colectiva El Refugio y sostienen su práctica, su memoria y su comunidad.
     align: center
     group: fundadores
   - type: richText
     title: Aprendizaje Recíproco
-    align: left
+    align: justify
     body: |-
-      En Práctica Colectiva El Refugio, buscamos la información histórica que ha alineado el conocimiento y nuestro folclore. Aquí, las manos que construyen el tambor y las manos que lo tocan se encuentran.
+      [![Logo El Refugio](/uploads/favicon.png "Logo El Refugio")](https://www.youtube.com/@ElRefugioPracticaColectiva)
 
-      Compartimos la escritura de canciones, los arreglos y los toques de la bomba y la plena. Un espacio donde cada persona aporta su grano de arena para mantener viva la tradición.
+      En Práctica Colectiva El Refugio, investigamos la historia de nuestras raíces para profundizar en el conocimiento de la bomba y la plena puertorriqueñas. Aquí, la investigación, la música y la creatividad se encuentran.
+
+      Compartimos la composición de canciones, los arreglos musicales y la práctica de los toques en un espacio de aprendizaje colectivo, donde cada integrante aporta sus conocimientos y experiencias para mantener viva nuestra tradición y transmitirla a las futuras generaciones.
   - type: gallery
     title: Nuestro Colectivo en Acción
     text: Momentos que capturan la energía de nuestros encuentros alrededor del tambor.
