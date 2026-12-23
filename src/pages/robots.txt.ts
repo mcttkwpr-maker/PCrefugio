@@ -8,7 +8,6 @@ export const GET: APIRoute = ({ site }) => {
     'User-agent: *',
     'Allow: /',
     'Disallow: /admin/',
-    'Disallow: /uploads/',
     '',
     `Sitemap: ${sitemap}`,
     '',
