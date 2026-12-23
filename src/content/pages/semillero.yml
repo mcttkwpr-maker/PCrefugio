@@ -70,8 +70,8 @@ sections:
     align: center
     items:
       - title: Mariyandá (Yubá Eñangotao)
-        text: Canción Mariyandá, composición de Carlos Santana e interpretada por José David Rodríguez. Ritmo creado por nosotros en Vega Alta, el cual le llamamos Yubá Eñangotao.
-        image: ''
+        text: Composición de Carlos Santana e interpretada por José David Rodríguez.
+        image: /uploads/Puerto Rican bomba by the river.png
         imageAlt: Video YouTube
-        linkLabel: Ver Completo
+        linkLabel: Ver Video Completo
         linkUrl: https://youtu.be/W1S9U0PXmns?si=OPAmgb6yq8Y4EvEs
