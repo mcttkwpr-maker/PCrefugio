@@ -4,7 +4,7 @@ navLabel: El Semillero
 navOrder: 30
 seo:
   title: El Semillero
-  description: El Semillero reúne a todos los integrantes de Práctica Colectiva El Refugio, desde los fundadores hasta personas de 15 a 56 años.
+  description: El Semillero reúne a todos los integrantes de Práctica Colectiva El Refugio, e integrantes interesados en compartir su talento a través de presentaciones públicas.
   image: ''
   noindex: false
 hero:
@@ -25,7 +25,9 @@ sections:
     align: left
     items: []
     body: |-
-      El Semillero reune a los integrantes que administran El Refugio y a nuevos integrantes. Cada generación aporta su manera de tocar, cantar, bailar y componer.
+      El Semillero nace con el propósito de ampliar la participación de los integrantes de Práctica Colectiva El Refugio interesados en compartir su talento a través de presentaciones públicas.
+
+      Este concepto da espacio a la creación de nuevas canciones, arreglos musicales y propuestas temáticas que integran la investigación histórica con la expresión artística. Un ejemplo de ello es el Festival Letra, Canto y Tambor, donde se presenta una propuesta de la nueva canción de bomba con contenido histórico.
 
       ## ¿Dónde nos vemos?
 
@@ -38,10 +40,6 @@ sections:
     title: Una generación que se siembra
     align: left
     body: |-
-      El Semillero nace con el propósito de ampliar la participación de los integrantes de Práctica Colectiva El Refugio interesados en compartir su talento a través de presentaciones públicas.
-
-      Este concepto da espacio a la creación de nuevas canciones, arreglos musicales y propuestas temáticas que integran la investigación histórica con la expresión artística. Un ejemplo de ello es el Festival Letra, Canto y Tambor, donde se presenta una propuesta de la nueva canción de bomba con contenido histórico.
-
       ## Aprendizaje recíproco
 
       El Semillero representa el valor del trabajo en equipo, donde convergen distintas generaciones, talentos y energías que, al unirse, dan vida a una propuesta musical auténtica y diferente, sin perder la esencia de nuestra tradición.
