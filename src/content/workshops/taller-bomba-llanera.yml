@@ -15,10 +15,10 @@ price: ''
 materials: Si no tiene tambor, podrá alquilar uno de PVC por $5.00 por clase. Cada participante deberá contar con su propia maraca y cuás; se orientará sobre cómo adquirirlos.
 registration: external
 registrationUrl: https://forms.gle/2AVwvKin8eVeizB78
-image: /uploads/pasted-image-1798091842146.png
+image: /uploads/Taller_Bomba_Llanera_web.png
 imageAlt: Tambores de bomba
 noteTitle: ¿Te interesa aprender sobre la bomba?
 noteText: Cuéntanos qué te gustaría aprender. Te orientamos sobre los talleres disponibles, los niveles de aprendizaje y qué necesitas para comenzar.
 status: upcoming
-featured: false
+featured: true
 draft: false
