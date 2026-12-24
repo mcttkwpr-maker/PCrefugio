@@ -1,6 +1,6 @@
 title: Taller Bomba Llanera
 summary: Ven a conocer cómo se relacionan el toque del tambor, el canto y los movimientos del baile en la bomba puertorriqueña.
-description: ''
+description: Taller Bomba Llanera es la primera escuela de Bomba en Toa Baja fundada por Joshua Otero Valle. Ofrece clases de percusión, maraca, cuá, canto, baile, integra historia y composición de ritmos afroboricua bajo la dirección de Carlos Santana Báez quien cuenta con 25 años trayectoria.
 textAlign: left
 facilitator: Carlos Santana Báez
 start: ''
@@ -10,15 +10,15 @@ mode: presencial
 venue: Taller Bomba Llanera
 address: Toa Baja, Puerto Rico
 requirements: 'Horarios, niveles y requisitos: consulta la página de Facebook.'
-capacity: null
+capacity: 15
 price: ''
-materials: ''
+materials: Si no tiene tambor, podrá alquilar uno de PVC por $5.00 por clase. Cada participante deberá contar con su propia maraca y cuás; se orientará sobre cómo adquirirlos.
 registration: external
 registrationUrl: https://forms.gle/2AVwvKin8eVeizB78
 image: /img/area-talleres.jpg
 imageAlt: Tambores de bomba
-noteTitle: "¿Es tu primera vez?"
-noteText: "Cuéntanos qué te interesa aprender. Te orientamos sobre los niveles y qué llevar a la práctica."
+noteTitle: ¿Te interesa aprender sobre la bomba y la plena?
+noteText: Cuéntanos qué te gustaría aprender. Te orientamos sobre los talleres disponibles, los niveles de aprendizaje y qué necesitas para comenzar.
 status: upcoming
 featured: false
 draft: false
