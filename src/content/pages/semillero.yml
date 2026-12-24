@@ -80,6 +80,12 @@ sections:
         imageAlt: Video YouTube
         linkLabel: Ver Video Completo
         linkUrl: https://youtu.be/FCTBV0xCU7Q?si=T8E5MHx3NePajeN-
+      - title: Seré Libre (Holandé)
+        text: Composición de Carlos Santana e interpretada por José David Rodríguez.
+        image: /uploads/pasted-image-1798083766864.png
+        imageAlt: Video YouTube
+        linkLabel: Ver Video Completo
+        linkUrl: https://youtu.be/6iCQf8IbV7A?si=viZvpEYHQEVem7jp
   - type: cta
     title: ¿Quieres ser parte del próximo encuentro?
     text: Escríbenos y te contamos cómo participar en las presentaciones y actividades del Refugio.
