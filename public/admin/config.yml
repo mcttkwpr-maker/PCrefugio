@@ -430,6 +430,7 @@ collections:
         options: [{ label: No requiere, value: none }, { label: Formulario interno, value: internal }, { label: Enlace externo, value: external }]
         default: none
       - { name: registrationUrl, label: Enlace de inscripción, widget: string, required: false }
+      - { name: registrationLabel, label: "Texto del botón de inscripción", widget: string, required: false, hint: "Ejemplo: Inscríbete. Si lo dejas vacío se usa el texto automático (Solicitar información o Inscribirme)." }
       - { name: image, label: Imagen, widget: image, required: false }
       - { name: imageAlt, label: Descripción de la imagen, widget: string, required: false }
       - { name: noteTitle, label: "Título debajo de la imagen", widget: string, required: false, hint: "Aparece debajo de la foto del taller. Si lo dejas vacío se usa: ¿Es tu primera vez?" }

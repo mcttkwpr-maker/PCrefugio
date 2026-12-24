@@ -56,6 +56,17 @@ export function isPast(value: Date | string): boolean {
   return !isUpcoming(value);
 }
 
+export function isWorkshopRegistrationOpen(data: {
+  status: string;
+  start?: Date;
+  end?: Date;
+}): boolean {
+  if (!['open', 'upcoming'].includes(data.status)) return false;
+  const now = Date.now() - 6 * 60 * 60 * 1000;
+  if (data.end) return data.end.getTime() > now;
+  return !data.start || data.start.getTime() > now;
+}
+
 export function normalizePath(path: string): string {
   let normalized = path.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
   if (normalized.length > 1) normalized = normalized.replace(/\/$/, '');

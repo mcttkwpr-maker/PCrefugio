@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RegistrationForm from '../../components/RegistrationForm.astro';
 import WorkshopFeature from '../../components/cards/WorkshopFeature.astro';
-import { renderMarkdown } from '../../lib/site';
+import { isWorkshopRegistrationOpen, renderMarkdown } from '../../lib/site';
 
 export async function getStaticPaths() {
   const workshops = await getCollection('workshops', ({ data }) => !data.draft);
@@ -15,14 +15,12 @@ export async function getStaticPaths() {
 
 const { workshop } = Astro.props;
 const { data } = workshop;
-const registrationOpen =
-  ['open', 'upcoming'].includes(data.status) &&
-  (!data.start || data.start.getTime() > Date.now() - 6 * 60 * 60 * 1000);
+const registrationOpen = isWorkshopRegistrationOpen(data);
 ---
 
 <BaseLayout title={data.title} description={data.summary} image={data.image}>
   <article class="event-detail">
-    <WorkshopFeature workshop={workshop} headingLevel="h1" />
+    <WorkshopFeature workshop={workshop} headingLevel="h1" isDetail />
 
     <div class:list={['container', 'detail-body', `align-${data.textAlign}`]}>
       {data.description && <div class="prose" set:html={renderMarkdown(data.description)} />}

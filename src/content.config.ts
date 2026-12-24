@@ -324,6 +324,7 @@ const workshops = defineCollection({
     materials: optionalText,
     registration: z.enum(['none', 'internal', 'external']).default('none'),
     registrationUrl: optionalText,
+    registrationLabel: optionalText,
     image: optionalText,
     imageAlt: optionalText,
     noteTitle: optionalText,

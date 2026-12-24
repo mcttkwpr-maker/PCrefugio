@@ -1,13 +1,14 @@
 ---
 import type { Workshop } from '../../lib/types';
-import { formatDate, formatTime } from '../../lib/site';
+import { formatDate, formatTime, isWorkshopRegistrationOpen } from '../../lib/site';
 
 interface Props {
   workshop: Workshop;
   headingLevel?: 'h1' | 'h2';
+  isDetail?: boolean;
 }
 
-const { workshop, headingLevel = 'h2' } = Astro.props;
+const { workshop, headingLevel = 'h2', isDetail = false } = Astro.props;
 const { data } = workshop;
 const Heading = headingLevel;
 const href = `/talleres/${workshop.id}`;
@@ -15,9 +16,10 @@ const modeLabel = data.mode === 'virtual' ? 'Virtual' : data.mode === 'hibrido' 
 const schedule = data.start
   ? `${formatDate(data.start)}${data.duration ? '' : ` · ${formatTime(data.start)}`}${data.duration ? ` · ${data.duration}` : ''}`
   : data.duration || 'Consultar disponibilidad';
-const registrationOpen = ['open', 'upcoming'].includes(data.status);
-const actionLabel =
+const registrationOpen = isWorkshopRegistrationOpen(data);
+const defaultActionLabel =
   data.registration === 'external' ? 'Solicitar información' : data.registration === 'internal' ? 'Inscribirme' : '';
+const actionLabel = data.registrationLabel ?? defaultActionLabel;
 const actionHref =
   data.registration === 'external'
     ? data.registrationUrl
@@ -31,7 +33,7 @@ const actionHref =
     <div class="workshop-feature__content">
       <p class="eyebrow workshop-feature__eyebrow">Formación / {modeLabel}</p>
       <Heading>
-        <a class="workshop-feature__title-link" href={href}>{data.title}</a>
+        {isDetail ? data.title : <a class="workshop-feature__title-link" href={href}>{data.title}</a>}
       </Heading>
       <p class="workshop-feature__summary">{data.summary}</p>
 
@@ -52,21 +54,39 @@ const actionHref =
         </div>
       </dl>
 
-      {actionHref && actionLabel && registrationOpen && (
-        <a class="btn-primary" href={actionHref} target={data.registration === 'external' ? '_blank' : undefined} rel={data.registration === 'external' ? 'noopener' : undefined}>
-          {actionLabel}
-        </a>
-      )}
-      {registrationOpen && data.registration === 'none' && (
-        <a class="btn-primary" href="/contacto">Solicitar información</a>
-      )}
+      <div class="workshop-feature__actions">
+        {actionHref && actionLabel && registrationOpen && (
+          <a
+            class="btn-primary"
+            href={actionHref}
+            target={data.registration === 'external' ? '_blank' : undefined}
+            rel={data.registration === 'external' ? 'noopener' : undefined}
+          >
+            {actionLabel}
+          </a>
+        )}
+        {registrationOpen && data.registration === 'none' && (
+          <a class="btn-primary" href="/contacto">
+            {data.registrationLabel ?? 'Solicitar información'}
+          </a>
+        )}
+        {!isDetail && (
+          <a class="btn-outline" href={href}>
+            Ver información completa
+          </a>
+        )}
+      </div>
     </div>
 
     <div class="workshop-feature__media">
       {data.image && (
-        <a class="workshop-feature__image-link" href={href}>
+        isDetail ? (
           <img class="workshop-feature__image" src={data.image} alt={data.imageAlt ?? ''} loading="eager" decoding="async" />
-        </a>
+        ) : (
+          <a class="workshop-feature__image-link" href={href}>
+            <img class="workshop-feature__image" src={data.image} alt={data.imageAlt ?? ''} loading="eager" decoding="async" />
+          </a>
+        )
       )}
       <div class="workshop-feature__note">
         <h2>{data.noteTitle ?? '¿Es tu primera vez?'}</h2>

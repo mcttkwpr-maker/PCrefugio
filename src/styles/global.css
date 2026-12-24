@@ -258,6 +258,7 @@ ol {
 .btn-header,
 .btn-primary,
 .btn-secondary,
+.btn-outline,
 .btn-evento {
   display: inline-flex;
   align-items: center;
@@ -311,6 +312,18 @@ ol {
 .btn-secondary:hover {
   background: var(--blanco);
   color: var(--verde-selva);
+}
+
+.btn-outline {
+  padding: 12px 24px;
+  border: 2px solid var(--rojo-vino);
+  background: transparent;
+  color: var(--rojo-vino);
+}
+
+.btn-outline:hover {
+  background: var(--rojo-vino);
+  color: var(--blanco);
 }
 
 .menu-toggle {
@@ -2954,6 +2967,13 @@ ol {
   color: var(--texto);
   font-weight: 600;
   text-align: right;
+}
+
+.workshop-feature__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .workshop-feature__media {
