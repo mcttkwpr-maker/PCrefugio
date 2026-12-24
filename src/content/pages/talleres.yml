@@ -19,14 +19,3 @@ sections:
     align: center
     ctaLabel: Matricúlate
     ctaUrl: https://forms.gle/2AVwvKin8eVeizB78
-  - type: areas
-    title: Prueba
-    text: Mas Prueba
-    align: center
-    items:
-      - title: La prueba
-        text: esta es la prueba
-        image: ''
-        imageAlt: ''
-        linkLabel: ''
-        linkUrl: ''
